@@ -36,6 +36,11 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. Was GymBudd
 - **Reihenfolge ändern:** Im Sortiermodus steht unten „Reihenfolge übernehmen“ statt „Training speichern“, und „Verwerfen“ ist ausgeblendet.
 - **Heute auslassen:** Eine Übung lässt sich für ein einzelnes Training entfernen und mit „Zurückholen“ wieder an ihren Platz holen.
 
+- **Serie und Kalender:** Wochenziel als Ring, Wochen in Folge, Kalender der letzten 12 Wochen.
+- **Taillenumfang:** neben dem Gewicht. Der Coach erkennt eine Rekomposition (Taille sinkt, Gewicht steht).
+- **Ernährung heute:** Gerichte aus dem Ernährungsplan antippen, kcal und Protein gegen das Ziel. Der Coach meldet zu wenig Protein.
+- **Neues UI:** Navigation unten, großer Start-Knopf, schwebende Trainingsleiste, durchscheinende Leisten, Übergänge.
+
 ## 5. Technik und Stand
 - Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen.
 - Jede Funktion wurde im Browser mit den echten Trainingsdaten getestet. Zugangsdaten wie das Garmin-Secret sind nicht im Repo.

@@ -107,7 +107,7 @@ main .wrap { padding-block: 16px calc(40px + env(safe-area-inset-bottom, 0px)); 
 .week-meta { grid-column: 1 / -1; font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 .days { display: grid; gap: 12px; }
-.day, .badge, .dsec, .sumcard { --c: var(--dayA); --ink: var(--dayA-ink); --soft: var(--dayA-soft); }
+.day, .badge, .dsec, .sumcard, .hero-go, .cal-g i, .cal-key { --c: var(--dayA); --ink: var(--dayA-ink); --soft: var(--dayA-soft); }
 [data-day="B"] { --c: var(--dayB); --ink: var(--dayB-ink); --soft: var(--dayB-soft); }
 [data-day="C"] { --c: var(--dayC); --ink: var(--dayC-ink); --soft: var(--dayC-soft); }
 [data-day="D"] { --c: var(--dayD); --ink: var(--dayD-ink); --soft: var(--dayD-soft); }
@@ -321,6 +321,7 @@ td { padding: 6px 8px 6px 0; border-top: 1px solid var(--line); vertical-align: 
 .hrtable > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; }
 .hrtable .zbar { grid-column: 1 / -1; }
 .seg2 { grid-template-columns: repeat(2, 1fr); }
+.seg4 { grid-template-columns: repeat(4, 1fr); }
 .card h3.sub { font-size: 13px; font-weight: 600; color: var(--muted); margin: 4px 0 -6px; }
 .tip { position: fixed; z-index: 30; background: var(--fg); color: var(--bg); font-size: 13px; padding: 6px 10px; border-radius: 8px; pointer-events: none; max-width: 80vw; box-shadow: var(--shadow); }
 .chipbtn input[type="time"] { border: 0; background: none; padding: 0; font-size: 13px; width: 5.4em; }
@@ -394,6 +395,186 @@ button.demo-th::after { content: "▶"; position: absolute; right: 2px; bottom: 
   .timer-bar i { transition: transform .25s linear; }
   .tick, .step { transition: background-color .15s ease, border-color .15s ease; }
 }
+
+/* ===== UI 2026: Navigation unten, weiche Flächen, Glas-Leisten, schwebende Trainingsleiste =====
+   Orientierung: Apple HIG (Tab Bar, Large Title), Material 3 (Navigation Bar mit aktivem Indikator), Hevy/Strong (Start-Knopf, Streak). */
+:root {
+  --bg: #F3F5F8; --surface: #FFFFFF; --surface-2: #EBEFF3; --line: #E1E6EC; --muted: #5E6A76;
+  --r: 18px; --r-sm: 12px;
+  --shadow: 0 1px 1px rgba(16, 24, 40, .04), 0 2px 6px rgba(16, 24, 40, .04), 0 10px 24px -12px rgba(16, 24, 40, .10);
+  --shadow-lg: 0 12px 32px -8px rgba(16, 24, 40, .22), 0 2px 6px rgba(16, 24, 40, .06);
+  --glass: color-mix(in srgb, var(--bg) 78%, transparent);
+  --tabbar-h: 64px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A0D11; --surface: #141920; --surface-2: #1D242D; --line: #262F3A; --muted: #97A3B0;
+    --shadow: 0 0 0 1px rgba(255, 255, 255, .04); --shadow-lg: 0 12px 32px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .06);
+  }
+}
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body::before { background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); }
+::selection { background: var(--accent-soft); }
+
+/* Kopfzeile: Large Title, durchscheinend */
+.top { background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.top .wrap { padding-block: 10px 12px; }
+.brand { align-items: flex-end; }
+.brand-k { display: block; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.brand h1 { font-size: 32px; line-height: 1; letter-spacing: 0; }
+.sync { border: 0; background: var(--surface-2); padding: 6px 12px; font-size: 12px; font-weight: 600; }
+.sync::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); margin-right: 6px; vertical-align: 1px; }
+.sync.ok::before { background: var(--good); } .sync.warn::before { background: var(--st-warn); } .sync.err::before { background: var(--accent); }
+
+/* Untere Navigation */
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tabbar .wrap { display: grid; grid-template-columns: repeat(5, 1fr); height: var(--tabbar-h); padding-left: max(4px, env(safe-area-inset-left, 0px)); padding-right: max(4px, env(safe-area-inset-right, 0px)); }
+.tabbar button { border: 0; background: none; display: grid; justify-items: center; align-content: center; gap: 3px; color: var(--muted); padding: 0; min-width: 0; }
+.tb-i { width: 56px; height: 30px; border-radius: 999px; display: grid; place-items: center; transition: background-color .25s var(--ease), color .25s var(--ease); }
+.tb-i svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tb-l { font-size: 11px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+.tabbar button[aria-current="page"] { color: var(--fg); }
+.tabbar button[aria-current="page"] .tb-i { background: var(--accent-soft); color: var(--accent); }
+.tabbar button[aria-current="page"] .tb-i svg { stroke-width: 2.4; }
+main .wrap { padding-block: 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom, 0px)); gap: 14px; }
+.toast { bottom: calc(var(--tabbar-h) + 14px + env(safe-area-inset-bottom, 0px)); border-radius: 999px; padding: 11px 18px; font-weight: 500; box-shadow: var(--shadow-lg); animation: toast-in .3s var(--ease); }
+.toast.lift { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* Flächen */
+.card, .week, .nextcard, .day, .ex, .dsec, .hrow, .hdetail, .lastx, .reo-bar, .pe-item, .empty, .streak { border-radius: var(--r); box-shadow: var(--shadow); }
+.card, .week, .nextcard { padding: 16px 18px; }
+.card h2 { font-size: 19px; letter-spacing: .04em; }
+.nextcard { border-left: 0; position: relative; overflow: hidden; }
+.nextcard::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--muted); }
+.nextcard.ready::before { background: var(--good); } .nextcard.late::before, .nextcard.pause::before { background: var(--accent); }
+.next-h { font-size: 24px; }
+.win div { border-radius: 10px; }
+.more summary { font-size: 13px; color: var(--muted); cursor: pointer; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: " ›"; }
+.more[open] summary::after { content: " ⌄"; }
+.more p { margin-top: 4px; }
+
+/* Knöpfe */
+.btn { border-radius: 14px; min-height: 48px; padding: 12px 18px; transition: transform .12s var(--ease), background-color .2s, box-shadow .2s; }
+.btn:active:not(:disabled), .day:active, .chip:active, .fchip:active, .tabbar button:active .tb-i { transform: scale(.97); }
+.btn.primary { box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--accent) 70%, transparent); }
+.btn.ghost { border-color: var(--line); background: var(--surface); }
+.btn.sm { min-height: 40px; border-radius: 12px; }
+.hero-go { width: 100%; justify-content: center; gap: 10px; min-height: 56px; font-size: 19px; margin-top: 4px; }
+.go-plate { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--c, var(--dayA)); color: var(--ink, #fff); font-size: 17px; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .3); }
+.link { border-radius: 8px; }
+
+/* Wochenziel-Ring und Serie */
+.streak { background: var(--surface); padding: 14px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.ring { position: relative; width: 56px; height: 56px; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 6; }
+.ring-bg { stroke: var(--surface-2); }
+.ring-fg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dasharray .6s var(--ease); }
+.ring-fg.full { stroke: var(--good); }
+.st-s:not(.on) .flame { filter: grayscale(1); opacity: .4; }
+.ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-family: var(--font-display); font-size: 21px; font-weight: 700; }
+.ring b small { font-size: 13px; color: var(--muted); }
+.st-t { display: grid; gap: 2px; min-width: 0; }
+.st-t b { font-weight: 600; font-size: 15px; line-height: 1.25; }
+.st-s { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 6px; align-items: center; padding: 6px 12px; border-radius: 14px; background: var(--surface-2); color: var(--muted); }
+.st-s .flame { grid-row: span 2; font-size: 22px; }
+.st-s b { font-family: var(--font-display); font-size: 22px; line-height: 1; color: var(--fg); }
+.st-s span:last-child { font-size: 10px; line-height: 1.1; text-transform: uppercase; letter-spacing: .06em; grid-column: 2; }
+.st-s.on { background: color-mix(in srgb, #FF7A1A 14%, var(--surface)); }
+
+/* Blockübersicht */
+.week-bar i { height: 8px; border-radius: 4px; }
+
+/* Trainingstage */
+.day { padding: 16px; transition: transform .15s var(--ease), box-shadow .2s; }
+.day.next { outline: 0; box-shadow: var(--shadow), inset 0 0 0 2px var(--c); }
+.plate { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .22), 0 4px 12px -4px var(--c); }
+.tag { padding: 3px 10px; }
+
+/* Segmentierte Auswahl wie iOS/Material 3 */
+.seg { background: var(--surface-2); padding: 4px; border-radius: 14px; gap: 4px; }
+.seg button { border: 0; background: transparent; border-radius: 10px; min-height: 40px; transition: background-color .2s, color .2s, box-shadow .2s; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgba(16, 24, 40, .14); }
+@media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { background: var(--line); } }
+
+/* Felder */
+.field input, .addex input, .pe-item input:not([type="checkbox"]), .xlist input, .note, .frow input { border-radius: 12px; border-color: var(--line); background: var(--surface-2); border-width: 1px; transition: border-color .15s, box-shadow .15s; }
+.field input:focus, .addex input:focus, .note:focus, .frow input:focus, .pe-item input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: var(--surface); }
+.body-row { align-items: flex-end; }
+.body-row .field input { width: 6.2em; }
+
+/* Training: Kopf durchscheinend, Sätze, schwebende Leiste */
+.wtop { background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.back { background: var(--surface); box-shadow: var(--shadow); width: 42px; height: 42px; font-size: 24px; }
+.chipbtn { border: 0; background: var(--surface-2); min-height: 30px; }
+.ex { padding: 16px 14px 14px; transition: box-shadow .25s; }
+.ex.complete { box-shadow: var(--shadow), inset 0 0 0 2px var(--good); }
+.ex-n { border-radius: 8px; }
+.step { border-radius: 12px; height: 48px; }
+.set .tick { height: 48px; border-radius: 12px; border-width: 0; background: var(--surface-2); color: var(--muted); font-weight: 700; transition: background-color .15s, color .15s, transform .12s var(--ease); }
+.set .tick:active { transform: scale(.92); }
+.set.done .tick { background: var(--good); color: #fff; animation: tick-pop .35s var(--ease); }
+.set.done .step input { color: var(--good); }
+@keyframes tick-pop { 0% { transform: scale(.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.pill { padding: 4px 10px; }
+.chip { border-radius: 10px; border-color: var(--line); }
+.phase-note { border-radius: var(--r-sm); border-left-width: 0; box-shadow: inset 4px 0 0 var(--accent), var(--shadow); }
+.dock { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); padding: 12px 4px; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); background: color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: var(--shadow-lg); max-width: 560px; margin: 0 auto; }
+.dock .wrap { padding-left: 12px; padding-right: 12px; }
+.timer-bar { height: 8px; border-radius: 4px; }
+.timer-ctl button { border: 0; background: var(--surface-2); border-radius: 10px; height: 38px; }
+.timer:not([hidden]) { animation: rise .3s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.workout .wrap { padding-block: 14px calc(210px + env(safe-area-inset-bottom, 0px)); }
+
+/* Verlauf: Kalender */
+.cal-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.cal { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 6px; }
+.cal-wd { display: grid; grid-template-rows: repeat(7, 1fr); gap: 4px; font-size: 10px; color: var(--muted); }
+.cal-wd span { line-height: 1; display: flex; align-items: center; }
+.cal-g { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(7, auto); gap: 4px; }
+.cal-g i { aspect-ratio: 1; border-radius: 5px; background: var(--surface-2); }
+.cal-g i.on { background: var(--c); }
+.cal-g i.on.old { opacity: .45; }
+.cal-g i.fut { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.cal-g i.now { box-shadow: 0 0 0 2px var(--fg); }
+.cal-m { grid-column: 2; display: grid; grid-template-columns: repeat(12, 1fr); font-size: 10px; color: var(--muted); }
+.cal-m span { white-space: nowrap; }
+.cal-g i[data-day="B"], .cal-key[data-day="B"] { --c: var(--dayB); } .cal-g i[data-day="C"], .cal-key[data-day="C"] { --c: var(--dayC); } .cal-g i[data-day="D"], .cal-key[data-day="D"] { --c: var(--dayD); }
+.legend i.cal-key { background: var(--c); }
+.cal-key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 5px; vertical-align: -1px; }
+
+/* Ernährung */
+.foodcard { gap: 12px; }
+.foodcard > .btn { justify-self: start; }
+.fbar { display: grid; gap: 6px; }
+.fbar-h { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--muted); }
+.fbar-h b { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--fg); }
+.fbar-h small { font-size: 14px; color: var(--muted); font-weight: 500; }
+.fbar-t { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.fbar-t i { display: block; height: 100%; width: 100%; transform-origin: left; background: var(--good); border-radius: 5px; transition: transform .5s var(--ease); }
+.fbar:first-child .fbar-t i { background: var(--s1); }
+.fbar.over .fbar-t i { background: var(--accent); }
+.fgrp { display: grid; gap: 6px; }
+.fchip { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 7px 11px; text-align: left; display: grid; gap: 1px; font-size: 14px; font-weight: 600; transition: background-color .15s, border-color .15s, transform .12s var(--ease); }
+.fchip small { font-size: 11px; font-weight: 500; color: var(--muted); }
+.fchip.on { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.fchip.on small { color: inherit; opacity: .85; }
+.frow input { width: 6.5em; padding: 9px 10px; font-size: 15px; border: 1px solid var(--line); }
+
+/* Weiche Übergänge zwischen den Bereichen */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: vt-out .14s ease-in both; }
+  ::view-transition-new(root) { animation: vt-in .22s var(--ease) both; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+  main .wrap > * { animation: rise .35s var(--ease) both; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -652,7 +833,7 @@ function numberLabels(list) {
   return out;
 }
 /* ----- data model + merge (Drive sync) ----- */
-function emptyData() { return { v: 1, plan: null, planAt: 0, settings: { blockStart: null }, settingsAt: 0, sessions: {}, deleted: {}, extras: {}, sheetId: null, garmin: null, gm: null, body: {} }; }
+function emptyData() { return { v: 1, plan: null, planAt: 0, settings: { blockStart: null }, settingsAt: 0, sessions: {}, deleted: {}, extras: {}, sheetId: null, garmin: null, gm: null, body: {}, food: {} }; }
 function normalizeData(d) {
   const e = emptyData();
   if (!d || typeof d !== "object") return e;
@@ -672,6 +853,7 @@ function mergeData(a, b) {
   o.garmin = ((b.garmin && b.garmin.at) || 0) > ((a.garmin && a.garmin.at) || 0) ? b.garmin : a.garmin; /* Garmin-Verbindung: neueste gewinnt */
   for (const src of [a.deleted, b.deleted]) for (const id in src) o.deleted[id] = Math.max(o.deleted[id] || 0, src[id] || 0);
   for (const src of [a.body, b.body]) for (const d in src || {}) { const cur = o.body[d], x = src[d]; if (x && (!cur || (x.at || 0) > (cur.at || 0))) o.body[d] = x; } /* Körpergewicht: je Tag gewinnt der neueste Eintrag */
+  for (const src of [a.food, b.food]) for (const d in src || {}) { const cur = o.food[d], x = src[d]; if (x && (!cur || (x.at || 0) > (cur.at || 0))) o.food[d] = x; } /* Ernährung: je Tag gewinnt der neueste Eintrag */
   for (const src of [a.extras, b.extras]) for (const id in src) { const cur = o.extras[id]; if (!cur || (src[id].at || 0) > (cur.at || 0)) o.extras[id] = src[id]; }
   for (const src of [a.sessions, b.sessions]) for (const id in src) {
     const s = src[id], cur = o.sessions[id];
@@ -1282,7 +1464,10 @@ function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h
 function sheetTabs() {
   const tabs = [{ title: "Trainingslog", rows: sheetRows() }], g = S.data.gm;
   const bw = bodyList();
-  if (bw.length) tabs.push({ title: "Körpergewicht", rows: [["Datum", "Wochentag", "Gewicht (kg)", "Ø 7 Tage (kg)"]].concat(bw.map(x => [x.date, WD[isoToDate(x.date).getDay()], x.v, bodyAvg(bw, x.date) || ""])) });
+  if (bw.length || waistList().length) { const days = Object.keys(S.data.body || {}).filter(d => S.data.body[d] && (S.data.body[d].kg > 0 || S.data.body[d].waist > 0)).sort();
+    tabs.push({ title: "Körpergewicht", rows: [["Datum", "Wochentag", "Gewicht (kg)", "Ø 7 Tage (kg)", "Taille (cm)"]].concat(days.map(d => { const x = S.data.body[d]; return [d, WD[isoToDate(d).getDay()], x.kg > 0 ? x.kg : "", x.kg > 0 ? bodyAvg(bw, d) || "" : "", x.waist > 0 ? x.waist : ""]; })) }); }
+  const fd = Object.keys(S.data.food || {}).filter(d => foodSum(d).n).sort();
+  if (fd.length) tabs.push({ title: "Ernährung", rows: [["Datum", "Wochentag", "kcal", "Protein (g)", "Mahlzeiten"]].concat(fd.map(d => { const f = foodSum(d); return [d, WD[isoToDate(d).getDay()], f.kcal, f.p, cellText(f.names.join(", "))]; })) });
   if (g && (Object.keys(g.days || {}).length || Object.keys(g.acts || {}).length)) {
     tabs.push({ title: "Garmin-Tage", rows: garminDayRows(g) }, { title: "Garmin-Aktivitäten", rows: garminActRows(g) });
   }
@@ -1475,12 +1660,20 @@ function render() {
   S.view = "home";
   app.innerHTML = headerHTML() + `<main><div class="wrap">${tabHTML()}</div></main>`;
 }
+/* Untere Navigation: Symbole als Strichzeichnung (24er Raster) */
+const TABS = [
+  ["home", "Training", '<path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/>'],
+  ["ana", "Analyse", '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
+  ["prog", "Fortschritt", '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],
+  ["hist", "Verlauf", '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+  ["plan", "Plan", '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>']
+];
 function headerHTML() {
-  const tabs = [["home", "Training"], ["ana", "Analyse"], ["prog", "Fortschritt"], ["hist", "Verlauf"], ["plan", "Plan"]], v = syncView();
+  const v = syncView(), cur = TABS.find(t => t[0] === S.tab) || TABS[0];
   return `<header class="top"><div class="wrap">
-    <div class="brand"><h1>GymBuddy</h1><button class="sync ${v.cls}" id="sync-pill" data-act="sync-pill">${esc(v.text)}</button></div>
-    <nav class="tabs" aria-label="Bereiche">${tabs.map(([k, l]) => `<button id="tab-${k}" data-act="tab" data-v="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${l}</button>`).join("")}</nav>
-  </div></header>`;
+    <div class="brand"><div><span class="brand-k">GymBuddy</span><h1>${cur[1]}</h1></div><button class="sync ${v.cls}" id="sync-pill" data-act="sync-pill">${esc(v.text)}</button></div>
+  </div></header>
+  <nav class="tabbar" aria-label="Bereiche"><div class="wrap">${TABS.map(([k, l, ic]) => `<button id="tab-${k}" data-act="tab" data-v="${k}" ${S.tab === k ? 'aria-current="page"' : ""}><span class="tb-i" aria-hidden="true"><svg viewBox="0 0 24 24">${ic}</svg></span><span class="tb-l">${l}</span></button>`).join("")}</div></nav>`;
 }
 function tabHTML() {
   if (S.tab === "ana") return analysisHTML() + bodyHTML();
@@ -1503,6 +1696,7 @@ function homeHTML() {
         `<div class="row"><button class="btn primary" id="resume" data-act="resume">Weiter</button><button class="btn ghost" id="discard" data-act="confirm" data-v="discard-home">Verwerfen</button></div>`}
     </section>`;
   } else h += reminderHTML() + coachHTML();
+  h += streakHTML(wc);
   h += `<section class="week" aria-label="Trainingsblock">
     <div class="week-num num">${ri.round}<span>/6</span></div>
     <div class="week-phase">Runde · ${ph.name}</div>
@@ -1527,6 +1721,7 @@ function homeHTML() {
   h += `</section>`;
   h = summaryHTML() + h;
   h += feedbackHTML();
+  h += foodHTML();
   if (rec) h += recoveryHTML(rec);
   h += `<p class="note-line">Tippe auf einen Tag: Die Übungen erscheinen mit dem Gewicht vom letzten Mal oder der nächsten Steigerung. Pro Satz nur noch Wiederholungen prüfen und abhaken.</p>`;
   return h;
@@ -1541,7 +1736,8 @@ function reminderHTML() {
   const nd = nextDay(), d = S.plan[nd], startMin = usualStart(S.sessions), now = Date.now();
   const slot = nextSlot(S.sessions[0], startMin, now);
   const title = `Tag ${nd} · ${esc(d.title)}`;
-  if (!slot) return `<section class="nextcard ready" aria-label="Nächstes Training"><span class="next-k">Nächstes Training</span><span class="next-h">${title}</span><p>Starte, wann es dir passt. Danach zeigt dir GymBuddy, wann der nächste Tag am besten passt.</p>${readyHTML()}</section>`;
+  const go = `<button class="btn primary hero-go" id="go-next" data-act="start" data-v="${nd}" data-day="${nd}"><span class="go-plate" aria-hidden="true">${nd}</span>Tag ${nd} starten</button>`;
+  if (!slot) return `<section class="nextcard ready" aria-label="Nächstes Training"><span class="next-k">Nächstes Training</span><span class="next-h">${title}</span><p>Starte, wann es dir passt. Danach zeigt dir GymBuddy, wann der nächste Tag am besten passt.</p>${readyHTML()}${go}</section>`;
   const day = x => `${WD[x.getDay()]} ${pad2(x.getDate())}.${pad2(x.getMonth() + 1)}.`;
   const hm = x => `${pad2(x.getHours())}:${pad2(x.getMinutes())}`;
   let when = slot.ideal;
@@ -1563,7 +1759,7 @@ function reminderHTML() {
     text = `Seit ${Math.floor(slot.daysSince)} Tagen kein Training. Starte am besten einen neuen Block mit einer Einstiegsrunde: Technik sauber, RIR 3.`;
     extra = ri0() === 1 ? cal : `<button class="btn primary" id="pause-newblock" data-act="newblock-yes">Neuen Block starten</button>`;
   }
-  return `<section class="nextcard ${slot.state}" aria-label="Nächstes Training"><span class="next-k">Nächstes Training · Pause 24–48 Std.</span><span class="next-h">${head}</span><p>${text}</p>${readyHTML()}${slot.state === "pause" ? "" : windowHTML(slot)}<p class="note-line">Oberkörper und Unterkörper wechseln sich ab: Jede Muskelgruppe hat so 72–96 Stunden Erholung, auch wenn du an aufeinanderfolgenden Tagen trainierst.</p><div class="row">${extra}</div></section>`;
+  return `<section class="nextcard ${slot.state}" aria-label="Nächstes Training"><span class="next-k">Nächstes Training · Pause 24–48 Std.</span><span class="next-h">${head}</span><p>${text}</p>${readyHTML()}${slot.state === "pause" ? "" : windowHTML(slot)}${slot.state === "pause" ? "" : go}<details class="more"><summary>Warum diese Pause?</summary><p class="note-line">Oberkörper und Unterkörper wechseln sich ab: Jede Muskelgruppe hat so 72–96 Stunden Erholung, auch wenn du an aufeinanderfolgenden Tagen trainierst.</p></details><div class="row">${extra}</div></section>`;
 }
 /* Pausenfenster zwischen zwei Trainingstagen: Training · (Erholung) · Ideal · Noch gut · Spät */
 function windowHTML(slot) {
@@ -1787,7 +1983,7 @@ function spark(vals) {
 }
 function historyHTML() {
   if (!S.sessions.length) return `<div class="empty"><b>Noch kein Training gespeichert</b>Gespeicherte Einheiten erscheinen hier, neueste zuerst. Du kannst sie öffnen, bearbeiten oder löschen.</div>`;
-  let h = "";
+  let h = calendarHTML();
   for (const s of S.sessions) {
     const sets = (s.exercises || []).reduce((a, x) => a + x.sets.length, 0);
     const vol = (s.exercises || []).reduce((a, x) => a + x.sets.reduce((b, z) => b + (z.kg || 0) * (z.reps || 0), 0), 0);
@@ -1816,7 +2012,7 @@ function planHTML() {
     ${S.confirm === "newblock" ? confirmHTML("Neuen Block mit Einstiegsrunde starten? Das nächste Training zählt dann als Runde 1.", "newblock-yes", "Neuen Block starten") : `<div class="row"><button class="btn ghost" id="newblock" data-act="confirm" data-v="newblock">Neuen Block starten</button></div>`}
   </section>
   <section class="card"><h2>Übungen</h2>
-    <div class="seg" role="group" aria-label="Tag">${DAY_KEYS.map(k => `<button id="pe-day-${k}" data-act="pe-day" data-v="${k}" aria-pressed="${P.day === k}">Tag ${k}</button>`).join("")}</div>
+    <div class="seg seg4" role="group" aria-label="Tag">${DAY_KEYS.map(k => `<button id="pe-day-${k}" data-act="pe-day" data-v="${k}" aria-pressed="${P.day === k}">Tag ${k}</button>`).join("")}</div>
     <p class="note-line">Name ändern behält den Verlauf. Steigerung = Gewichtssprung, wenn alle Sätze das obere Wdh.-Ende erreichen. Der Link öffnet sich beim Tippen auf den Übungsnamen.</p>
   </section><div class="pe">`;
   list.forEach((e, i) => {
@@ -2016,8 +2212,13 @@ function coachTips() {
   else if (t && t.pct != null) {
     const weak = stalls.filter(x => isCompound(x.e)).map(x => x.e.name), key = "w-" + bl[bl.length - 1].date;
     if (goal === "cut" && t.pct < g.lo && weak.length) add(key, 0, `<b>Du verlierst ${fmtKg(Math.abs(t.pct))} % pro Woche, und ${esc(weak.slice(0, 2).join(" und "))} ${weak.length === 1 ? "stagniert" : "stagnieren"}.</b> Das Defizit ist zu groß, du riskierst Muskeln. Iss rund 200 kcal pro Tag mehr, zum Beispiel einen Skyr-Becher.`);
+    else if (goal === "cut" && t.pct > g.hi && waistDelta(21) <= -1) add(key + "-wa", 2, `<b>Die Waage steht fast, aber die Taille ist ${fmtKg(Math.abs(waistDelta(21)))} cm schmaler als vor 3 Wochen.</b> Du baust Fett ab und Muskeln auf. Kalorien noch nicht senken, nächste Woche wieder prüfen.`);
     else if (t.pct < g.lo || t.pct > g.hi) add(key, 2, `<b>Gewicht: ${t.pct >= 0 ? "+" : "−"}${fmtKg(Math.abs(t.pct))} % pro Woche, Ziel ${fmtPct(g.lo)} bis ${fmtPct(g.hi)} %.</b> ${t.pct < g.lo ? "Iss rund 150–200 kcal pro Tag mehr." : "Iss rund 150–200 kcal pro Tag weniger."}`);
   }
+  /* 3b. Protein aus „Ernährung heute“: mindestens 3 erfasste Tage der letzten 7 */
+  { const ds = []; for (let k = 1; k <= 7; k++) { const d = addDaysIso(today, -k), f = foodSum(d); if (f.n) ds.push(f); }
+    if (ds.length >= 3) { const avgP = Math.round(ds.reduce((a, f) => a + f.p, 0) / ds.length);
+      if (avgP < FOOD_GOAL.p - 25) add("prot-" + mondayOf(today), 2, `<b>Protein im Schnitt ${avgP} g pro Tag, Ziel ${FOOD_GOAL.p} g.</b> Im Defizit schützt Protein deine Muskeln. Am einfachsten: ein Skyr-Becher (S3, 28 g) oder der Shake (S1, 33 g) zusätzlich.`); } }
   /* 4. Was im nächsten Training ansteht */
   if (!S.draft) {
     const ups = planEx(nd).map(e => ({ e, r: recommend(e, lastEntry(S.sessions, e.id)) })).filter(x => x.r.up && x.r.kg != null && !x.r.reps && x.e.step > 0);
@@ -2083,6 +2284,105 @@ function summaryHTML() {
     ${m.dvol != null ? `<p class="note-line">Volumen im Vergleich zum letzten Mal an Tag ${m.day}.</p>` : ""}
     <div class="row"><button class="link" id="sum-close" data-act="sum-close">Schließen</button></div></section>`;
 }
+/* ---------- Kleine Helfer fürs Bediengefühl ---------- */
+function haptic(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 10); } catch (e) {} }
+/* Weicher Wechsel zwischen den Bereichen, wo der Browser View Transitions kann */
+function withTransition(fn) {
+  if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { try { document.startViewTransition(fn); return; } catch (e) {} }
+  fn();
+}
+/* ---------- Wochenziel und Serie (wie der Streak bei Hevy) ---------- */
+function weekCounts() {
+  const m = {};
+  for (const s of S.sessions) { const k = mondayOf(s.date), o = m[k] || (m[k] = { n: 0, cur: false }); o.n++; if (isCur(s)) o.cur = true; }
+  return m;
+}
+/* Wochen in Folge mit erreichtem Ziel. Wochen im alten 3-Tage-Plan zählen mit 3 Einheiten. Die laufende Woche zählt erst, wenn das Ziel erreicht ist. */
+function streakWeeks() {
+  const m = weekCounts(), goalOf = o => o.cur ? WEEK_GOAL : 3;
+  let wk = mondayOf(todayISO()), n = 0;
+  const cur = m[wk]; if (!(cur && cur.n >= goalOf(cur))) wk = addDaysIso(wk, -7);
+  for (;;) { const o = m[wk]; if (!o || o.n < goalOf(o)) break; n++; wk = addDaysIso(wk, -7); }
+  return n;
+}
+function streakHTML(wc) {
+  if (!S.sessions.length) return "";
+  const n = streakWeeks(), f = Math.min(1, wc / WEEK_GOAL), R = 22, C = 2 * Math.PI * R;
+  const left = Math.max(0, WEEK_GOAL - wc), dow = (new Date().getDay() + 6) % 7, daysLeft = 7 - dow;
+  const hint = left === 0 ? "Wochenziel erreicht. Stark!" : left > daysLeft ? `Noch ${left} – diese Woche wird knapp` : `Noch ${left} ${left === 1 ? "Einheit" : "Einheiten"} in ${daysLeft} ${daysLeft === 1 ? "Tag" : "Tagen"}`;
+  return `<section class="streak" aria-label="Wochenziel und Serie">
+    <div class="ring" role="img" aria-label="${wc} von ${WEEK_GOAL} Einheiten diese Woche"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="${R}" class="ring-bg"/><circle cx="26" cy="26" r="${R}" class="ring-fg${f >= 1 ? " full" : ""}" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}"/></svg><b class="num">${wc}<small>/${WEEK_GOAL}</small></b></div>
+    <div class="st-t"><span class="next-k">Diese Woche</span><b>${hint}</b></div>
+    <div class="st-s${n ? " on" : ""}"><span class="flame" aria-hidden="true">🔥</span><b class="num">${n}</b><span>${n === 1 ? "Woche" : "Wochen"}<br>Serie</span></div>
+  </section>`;
+}
+/* ---------- Trainingskalender: letzte 12 Wochen, Farbe = Trainingstag ---------- */
+function calendarHTML() {
+  const today = todayISO(), start = addDaysIso(mondayOf(today), -77), by = {};
+  for (const s of S.sessions) if (s.date >= start) (by[s.date] = by[s.date] || []).push(s);
+  const months = [];
+  let cells = "";
+  for (let w = 0; w < 12; w++) {
+    const wk = addDaysIso(start, w * 7), d0 = isoToDate(wk);
+    if (w === 0 || d0.getDate() <= 7) months.push(`<span style="grid-column:${w + 1}">${MONTHS[d0.getMonth()].slice(0, 3)}</span>`);
+    for (let k = 0; k < 7; k++) {
+      const d = addDaysIso(wk, k), ss = by[d], fut = d > today;
+      const cls = ss ? (isCur(ss[0]) ? "on" : "on old") : fut ? "fut" : "";
+      cells += `<i class="${cls}${d === today ? " now" : ""}" style="grid-column:${w + 1};grid-row:${k + 1}" ${ss ? `data-day="${ss[0].day}" data-tip="${esc(fmtDateWd(d) + ": " + ss.map(x => "Tag " + x.day).join(", "))}"` : ""}></i>`;
+    }
+  }
+  const n = S.sessions.filter(s => s.date >= start).length;
+  return `<section class="card calcard"><div class="cal-h"><h2>Kalender</h2><span class="note-line">${n} ${n === 1 ? "Training" : "Trainings"} in 12 Wochen · Serie ${streakWeeks()} ${streakWeeks() === 1 ? "Woche" : "Wochen"}</span></div>
+    <div class="cal"><div class="cal-wd" aria-hidden="true">${["Mo", "", "Mi", "", "Fr", "", "So"].map(x => `<span>${x}</span>`).join("")}</div><div class="cal-g" role="img" aria-label="Trainingskalender der letzten 12 Wochen">${cells}</div><div class="cal-m" aria-hidden="true">${months.join("")}</div></div>
+    <div class="legend">${DAY_KEYS.map(k => `<span><i class="cal-key" data-day="${k}"></i>Tag ${k}</span>`).join("")}</div></section>`;
+}
+/* ---------- Taillenumfang: zeigt Fettabbau, auch wenn die Waage steht ---------- */
+function waistList() { return Object.entries(S.data.body || {}).filter(([, x]) => x && x.waist > 0).map(([date, x]) => ({ date, v: x.waist })).sort((a, b) => a.date.localeCompare(b.date)); }
+/* Veränderung des letzten Werts gegenüber dem letzten Wert, der mindestens `days` Tage älter ist (0, wenn keiner) */
+function waistDelta(days) {
+  const wl = waistList(); if (wl.length < 2) return 0;
+  const last = wl[wl.length - 1], lim = addDaysIso(last.date, -days), prev = wl.filter(x => x.date <= lim).pop();
+  return prev ? round2(last.v - prev.v) : 0;
+}
+function waistHTML(wl) {
+  if (!wl.length) return `<p class="note-line">Taille: 1× pro Woche morgens auf Nabelhöhe messen, locker ausatmen. In der Definition sagt sie mehr über Fettabbau als die Waage.</p>`;
+  const last = wl[wl.length - 1], first = wl[0], d = round2(last.v - first.v);
+  return `<p class="note-line">Taille zuletzt <b>${fmtKg(last.v)} cm</b> (${fmtDate(last.date)})${wl.length > 1 ? ` · seit ${fmtDate(first.date)}: <b>${d > 0 ? "+" : d < 0 ? "−" : "±"}${fmtKg(Math.abs(d))} cm</b>` : ""}</p>
+    ${wl.length >= 2 ? lineChartHTML(wl.slice(-30), "Taillenumfang", "cm", wl[Math.max(0, wl.length - 30)].date, last.date) : ""}`;
+}
+/* ---------- Ernährung heute: Gerichte aus dem Ernährungsplan (docs/ernaehrungsplan.md) antippen ---------- */
+const FOOD = [
+  ["Frühstück", [["F1", "Overnight-Oats", 685, 51], ["F2", "Rührei-Wrap", 585, 37], ["F3", "Quark-Beeren-Bowl", 505, 44]]],
+  ["Mittag", [["M1", "Linsen-Bolognese", 745, 39], ["M2", "Räuchertofu-Bowl", 760, 56], ["M3", "Kichererbsen-Feta-Salat", 805, 50]]],
+  ["Abend", [["A1", "Shakshuka", 710, 45], ["A2", "Halloumi-Wraps", 740, 46], ["A3", "Linsen-Dal", 685, 48], ["A4", "Gnocchi-Pfanne", 700, 43], ["A5", "Burrito-Bowl", 785, 55]]],
+  ["Snacks", [["S1", "Shake", 255, 33], ["S2", "Körniger Frischkäse", 235, 25], ["S3", "Skyr-Becher", 200, 28], ["BR", "Brot mit Käse", 210, 12]]]
+];
+const FOOD_BY = Object.fromEntries(FOOD.flatMap(([, l]) => l.map(x => [x[0], x])));
+const FOOD_GOAL = { p: 190 };
+/* Kalorienziel je Tag: Definition laut Plan 2.600 im Schnitt, Trainingstag etwas mehr als Ruhetag */
+function foodKcal(trainDay) { const base = { cut: 2600, recomp: 3200, bulk: 3450 }[goalOf()] || 2600; return base + (trainDay ? 75 : -200); }
+function foodSum(d) {
+  const f = (S.data.food || {})[d]; let kcal = 0, p = 0, n = 0; const names = [];
+  if (f) {
+    for (const k in f.m || {}) { const x = FOOD_BY[k], c = f.m[k] || 0; if (!x || !c) continue; kcal += x[2] * c; p += x[3] * c; n += c; names.push((c > 1 ? c + "× " : "") + x[1]); }
+    for (const x of f.x || []) { kcal += x.kcal || 0; p += x.p || 0; n++; names.push(`${x.kcal} kcal`); }
+  }
+  return { kcal, p, n, names };
+}
+function foodHTML() {
+  const d = todayISO(), f = (S.data.food || {})[d] || {}, sum = foodSum(d);
+  const train = S.sessions.some(s => s.date === d) || !!(S.draft && S.draft.date === d);
+  const kT = foodKcal(train), pT = FOOD_GOAL.p, kf = Math.min(1, sum.kcal / kT), pf = Math.min(1, sum.p / pT);
+  const bar = (lab, v, t, fr, unit, over) => `<div class="fbar${over ? " over" : ""}"><div class="fbar-h"><span>${lab}</span><b class="num">${v.toLocaleString("de-DE")}<small> / ${t.toLocaleString("de-DE")} ${unit}</small></b></div><div class="fbar-t"><i style="transform:scaleX(${fr})"></i></div></div>`;
+  const open = !!S.foodOpen;
+  return `<section class="card foodcard" aria-label="Ernährung heute"><div class="cal-h"><h2>Ernährung heute</h2><span class="note-line">${train ? "Trainingstag" : "Ruhetag"} · ${GOALS[goalOf()].name}</span></div>
+    ${bar("Kalorien", sum.kcal, kT, kf, "kcal", sum.kcal > kT + 150)}${bar("Protein", sum.p, pT, pf, "g", false)}
+    ${open ? FOOD.map(([g, l]) => `<div class="fgrp"><span class="next-k">${g}</span><div class="sugg-list">${l.map(([k, n, kc, pr]) => { const c = (f.m || {})[k] || 0; return `<button class="fchip${c ? " on" : ""}" data-act="food" data-v="${k}" aria-pressed="${c > 0}"><span>${c > 1 ? `<b>${c}×</b> ` : ""}${n}</span><small class="num">${kc} kcal · ${pr} g P</small></button>`; }).join("")}</div></div>`).join("") +
+      `<div class="row frow"><input id="food-kcal" inputmode="numeric" placeholder="kcal" aria-label="Eigene Mahlzeit: kcal"><input id="food-p" inputmode="numeric" placeholder="Protein g" aria-label="Eigene Mahlzeit: Protein in Gramm"><button class="btn ghost sm" data-act="food-add">+ Eigenes</button>${(f.x || []).length ? `<button class="link" data-act="food-undo">Letztes Eigenes entfernen</button>` : ""}</div>
+      <p class="note-line">Antippen zählt ein Gericht, zweimal antippen zählt es doppelt, ein drittes Mal entfernt es. Werte aus deinem Ernährungsplan.</p>${sum.n ? `<button class="link" data-act="food-toggle">Fertig</button>` : ""}`
+      : `${sum.n ? `<p class="note-line">${esc(sum.names.join(" · "))}</p>` : ""}<button class="btn ghost sm" data-act="food-toggle">${sum.n ? "Bearbeiten" : "Mahlzeit erfassen"}</button>`}
+  </section>`;
+}
 /* ---------- Körpergewicht: Trend für Definition, Rekomposition oder Lean Bulk ---------- */
 const GOALS = { cut: { name: "Definition", lo: -0.75, hi: -0.4 }, recomp: { name: "Rekomposition", lo: -0.15, hi: 0.15 }, bulk: { name: "Lean Bulk", lo: 0.25, hi: 0.5 } };
 const goalOf = () => GOALS[S.settings.goal] ? S.settings.goal : "cut";
@@ -2101,7 +2401,7 @@ function bodyTrend(list) {
   return { now, before, kg: Math.round((now - before) * 10) / 10, pct };
 }
 function bodyHTML() {
-  const list = bodyList(), today = todayISO(), cur = S.data.body && S.data.body[today], g = GOALS[goalOf()], t = bodyTrend(list);
+  const list = bodyList(), wl = waistList(), today = todayISO(), cur = S.data.body && S.data.body[today], g = GOALS[goalOf()], t = bodyTrend(list);
   let status = `<p class="note-line">Wiege dich 3–4× pro Woche morgens nach dem Aufstehen. GymBuddy vergleicht die Wochenmittel, damit Wasser und Essen nicht täuschen.</p>`;
   if (t && t.pct != null) {
     const ok = t.pct >= g.lo && t.pct <= g.hi, low = t.pct < g.lo;
@@ -2109,10 +2409,10 @@ function bodyHTML() {
     status = `<p class="body-st ${ok ? "ok" : "off"}"><b>${t.pct >= 0 ? "+" : "−"}${fmtKg(Math.abs(t.pct))} % pro Woche</b> (${t.kg >= 0 ? "+" : "−"}${fmtKg(Math.abs(t.kg))} kg) · Ziel ${g.name}: ${fmtPct(g.lo)} bis ${fmtPct(g.hi)} %. ${tip}</p>`;
   } else if (t) status = `<p class="note-line">Ø der letzten 7 Tage: ${fmtKg(t.now)} kg. Ab der zweiten Woche zeigt GymBuddy hier, ob du im Ziel liegst.</p>`;
   const from = list.length ? list[Math.max(0, list.length - 60)].date : today;
-  return `<section class="card" id="bodycard"><h2>Körpergewicht</h2>
+  return `<section class="card" id="bodycard"><h2>Körpergewicht & Taille</h2>
     <div class="seg" role="group" aria-label="Ziel">${Object.entries(GOALS).map(([k, x]) => `<button id="goal-${k}" data-act="goal" data-v="${k}" aria-pressed="${goalOf() === k}">${x.name}</button>`).join("")}</div>
-    <div class="row"><label class="field" for="body-kg">Heute (kg)<input id="body-kg" inputmode="decimal" autocomplete="off" value="${cur ? fmtKg(cur.kg) : ""}" placeholder="${list.length ? fmtKg(list[list.length - 1].v) : "z. B. 80,5"}"></label><button class="btn primary" id="body-save" data-act="body-save">Speichern</button></div>
-    ${status}
+    <div class="row body-row"><label class="field" for="body-kg">Gewicht (kg)<input id="body-kg" inputmode="decimal" autocomplete="off" value="${cur && cur.kg > 0 ? fmtKg(cur.kg) : ""}" placeholder="${list.length ? fmtKg(list[list.length - 1].v) : "z. B. 80,5"}"></label><label class="field" for="body-waist">Taille (cm)<input id="body-waist" inputmode="decimal" autocomplete="off" value="${cur && cur.waist > 0 ? fmtKg(cur.waist) : ""}" placeholder="${wl.length ? fmtKg(wl[wl.length - 1].v) : "Nabelhöhe"}"></label><button class="btn primary" id="body-save" data-act="body-save">Speichern</button></div>
+    ${status}${waistHTML(wl)}
     ${list.length >= 2 ? lineChartHTML(list.slice(-60), "Körpergewicht", "kg", from, list[list.length - 1].date) : ""}
   </section>`;
 }
@@ -2299,7 +2599,7 @@ document.addEventListener("click", ev => {
   const act = b.dataset.act, v = b.dataset.v;
   unlockAudio();
   switch (act) {
-    case "tab": S.tab = v; S.confirm = null; render(); window.scrollTo(0, 0); return;
+    case "tab": if (S.tab === v) { window.scrollTo({ top: 0, behavior: "smooth" }); return; } S.tab = v; S.confirm = null; withTransition(() => { render(); window.scrollTo(0, 0); }); return;
     case "sync-pill": syncFromTap(true); if (!CFG.googleClientId || !linked()) { S.tab = "plan"; render(); window.scrollTo(0, 0); } return;
     case "connect": case "sync-now": syncFromTap(true); return;
     case "unlink-yes":
@@ -2358,9 +2658,32 @@ document.addEventListener("click", ev => {
     case "light-draft": setLight(v === "1"); { const y = window.scrollY; render(); window.scrollTo(0, y); } return;
     case "goal": saveSettings(Object.assign({}, S.settings, { goal: v })); render(); syncFromTap(false); return;
     case "body-save": {
-      const kg = parseNum(($("#body-kg") || {}).value);
-      if (!(kg >= 30 && kg <= 250)) { toast("Bitte ein Gewicht zwischen 30 und 250 kg eingeben."); return; }
-      S.data.body = Object.assign({}, S.data.body, { [todayISO()]: { kg: round2(kg), at: Date.now() } }); commit(); render(); toast("Gewicht gespeichert"); syncFromTap(false); return;
+      const kg = parseNum(($("#body-kg") || {}).value), wa = parseNum(($("#body-waist") || {}).value);
+      if (kg == null && wa == null) { toast("Bitte Gewicht oder Taillenumfang eingeben."); return; }
+      if (kg != null && !(kg >= 30 && kg <= 250)) { toast("Bitte ein Gewicht zwischen 30 und 250 kg eingeben."); return; }
+      if (wa != null && !(wa >= 50 && wa <= 180)) { toast("Bitte einen Taillenumfang zwischen 50 und 180 cm eingeben."); return; }
+      const old = (S.data.body || {})[todayISO()] || {}, ent = { at: Date.now() };
+      if (kg != null) ent.kg = round2(kg); else if (old.kg > 0) ent.kg = old.kg;
+      if (wa != null) ent.waist = round2(wa); else if (old.waist > 0) ent.waist = old.waist;
+      S.data.body = Object.assign({}, S.data.body, { [todayISO()]: ent }); commit(); render(); toast(kg != null && wa != null ? "Gewicht und Taille gespeichert" : kg != null ? "Gewicht gespeichert" : "Taille gespeichert"); syncFromTap(false); return;
+    }
+    case "food": {
+      const d = todayISO(), cur = Object.assign({ m: {}, x: [] }, clone((S.data.food || {})[d] || {})), n = cur.m[v] || 0;
+      if (n >= 2) delete cur.m[v]; else cur.m[v] = n + 1;
+      cur.at = Date.now(); S.data.food = Object.assign({}, S.data.food, { [d]: cur }); commit(); haptic(8); render(); syncFromTap(false); return;
+    }
+    case "food-add": {
+      const kc = parseNum(($("#food-kcal") || {}).value), pr = parseNum(($("#food-p") || {}).value) || 0;
+      if (!(kc > 0 && kc <= 3000) || pr < 0 || pr > 300) { toast("Bitte kcal (1–3000) und optional Protein in g eingeben."); return; }
+      const d = todayISO(), cur = Object.assign({ m: {}, x: [] }, clone((S.data.food || {})[d] || {}));
+      cur.x = (cur.x || []).concat([{ kcal: Math.round(kc), p: Math.round(pr) }]); cur.at = Date.now();
+      S.data.food = Object.assign({}, S.data.food, { [d]: cur }); commit(); render(); toast("Hinzugefügt"); syncFromTap(false); return;
+    }
+    case "food-toggle": S.foodOpen = !S.foodOpen; render(); return;
+    case "food-undo": {
+      const d = todayISO(), cur = Object.assign({ m: {}, x: [] }, clone((S.data.food || {})[d] || {}));
+      if (cur.x && cur.x.length) cur.x.pop(); cur.at = Date.now();
+      S.data.food = Object.assign({}, S.data.food, { [d]: cur }); commit(); render(); syncFromTap(false); return;
     }
     case "gm-save": {
       const url = ($("#gm-url").value || "").replace(/\s+/g, ""), secret = ($("#gm-secret").value || "").trim();
@@ -2412,7 +2735,7 @@ document.addEventListener("click", ev => {
     else {
       if (s.reps == null) s.reps = repPlaceholder(e, ent, rec, i);
       if (s.kg == null) s.kg = 0;
-      s.done = true; s.kgSet = true; propagate(st, i); adaptNext(e, st, i);
+      s.done = true; s.kgSet = true; propagate(st, i); adaptNext(e, st, i); haptic(12);
       checkPR(e, s);
       if (e.rest > 0) startTimer(e.rest, e.restMax, e.name);
       else { const list = draftList(), nx = list[list.findIndex(x => x.id === id) + 1]; if (nx) toast(`Direkt weiter: ${nx.name}`); }

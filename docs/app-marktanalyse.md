@@ -63,6 +63,27 @@ Hevy, Jefit und Fitbod zeigen zu jeder Übung ein kurzes Loop-Video. GymBuddy ma
 - **Nicht genutzt:** modusx-Bilder. Sie sind urheberrechtlich geschützt. Eine daraus gebaute Animation läge im öffentlichen Repo, das wäre eine Weiterverbreitung. Die modusx-Anleitungen bleiben als Link „↗“.
 - Eigene Übungen ohne Bild in der Datenbank zeigen keine Animation.
 
+## Update: Was noch gefehlt hat, und neues UI (18.12.2026)
+Ein zweiter Abgleich mit Hevy, Strong, Jefit und Fitbod hat vier Lücken gezeigt, die zu deinem Ziel passen:
+
+| Funktion | Vorbild | In GymBuddy |
+|---|---|---|
+| **Serie (Streak)** | Hevy | Ring „x von 4 diese Woche“ mit Hinweis, wie viele Einheiten in wie vielen Tagen fehlen, und die Zahl der Wochen in Folge mit erreichtem Ziel. Wochen im alten 3-Tage-Plan zählen mit 3 Einheiten. |
+| **Trainingskalender** | Hevy, Strong | Unter *Verlauf* die letzten 12 Wochen als Raster, Farbe = Tag A–D. Antippen zeigt Datum und Tag. |
+| **Körpermaße** | Strong, Jefit | **Taillenumfang** neben dem Gewicht, mit Kurve. Steht die Waage in der Definition still, die Taille ist aber in 3 Wochen mindestens 1 cm schmaler, rät der Coach, die Kalorien *nicht* zu senken (Rekomposition). Erscheint als Spalte im Blatt „Körpergewicht“. |
+| **Ernährung** | MacroFactor-Idee, in Trainings-Apps selten | Karte *Ernährung heute* auf der Startseite: Gerichte aus deinem Ernährungsplan (F1–A5, Snacks) antippen, dazu eigene Einträge mit kcal und Protein. Balken gegen 190 g Protein und das Kalorienziel (Trainingstag 2.675, Ruhetag 2.400 in der Definition). Liegt das Protein an mindestens 3 erfassten Tagen der letzten Woche im Schnitt über 25 g unter Ziel, meldet sich der Coach. Synchronisiert über Drive, eigenes Blatt „Ernährung“. |
+| **Haptik** | alle | Kurze Vibration beim Abhaken eines Satzes (nur Android, iOS erlaubt das Web-Apps nicht). |
+
+### Neues UI nach aktuellen Standards
+- **Navigation unten** mit Symbolen und aktivem Indikator (Apple Tab Bar, Material 3 Navigation Bar): mit dem Daumen erreichbar. Erneutes Antippen scrollt nach oben.
+- **Großer Titel** pro Bereich (Large Title), Kopfzeile und Navigation **durchscheinend mit Unschärfe**.
+- **Start-Knopf** direkt in der Karte „Nächstes Training“, mit der Farbe des Tages, wie „Start Workout“ bei Hevy und Strong.
+- **Schwebende Trainingsleiste** mit Pausentimer und Speichern, abgerundet und abgesetzt vom Inhalt.
+- **Sätze:** größere Flächen, der Haken springt beim Abhaken kurz auf, erledigte Werte werden grün.
+- **Segmentierte Auswahl** im iOS-Stil, weichere Karten (Radius 18 px, feine Schatten), Eingabefelder mit Fokus-Ring.
+- **Übergänge** zwischen den Bereichen (View Transitions) und sanftes Einblenden. Bei „Bewegung reduzieren“ im System ist alles aus.
+- Dunkler Modus mit tieferem Schwarz, Tageskarten und Farben der Hantelscheiben bleiben.
+
 ## Bewusst nicht umgesetzt
 - **Progress-Fotos:** Sie bräuchten viel Speicher im Drive-Sync. Fotos in der Handy-Galerie reichen.
 - **Satztypen** (Aufwärm-, Drop-, Failure-Satz): GymBuddy zeigt Aufwärmsätze getrennt an, Drop-Sätze sieht dein Plan nicht vor.

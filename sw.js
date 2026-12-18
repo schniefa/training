@@ -1,5 +1,5 @@
 /* GymBuddy – Offline-Cache. Bei Änderungen an den Dateien die Versionsnummer erhöhen. */
-const CACHE = "gymbuddy-v21";
+const CACHE = "gymbuddy-v22";
 const MEDIA = "gymbuddy-media"; /* Übungsbilder: bleiben über Versionswechsel erhalten */
 const MEDIA_HOST = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/";
 const ASSETS = ["./", "./index.html", "./config.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
