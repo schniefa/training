@@ -367,6 +367,12 @@ button.demo-th::after { content: "▶"; position: absolute; right: 2px; bottom: 
 .demo small { color: var(--muted); font-size: 11px; }
 @keyframes demo-fade { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .demo-a img + img { animation-duration: 6s; } }
+.skipped { margin: 4px 0 12px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; }
+.skipped .note-line { margin: 0 0 4px; }
+.skipped ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.skipped li { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); text-decoration: line-through; }
+.skipped li button { text-decoration: none; }
+.muted-link { color: var(--muted) !important; }
 .swap { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; display: grid; gap: 8px; }
 .swap-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 6px; align-items: center; }
 .swap-row a { color: var(--fg); font-weight: 600; text-decoration: none; font-size: 15px; }
@@ -1433,8 +1439,9 @@ function draftFromSession(s) {
 }
 function draftList() {
   const D = S.draft; if (!D) return [];
-  const ids = D.order.slice();
-  if (!D.legacy) for (const e of planEx(D.day)) if (!ids.includes(e.id) && !(D.swaps && D.swaps[e.id])) { const k = ids.findIndex(id => D.ex[id] && D.ex[id].meta.extra); ids.splice(k < 0 ? ids.length : k, 0, e.id); }
+  const sk = D.skip || {};
+  const ids = D.order.filter(id => !sk[id] && !(D.ex[id] && D.ex[id].meta && sk[D.ex[id].meta.swapFor]));
+  if (!D.legacy) for (const e of planEx(D.day)) if (!ids.includes(e.id) && !(D.swaps && D.swaps[e.id]) && !sk[e.id]) { const k = ids.findIndex(id => D.ex[id] && D.ex[id].meta.extra); ids.splice(k < 0 ? ids.length : k, 0, e.id); }
   return ids.map(id => {
     const e = planEx(D.day).find(x => x.id === id) || (D.ex[id] && D.ex[id].meta);
     if (!e) return null;
@@ -1604,6 +1611,7 @@ function workoutHTML() {
     h += lastxHTML();
     h += `<div class="reo-top"><button class="link" id="reo-start" data-act="reo-start">⇅ Reihenfolge ändern</button></div>`;
     for (const e of list) h += `<article class="ex ${isComplete(e.id) ? "complete" : ""}" id="ex-${e.id}" data-id="${e.id}">${cardInner(e, labels[e.id])}</article>`;
+    h += skippedHTML();
     h += addExHTML();
   }
   if (!S.reorder) h += `<div class="row" id="discard-row">${S.confirm === "discard-w" ? confirmHTML("Dieses Training verwerfen?", "discard-yes", "Verwerfen") : `<button class="link" id="w-discard" data-act="confirm" data-v="discard-w">Training verwerfen</button>`}</div>`;
@@ -1621,6 +1629,12 @@ function workoutHTML() {
     </div>
   </div></div>`;
   return h;
+}
+/* Für dieses Training ausgelassene Planübungen, mit Zurückholen */
+function skippedHTML() {
+  const D = S.draft, ids = Object.keys(D.skip || {}); if (!ids.length) return "";
+  const rows = ids.map(id => { const e = planEx(D.day).find(x => x.id === id) || findPlanEx(id); return e ? `<li><span>${esc(e.name)}</span><button class="link" data-act="unskip" data-v="${esc(id)}">Zurückholen</button></li>` : ""; }).join("");
+  return `<div class="skipped"><p class="note-line">Heute ausgelassen:</p><ul>${rows}</ul></div>`;
 }
 function addExHTML() {
   if (!S.addOpen) return `<div id="addex-wrap"><button class="btn ghost" id="addex-open" data-act="addex-open" style="width:100%;justify-content:center">+ Übung hinzufügen</button></div>`;
@@ -1681,7 +1695,7 @@ function cardInner(e, label) {
     </div>`;
   });
   h += `</div>${st.hint ? `<p class="set-hint">${esc(st.hint)}</p>` : ""}${calcHTML(e, st, rec)}<div class="ex-foot">
-    <span class="row"><button class="link" data-act="addset">+ Satz</button>${swapOptions(e).length ? `<button class="link" data-act="swap-open" aria-expanded="${S.swapOpen === e.id}">⇄ Tauschen</button>` : ""}${(e.extra && !e.swapFor) || (!e.swapFor && !planEx(D.day).some(x => x.id === e.id)) ? `<button class="link" data-act="rmex">Entfernen</button>` : ""}</span></div>
+    <span class="row"><button class="link" data-act="addset">+ Satz</button>${swapOptions(e).length ? `<button class="link" data-act="swap-open" aria-expanded="${S.swapOpen === e.id}">⇄ Tauschen</button>` : ""}${(e.extra && !e.swapFor) || (!e.swapFor && !planEx(D.day).some(x => x.id === e.id)) ? `<button class="link" data-act="rmex">Entfernen</button>` : `<button class="link muted-link" data-act="skipex">Heute auslassen</button>`}</span></div>
     ${S.swapOpen === e.id ? swapHTML(e) : ""}
     <input class="note" id="note-${e.id}" data-f="note" placeholder="Notiz (optional)" value="${esc(st.note)}">`;
   return h;
@@ -2379,6 +2393,7 @@ document.addEventListener("click", ev => {
     case "pe-revert": S.pe = null; render(); return;
     case "pe-save": { const p = sanitizePlan(clone(S.pe.plan)), doc = { v: PLAN_V, auto: ((S.data.plan && S.data.plan.auto) || []).slice() }; for (const k of DAY_KEYS) doc[k] = { ex: p[k].ex }; savePlanDoc(doc); S.pe = null; render(); toast("Plan gespeichert"); syncFromTap(false); return; }
     case "pe-reset": { const au = (S.data.plan && S.data.plan.auto) || []; S.data.plan = au.length ? { v: PLAN_V, auto: au } : null; } S.data.planAt = Date.now(); commit(); S.pe = null; S.confirm = null; render(); toast("Ursprünglicher Plan wiederhergestellt"); syncFromTap(false); return;
+    case "unskip": { const D = S.draft; if (D && D.skip) { delete D.skip[v]; touch(); render(); } return; }
     case "import": $("#import-file").click(); return;
     case "export-csv": exportCSV(); return;
     case "export-json": downloadFile(`gymbuddy-sicherung-${todayISO()}.json`, JSON.stringify(Object.assign({}, S.data, { garmin: undefined }), null, 1), "application/json"); return;
@@ -2407,6 +2422,16 @@ document.addEventListener("click", ev => {
   else if (act === "demo") { S.demoOpen = S.demoOpen === id ? null : id; }
   else if (act === "swap-today" || act === "swap-plan") { swapExercise(e, v, act === "swap-plan"); return; }
   else if (act === "addset") { const l = st.sets[st.sets.length - 1]; st.sets.push({ kg: l ? l.kg : null, reps: null, done: false, kgSet: false }); }
+  else if (act === "skipex") {
+    if (st.sets.some(x => x.done) && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Wirklich auslassen?"; return; }
+    const D = S.draft, orig = e.swapFor || id;
+    D.skip = Object.assign({}, D.skip, { [orig]: 1 });
+    if (D.swaps) delete D.swaps[orig];
+    /* Platz in der Reihenfolge behalten, damit „Zurückholen“ die Übung wieder an dieselbe Stelle setzt */
+    const k = D.order.indexOf(id); if (k >= 0) D.order[k] = orig;
+    D.order = D.order.filter((x, j) => x !== orig || j === D.order.indexOf(orig)); delete D.ex[id]; if (orig !== id) delete D.ex[orig];
+    S.swapOpen = null; S.demoOpen = null; touch(); render(); toast(`${e.name} heute ausgelassen`); return;
+  }
   else if (act === "rmex") {
     if (st.sets.some(x => x.done) && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Wirklich entfernen?"; return; }
     S.draft.order = S.draft.order.filter(x => x !== id); delete S.draft.ex[id]; touch(); document.getElementById("ex-" + id).remove(); updateDock(); return;
