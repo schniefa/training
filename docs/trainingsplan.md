@@ -50,7 +50,7 @@ Schreibweise: Sätze × Wiederholungen. Supersatz bedeutet: beide Übungen direk
 | 6 | Beinstrecker, Lehne zurückgestellt | 2 × 12–15 | 1:00 | 0–1 |
 | 7 | Kabel-Crunch | 2 × 10–15 | 1:00 | 0–1 |
 
-**Gestrichen gegenüber v5:** Hip Thrust, Bulgarian Split Squats als feste Übung, Beinbeuger liegend, Wadenheben sitzend, Hängendes Beinheben, Ab-Wheel. Ihr Verlauf bleibt in GymBuddy unter *Fortschritt → Frühere Übungen* sichtbar. Im Training kannst du sie über „+ Übung hinzufügen“ jederzeit wieder einbauen.
+**Gestrichen gegenüber v5:** Hip Thrust, Bulgarian Split Squats als feste Übung, Beinbeuger liegend, Wadenheben sitzend, Hängendes Beinheben, Ab-Wheel. Ihr Verlauf bleibt in GymBuddy unter *Verlauf → Übungen → Frühere Übungen* sichtbar. Im Training kannst du sie über „+ Übung hinzufügen“ jederzeit wieder einbauen.
 
 ## Sätze pro Woche (bei 3 Einheiten = 1 Runde)
 | Muskel | v5 bei 3×/Woche | v6 direkt | Frequenz |

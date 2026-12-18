@@ -2,7 +2,7 @@
 
 Stand: 18.12.2026, angepasst an Plan v6 (3 Einheiten pro Woche plus 1× Basketball). Ausgelegt auf 105 kg, 187 cm, 34 Jahre. Ovo-lacto-vegetarisch, nicht scharf, jedes Rezept in höchstens 20 Minuten. Am Tag gibt es 3 Mahlzeiten und 1 Snack, an Trainingstagen dazu einen Shake. Einkauf bei Knuspr, mittleres Budget.
 
-**In GymBuddy:** *Training → Ernährung heute → Rezepte, Tagespläne & Einkaufsliste*. Dort stehen alle Rezepte mit Zutaten, jede Zutat ist mit Knuspr verlinkt. Ein Tagesplan lässt sich mit einem Tipp für heute erfassen, und die Einkaufsliste kannst du beim Einkaufen abhaken.
+**In GymBuddy:** im eigenen Tab *Ernährung*. Oben erfasst du, was du heute gegessen hast, darunter stehen alle Rezepte mit Zutaten, jede Zutat ist mit Knuspr verlinkt. Ein Tagesplan lässt sich mit einem Tipp für heute erfassen, und die Einkaufsliste kannst du beim Einkaufen abhaken.
 
 ## Warum Definition statt Aufbau
 Mit 105 kg bei 187 cm (BMI 30) bringt ein moderates Defizit dich schneller zum Hemsworth-/Ritchson-Look als ein Aufbau. Das Krafttraining sorgt dafür, dass du dabei Fett verlierst und nicht Muskeln. Die Kraft steigt weiter, die Muskeln bleiben erhalten und wachsen höchstens leicht. Realistisch dauert die Diät 7–9 Monate.

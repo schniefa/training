@@ -567,7 +567,6 @@ main .wrap { padding-block: 16px calc(var(--tabbar-h) + 28px + env(safe-area-ins
 .fchip.on { background: var(--good-soft); border-color: var(--good); color: var(--good); }
 .fchip.on small { color: inherit; opacity: .85; }
 .foodcard > .link { justify-self: start; padding: 2px 0; }
-.back { font-size: 15px !important; padding: 0 0 4px; justify-self: start; white-space: nowrap; background: none; box-shadow: none; }
 .fgoal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
 .fgoal b { display: block; font-family: var(--font-display); font-size: 20px; }
 .dplans { display: grid; gap: 10px; }
@@ -1788,23 +1787,23 @@ function render() {
 /* Untere Navigation: Symbole als Strichzeichnung (24er Raster) */
 const TABS = [
   ["home", "Training", '<path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/>'],
+  ["food", "Ernährung", '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11"/>'],
   ["ana", "Analyse", '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
-  ["prog", "Fortschritt", '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],
   ["hist", "Verlauf", '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
   ["plan", "Plan", '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>']
 ];
 function headerHTML() {
-  const v = syncView(), cur = S.tab === "home" && S.foodPage ? ["home", "Ernährung"] : TABS.find(t => t[0] === S.tab) || TABS[0];
+  const v = syncView(), cur = TABS.find(t => t[0] === S.tab) || TABS[0];
   return `<header class="top"><div class="wrap">
     <div class="brand"><div><span class="brand-k">GymBuddy</span><h1>${cur[1]}</h1></div><button class="sync ${v.cls}" id="sync-pill" data-act="sync-pill">${esc(v.text)}</button></div>
   </div></header>
   <nav class="tabbar" aria-label="Bereiche"><div class="wrap">${TABS.map(([k, l, ic]) => `<button id="tab-${k}" data-act="tab" data-v="${k}" ${S.tab === k ? 'aria-current="page"' : ""}><span class="tb-i" aria-hidden="true"><svg viewBox="0 0 24 24">${ic}</svg></span><span class="tb-l">${l}</span></button>`).join("")}</div></nav>`;
 }
 function tabHTML() {
-  if (S.tab === "home" && S.foodPage) return foodPageHTML();
+  if (S.tab === "food") return foodHTML() + foodPageHTML();
   if (S.tab === "ana") return analysisHTML() + bodyHTML();
-  if (S.tab === "prog") return progressHTML();
-  if (S.tab === "hist") return historyHTML();
+  if (S.tab === "hist") { const v = S.histView === "sess" ? "sess" : "ex";
+    return `<div class="seg seg2" role="group" aria-label="Ansicht">${[["ex", "Übungen"], ["sess", "Trainings"]].map(([k, l]) => `<button id="hv-${k}" data-act="hist-view" data-v="${k}" aria-pressed="${v === k}">${l}</button>`).join("")}</div>` + (v === "ex" ? progressHTML() : historyHTML()); }
   if (S.tab === "plan") return planHTML();
   return homeHTML();
 }
@@ -1847,7 +1846,6 @@ function homeHTML() {
   h += `</section>`;
   h = summaryHTML() + h;
   h += feedbackHTML();
-  h += foodHTML();
   if (rec) h += recoveryHTML(rec);
   h += `<p class="note-line">Tippe auf einen Tag: Die Übungen erscheinen mit dem Gewicht vom letzten Mal oder der nächsten Steigerung. Pro Satz nur noch Wiederholungen prüfen und abhaken.</p>`;
   return h;
@@ -2474,7 +2472,7 @@ function calendarHTML() {
   const n = S.sessions.filter(s => s.date >= start).length;
   return `<section class="card calcard"><div class="cal-h"><h2>Kalender</h2><span class="note-line">${n} ${n === 1 ? "Training" : "Trainings"} in 12 Wochen · Serie ${streakWeeks()} ${streakWeeks() === 1 ? "Woche" : "Wochen"}</span></div>
     <div class="cal"><div class="cal-wd" aria-hidden="true">${["Mo", "", "Mi", "", "Fr", "", "So"].map(x => `<span>${x}</span>`).join("")}</div><div class="cal-g" role="img" aria-label="Trainingskalender der letzten 12 Wochen">${cells}</div><div class="cal-m" aria-hidden="true">${months.join("")}</div></div>
-    <div class="legend">${DAY_KEYS.map(k => `<span><i class="cal-key" data-day="${k}"></i>Tag ${k}</span>`).join("")}</div></section>`;
+    <div class="legend">${DAY_KEYS.map(k => `<span><i class="cal-key" data-day="${k}"></i>Tag ${k}</span>`).join("")}${S.sessions.some(x => !DAY_KEYS.includes(x.day)) ? `<span><i class="cal-key" data-day="D"></i>Tag D (alter Plan)</span>` : ""}</div></section>`;
 }
 /* ---------- Taillenumfang: zeigt Fettabbau, auch wenn die Waage steht ---------- */
 function waistList() { return Object.entries(S.data.body || {}).filter(([, x]) => x && x.waist > 0).map(([date, x]) => ({ date, v: x.waist })).sort((a, b) => a.date.localeCompare(b.date)); }
@@ -2561,8 +2559,7 @@ function dayPlanSum(ids) { return ids.reduce((a, k) => { const x = FOOD_BY[k], r
 const ingLink = (id, label) => { const g = ING[id]; return g ? `<a class="kn" href="${esc(g[1])}" target="_blank" rel="noopener">${esc(label || g[0])}</a>` : esc(label || id); };
 function foodPageHTML() {
   const today = (S.data.food || {})[todayISO()] || {}, shop = LS.get("shop") || {}, maint = { cut: "2.950–3.100", recomp: "2.950–3.100", bulk: "2.950–3.100" }[goalOf()];
-  let h = `<button class="link back" data-act="food-page" data-v="">‹ Zurück zum Training</button>
-  <section class="card"><h2>Tagesziel · ${GOALS[goalOf()].name}</h2>
+  let h = `<section class="card"><h2>Tagesziel · ${GOALS[goalOf()].name}</h2>
     <div class="fgoal"><div><span class="next-k">Trainingstag</span><b class="num">${foodKcal(true).toLocaleString("de-DE")} kcal</b></div><div><span class="next-k">Ruhetag</span><b class="num">${foodKcal(false).toLocaleString("de-DE")} kcal</b></div>
     <div><span class="next-k">Protein</span><b class="num">${FOOD_GOAL.lo}–${FOOD_GOAL.hi} g</b></div><div><span class="next-k">Fett</span><b class="num">60–80 g</b></div></div>
     <p class="note-line">Erhaltungsbedarf geschätzt ${maint} kcal. Nach 3–4 Wochen zeigt dein Gewichtstrend unter <i>Analyse</i>, ob das stimmt. Protein mindestens ${FOOD_GOAL.min} g, Fett im Wochenschnitt nie unter 60 g. Kreatin 3–5 g täglich, 7–9 h Schlaf.</p></section>`;
@@ -2595,14 +2592,14 @@ function foodHTML() {
   const train = S.sessions.some(s => s.date === d) || !!(S.draft && S.draft.date === d);
   const kT = foodKcal(train), pT = FOOD_GOAL.p, kf = Math.min(1, sum.kcal / kT), pf = Math.min(1, sum.p / pT);
   const bar = (lab, v, t, fr, unit, over) => `<div class="fbar${over ? " over" : ""}"><div class="fbar-h"><span>${lab}</span><b class="num">${v.toLocaleString("de-DE")}<small> / ${t.toLocaleString("de-DE")} ${unit}</small></b></div><div class="fbar-t"><i style="transform:scaleX(${fr})"></i></div></div>`;
-  const open = !!S.foodOpen;
+  const open = S.foodOpen !== false;
   return `<section class="card foodcard" aria-label="Ernährung heute"><div class="cal-h"><h2>Ernährung heute</h2><span class="note-line">${train ? "Trainingstag" : "Ruhetag"} · ${GOALS[goalOf()].name}</span></div>
     ${bar("Kalorien", sum.kcal, kT, kf, "kcal", sum.kcal > kT + 150)}${bar("Protein", sum.p, pT, pf, "g", false)}
     ${open ? FOOD.map(([g, l]) => `<div class="fgrp"><span class="next-k">${g}</span><div class="sugg-list">${l.map(([k, n, kc, pr]) => { const c = (f.m || {})[k] || 0; return `<button class="fchip${c ? " on" : ""}" data-act="food" data-v="${k}" aria-pressed="${c > 0}"><span>${c > 1 ? `<b>${c}×</b> ` : ""}${n}</span><small class="num">${kc} kcal · ${pr} g P</small></button>`; }).join("")}</div></div>`).join("") +
       `<div class="row frow"><input id="food-kcal" inputmode="numeric" placeholder="kcal" aria-label="Eigene Mahlzeit: kcal"><input id="food-p" inputmode="numeric" placeholder="Protein g" aria-label="Eigene Mahlzeit: Protein in Gramm"><button class="btn ghost sm" data-act="food-add">+ Eigenes</button>${(f.x || []).length ? `<button class="link" data-act="food-undo">Letztes Eigenes entfernen</button>` : ""}</div>
       <p class="note-line">Antippen zählt ein Gericht, zweimal antippen zählt es doppelt, ein drittes Mal entfernt es. Werte aus deinem Ernährungsplan.</p>${sum.n ? `<button class="link" data-act="food-toggle">Fertig</button>` : ""}`
       : `${sum.n ? `<p class="note-line">${esc(sum.names.join(" · "))}</p>` : ""}<button class="btn ghost sm" data-act="food-toggle">${sum.n ? "Bearbeiten" : "Mahlzeit erfassen"}</button>`}
-    <button class="link" data-act="food-page" data-v="1">Rezepte, Tagespläne & Einkaufsliste ›</button>
+
   </section>`;
 }
 /* ---------- Körpergewicht: Trend für Definition, Rekomposition oder Lean Bulk ---------- */
@@ -2821,7 +2818,7 @@ document.addEventListener("click", ev => {
   const act = b.dataset.act, v = b.dataset.v;
   unlockAudio();
   switch (act) {
-    case "tab": if (S.foodPage) { S.foodPage = false; if (S.tab === v) { withTransition(() => { render(); window.scrollTo(0, 0); }); return; } } if (S.tab === v) { window.scrollTo({ top: 0, behavior: "smooth" }); return; } S.tab = v; S.confirm = null; withTransition(() => { render(); window.scrollTo(0, 0); }); return;
+    case "tab": if (v === "prog") { S.tab = "hist"; S.histView = "ex"; } if (S.tab === v) { window.scrollTo({ top: 0, behavior: "smooth" }); return; } S.tab = v; S.confirm = null; withTransition(() => { render(); window.scrollTo(0, 0); }); return;
     case "sync-pill": syncFromTap(true); if (!CFG.googleClientId || !linked()) { S.tab = "plan"; render(); window.scrollTo(0, 0); } return;
     case "connect": case "sync-now": syncFromTap(true); return;
     case "unlink-yes":
@@ -2902,8 +2899,9 @@ document.addEventListener("click", ev => {
       cur.x = (cur.x || []).concat([{ kcal: Math.round(kc), p: Math.round(pr) }]); cur.at = Date.now();
       S.data.food = Object.assign({}, S.data.food, { [d]: cur }); commit(); render(); toast("Hinzugefügt"); syncFromTap(false); return;
     }
-    case "food-toggle": S.foodOpen = !S.foodOpen; render(); return;
-    case "food-page": S.foodPage = !!v; withTransition(() => { render(); window.scrollTo(0, 0); }); return;
+    case "food-toggle": S.foodOpen = S.foodOpen === false; render(); return;
+    case "food-page": S.tab = v ? "food" : "home"; withTransition(() => { render(); window.scrollTo(0, 0); }); return;
+    case "hist-view": S.histView = v; withTransition(() => { render(); }); return;
     case "food-plan": {
       const pl = DAYPLANS.find(x => x[0] === v); if (!pl) return;
       const d = todayISO(), cur = Object.assign({ m: {}, x: [] }, clone((S.data.food || {})[d] || {}));

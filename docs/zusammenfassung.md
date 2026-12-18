@@ -14,6 +14,7 @@ Stand: 18.12.2026
 | 7 | Rezepte, Tagespläne und Einkaufsliste in der App, Zutaten mit Knuspr verlinkt | App |
 | 8 | Übungslinks führen direkt zur modusx-Seite statt zur Google-Suche | App |
 | 9 | Gewichtsvorschlag für Übungen ohne Verlauf | App |
+| 10 | Verlauf und Fortschritt in einem Tab, Ernährung als eigener Tab | App |
 
 ## 1. Trainingsplan ([trainingsplan.md](trainingsplan.md))
 - **Ziel:** Kraft aufbauen und eine athletische Figur bekommen, im Stil von Hemsworth oder Ritchson. Ausgangsdaten: 105 kg, 187 cm, 34 Jahre. Aktuelle Phase ist **Definition**. Der Lean Bulk beginnt, wenn Taille, Fotos und Körperfett-Trend (ca. 12–15 %) passen, nicht bei einem festen Gewicht.
@@ -28,7 +29,7 @@ Stand: 18.12.2026
 - **Werte:** Etwa 2.600 kcal im Schnitt und 170–190 g Protein (Ziel ~180 g). Grundlage: Erhaltungsbedarf etwa 2.950–3.100 kcal. Ziel ist ein Gewichtsverlust von etwa 0,5 % pro Woche.
 - **Rezepte:** Vegetarisch (ovo-lacto), nicht scharf, maximal 20 Minuten. Das ergibt 3 Mahlzeiten und 1 Snack mit Makros. Statt eines Wochenplans gibt es 4 Trainingstag- und 3 Ruhetag-Pläne, passend zum rollierenden Training.
 - **Einkaufsliste:** Produkte von Knuspr, z. B. Skyr, körniger Frischkäse, Hüttenkäse, Räuchertofu, Whey, Linsen und Edamame.
-- **In der App:** Unter *Ernährung heute* Gerichte antippen, GymBuddy zählt kcal und Protein gegen das Tagesziel. Die Seite *Rezepte, Tagespläne & Einkaufsliste* zeigt alle Rezepte mit Zutaten. Jede Zutat ist mit Knuspr verlinkt, ein Tagesplan lässt sich mit einem Tipp erfassen, die Einkaufsliste lässt sich abhaken.
+- **In der App:** eigener Tab *Ernährung*. Oben Gerichte antippen, GymBuddy zählt kcal und Protein gegen das Tagesziel. Darunter stehen Tagesziel, Tagespläne, alle Rezepte mit Zutaten und die Einkaufsliste. Jede Zutat ist mit Knuspr verlinkt, ein Tagesplan lässt sich mit einem Tipp erfassen, die Einkaufsliste lässt sich abhaken.
 - **Offene Punkte:** Kreatin war bei Knuspr nicht zu finden. Das Budget von 80–100 € ist geschätzt und nicht geprüft.
 
 ## 3. Prüfung des Plans ([Bericht](../reports/Trainingsplan%20Prüfung%20Definition.md))
@@ -50,7 +51,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Plan A–C (v6):** rollierender 3-Tage-Zyklus. Die App schlägt den nächsten Tag der Runde vor, egal an welchem Wochentag.
 - **Tag B vorziehen:** Link unter dem Start-Knopf. Hat Garmin gestern oder heute Basketball erfasst, ist er hervorgehoben. Danach schlägt die App den ausgelassenen Tag vor.
 - **Einheiten pro Woche:** 3 (Standard) oder 4, einstellbar unter *Plan → Trainingsblock*. Danach richten sich Wochenziel, Serie und das Pausenfenster: Bei 3 Einheiten sind bis zu 2 Ruhetage im grünen Bereich (z. B. Fr → Mo).
-- **Verlauf aus Plan v5:** bleibt erhalten. Alte Trainings tragen den Zusatz „(Plan A–D)“, gestrichene Übungen stehen unter *Fortschritt → Frühere Übungen*. Mit v6 hat ein neuer Block begonnen.
+- **Verlauf aus Plan v5:** bleibt erhalten. Alte Trainings tragen den Zusatz „(Plan A–D)“, gestrichene Übungen stehen unter *Verlauf → Übungen → Frühere Übungen*. Mit v6 hat ein neuer Block begonnen.
 - **Start-Knopf:** Die Karte „Nächstes Training“ zeigt den idealen Zeitpunkt und startet den nächsten Tag direkt.
 - **Gewichtsvorschlag für neue Übungen:** Ohne Verlauf rechnet GymBuddy aus einer verwandten Übung um (bester Satz → e1RM × Kraftverhältnis, Gewicht für das obere Ende des Bereichs mit RIR 3). Ohne verwandte Übung gibt es einen vorsichtigen Richtwert. Körpergewichtsübungen starten ohne Zusatz.
 - **Übungen tauschen:** „⇄ Tauschen“ gilt nur heute oder dauerhaft im Plan. Jede Übung behält ihren eigenen Verlauf.
@@ -74,24 +75,25 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 
 ### Motivation und Verlauf
 - **Wochenziel und Serie:** Ein Ring zeigt „x von 3 diese Woche“ und wie viele Einheiten in wie vielen Tagen noch fehlen. Daneben steht, wie viele Wochen in Folge das Ziel erreicht wurde.
-- **Trainingskalender:** Unter *Verlauf* die letzten 12 Wochen, Farbe = Tag A, B oder C.
+- **Verlauf:** ein Tab mit Umschalter. *Übungen* zeigt die Entwicklung je Übung mit Kurve, Rekorden und früheren Übungen (bisher „Fortschritt“). *Trainings* zeigt den Kalender der letzten 12 Wochen (Farbe = Tag A, B oder C, alte D-Tage lila) und alle Einheiten zum Öffnen, Bearbeiten oder Löschen.
 
 ### Körper und Ernährung
 - **Körpergewicht und Taille:** Eintrag mit Wochentrend und Abgleich mit dem Ziel (Definition, Rekomposition oder Lean Bulk), dazu der Taillenumfang mit Kurve.
 - **Ernährung heute:** Gerichte aus dem Ernährungsplan antippen oder eigene kcal und Protein eintragen.
+  - Eigener Tab *Ernährung*, die Karte auf der Trainingsseite ist dorthin umgezogen.
   - Balken zeigen den Stand gegen 180 g Protein und das Kalorienziel: in der Definition 2.675 kcal am Trainingstag und 2.400 kcal am Ruhetag.
   - Rezepte mit Knuspr-Links, 7 Tagespläne und eine Einkaufsliste zum Abhaken (bleibt nur auf dem Handy, nicht in Drive).
   - Gewicht, Taille und Ernährung gehen über Drive auch in die Google-Tabelle, als Blätter „Körpergewicht“ und „Ernährung“.
 
 ### Design
-- **Navigation unten:** mit Symbolen, mit dem Daumen erreichbar. Erneutes Antippen scrollt nach oben.
+- **Navigation unten:** 5 Tabs: Training, Ernährung, Analyse, Verlauf, Plan. Mit Symbolen, mit dem Daumen erreichbar. Erneutes Antippen scrollt nach oben.
 - **Kopfzeile:** großer Titel pro Bereich. Kopfzeile und Navigation sind durchscheinend mit Unschärfe.
 - **Training:** Pausentimer und Speichern sitzen in einer schwebenden Leiste.
 - **Optik:** weichere Karten, Auswahlschalter im iOS-Stil, sanfte Übergänge. Bei „Bewegung reduzieren“ im System sind die Animationen aus.
 - **Farben:** heller und dunkler Modus. Die Tagesfarben folgen den Hantelscheiben.
 
 ## 6. Technik und Stand
-- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v26.
+- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v27.
 - **Getestet:**
   - Die früheren Funktionen im Browser mit den echten Trainingsdaten.
   - Serie, Kalender, Taille, Ernährung und das neue UI im Browser mit Testdaten, hell und dunkel.
@@ -105,6 +107,6 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Kreatin:** Bei Knuspr nicht gefunden, eine andere Quelle ist nötig.
 - **Körpergewicht und Taille:** Gewicht 3–4× pro Woche, Taille 1× pro Woche eintragen. Der Coach braucht die Werte für seine Tipps zum Abnehmtempo.
 - **Ernährung:** Die Mahlzeiten möglichst täglich antippen, damit der Protein-Hinweis greift.
-- **Auf dem Handy prüfen:** die Navigation unten, die schwebende Leiste im Training, die Ernährungsseite und ob die Knuspr-Links in der Knuspr-App oder im Browser aufgehen.
+- **Auf dem Handy prüfen:** die Navigation unten, die schwebende Leiste im Training, den Ernährung-Tab und ob die Knuspr-Links in der Knuspr-App oder im Browser aufgehen.
 - **Budget:** Die 80–100 € pro Woche sind geschätzt. Nach dem ersten Einkauf mit der Einkaufsliste vergleichen.
 - **Erster Block v6:** Nach etwa 6 Wochen (Deload in Runde 6) prüfen, ob die Kraft steigt und die Schultern genug Sätze bekommen.
