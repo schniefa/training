@@ -98,9 +98,11 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
   - Die früheren Funktionen im Browser mit den echten Trainingsdaten.
   - Serie, Kalender, Taille, Ernährung und das neue UI im Browser mit Testdaten, hell und dunkel.
   - Plan v6 im Browser: Umstellung von A–D, Reihenfolge A → B → C, „Tag B vorziehen“ und Rundenwechsel.
-  - Ernährungsseite im Browser: Tagesplan übernehmen, Rezepte aufklappen, Einkaufsliste abhaken. Alle Übungslinks im Plan zeigen auf modusx.de.
+  - Ernährung-Tab im Browser: Gerichte erfassen, Tagesplan übernehmen, Rezepte aufklappen, Einkaufsliste abhaken. Alle Übungslinks im Plan zeigen auf modusx.de.
+  - Gewichtsvorschlag mit Testdaten: z. B. Kurzhantel-Bankdrücken ~12 kg je Hand aus Bankdrücken Langhantel 37,5 × 7, Seitheben Maschine ~20 kg als Richtwert.
+  - Verlauf-Tab: Umschalter Übungen/Trainings, alte Einheiten öffnen und bearbeiten.
   - Auf dem Handy steht der Test noch aus.
-- **Nicht geprüft:** Die Knuspr-Links stammen aus der Websuche. Knuspr sperrt automatische Abrufe, deshalb konnte ich sie nicht öffnen. Einzelne Produkte können ausverkauft oder umbenannt sein. Zutaten ohne festes Produkt führen zur Knuspr-Suche.
+- **Nicht geprüft:** Die Umrechnungsfaktoren für den Gewichtsvorschlag sind grobe Richtwerte, Maschinen unterscheiden sich je nach Gym stark. Die Knuspr-Links stammen aus der Websuche. Knuspr sperrt automatische Abrufe, deshalb konnte ich sie nicht öffnen. Einzelne Produkte können ausverkauft oder umbenannt sein. Zutaten ohne festes Produkt führen zur Knuspr-Suche.
 - Zugangsdaten wie das Garmin-Secret sind nicht im Repo.
 
 ## 7. Offen
@@ -109,4 +111,5 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Ernährung:** Die Mahlzeiten möglichst täglich antippen, damit der Protein-Hinweis greift.
 - **Auf dem Handy prüfen:** die Navigation unten, die schwebende Leiste im Training, den Ernährung-Tab und ob die Knuspr-Links in der Knuspr-App oder im Browser aufgehen.
 - **Budget:** Die 80–100 € pro Woche sind geschätzt. Nach dem ersten Einkauf mit der Einkaufsliste vergleichen.
+- **Gewichtsvorschlag:** Bei den ersten neuen Übungen beobachten, ob die Vorschläge passen, und bei Bedarf die Faktoren anpassen.
 - **Erster Block v6:** Nach etwa 6 Wochen (Deload in Runde 6) prüfen, ob die Kraft steigt und die Schultern genug Sätze bekommen.
