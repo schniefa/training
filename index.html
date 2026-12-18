@@ -810,8 +810,80 @@ function lastEntry(sessions, exId, beforeIso, excludeId) {
 }
 /* Double progression: all planned sets at the top of the rep range with the same weight -> add one step. */
 const lastRir = e => { const s = (e.sets || []).filter(x => x.rir != null); return s.length ? s[s.length - 1].rir : (e.rir == null ? null : e.rir); };
+/* Gewichtsvorschlag für Übungen ohne Verlauf.
+   1) Aus einer verwandten Übung mit Verlauf: e1RM × Faktor (grobe Kraftverhältnisse, Kurzhantel = je Hand),
+      dann Gewicht für das obere Ende des Wdh.-Bereichs mit RIR 3, abgerundet auf die Gewichtsstufe.
+   2) Sonst ein vorsichtiger Startwert. Liegt Satz 1 deutlich über dem Zielbereich, erhöht die App die Folgesätze ohnehin. */
+const REL = {
+  "kniebeuge langhantel": [["hackenschmidt-kniebeuge (hack squat)", 0.8], ["frontkniebeuge", 1.2], ["beinpresse", 0.45], ["rumänisches kreuzheben langhantel", 1.0], ["kreuzheben konventionell", 0.8]],
+  "frontkniebeuge": [["kniebeuge langhantel", 0.8]],
+  "hackenschmidt-kniebeuge (hack squat)": [["kniebeuge langhantel", 1.2], ["beinpresse", 0.55]],
+  "beinpresse": [["kniebeuge langhantel", 2.0], ["hackenschmidt-kniebeuge (hack squat)", 1.6]],
+  "rumänisches kreuzheben langhantel": [["kreuzheben konventionell", 0.75], ["kniebeuge langhantel", 0.95], ["hip thrust langhantel", 0.7], ["bankdrücken langhantel", 1.1]],
+  "kreuzheben konventionell": [["rumänisches kreuzheben langhantel", 1.3], ["kniebeuge langhantel", 1.2]],
+  "bankdrücken langhantel": [["bankdrücken kurzhantel", 2.5], ["schrägbankdrücken langhantel 30°", 1.2], ["schrägbankdrücken kurzhantel 30°", 2.9], ["brustpresse maschine", 0.9]],
+  "bankdrücken kurzhantel": [["bankdrücken langhantel", 0.4], ["schrägbankdrücken kurzhantel 30°", 1.15]],
+  "schrägbankdrücken kurzhantel 30°": [["bankdrücken kurzhantel", 0.85], ["bankdrücken langhantel", 0.35]],
+  "schrägbankdrücken langhantel 30°": [["bankdrücken langhantel", 0.82]],
+  "brustpresse maschine": [["bankdrücken langhantel", 1.0], ["bankdrücken kurzhantel", 2.5]],
+  "military press langhantel stehend": [["schulterdrücken kurzhantel sitzend", 2.0], ["bankdrücken langhantel", 0.62]],
+  "schulterdrücken kurzhantel sitzend": [["military press langhantel stehend", 0.45], ["bankdrücken kurzhantel", 0.65]],
+  "latzug breiter obergriff": [["latzug eng, neutraler griff", 0.95], ["rudern maschine mit brustauflage", 0.8], ["langhantelrudern vorgebeugt", 1.2]],
+  "latzug eng, neutraler griff": [["latzug breiter obergriff", 1.05], ["rudern maschine mit brustauflage", 0.85]],
+  "langhantelrudern vorgebeugt": [["t-bar-rudern", 1.0], ["bankdrücken langhantel", 0.85], ["latzug breiter obergriff", 0.8]],
+  "rudern maschine mit brustauflage": [["langhantelrudern vorgebeugt", 1.2], ["latzug breiter obergriff", 1.1], ["t-bar-rudern", 1.2]],
+  "t-bar-rudern": [["langhantelrudern vorgebeugt", 1.0]],
+  "seitheben kurzhantel": [["seitheben am kabel", 1.3], ["schulterdrücken kurzhantel sitzend", 0.4], ["military press langhantel stehend", 0.18]],
+  "seitheben am kabel": [["seitheben kurzhantel", 0.75]],
+  "seitheben sitzend kurzhantel": [["seitheben kurzhantel", 0.9]],
+  "face pulls am seil": [["reverse butterfly maschine", 0.7], ["latzug breiter obergriff", 0.35]],
+  "reverse butterfly maschine": [["face pulls am seil", 1.4]],
+  "sz-curls": [["langhantel-curls", 0.95], ["hammercurls", 2.0], ["bayesian curls", 2.5]],
+  "langhantel-curls": [["sz-curls", 1.05]],
+  "hammercurls": [["sz-curls", 0.45]],
+  "bayesian curls": [["sz-curls", 0.35], ["hammercurls", 0.75]],
+  "french press sz-stange schrägbank": [["trizepsstrecken über kopf am kabel", 1.0], ["sz-curls", 1.0], ["bankdrücken langhantel", 0.4]],
+  "trizepsstrecken über kopf am kabel": [["french press sz-stange schrägbank", 1.0], ["trizepsdrücken kabel mit seil", 0.9]],
+  "trizepsdrücken kabel mit seil": [["trizepsstrecken über kopf am kabel", 1.1]],
+  "beinbeuger sitzend": [["beinbeuger liegend", 1.15], ["beinstrecker", 0.75]],
+  "beinbeuger liegend": [["beinbeuger sitzend", 0.85]],
+  "beinstrecker": [["beinbeuger sitzend", 1.3], ["beinpresse", 0.3]],
+  "wadenheben stehend": [["wadenheben sitzend", 1.4], ["beinpresse", 0.6]],
+  "wadenheben sitzend": [["wadenheben stehend", 0.7]],
+  "kabel-crunch kniend": [["latzug breiter obergriff", 0.6]]
+};
+/* Vorsichtige Startwerte (kg, Kurzhantel je Hand), falls keine verwandte Übung einen Verlauf hat */
+const START_KG = {
+  "kniebeuge langhantel": 40, "frontkniebeuge": 30, "beinpresse": 80, "rumänisches kreuzheben langhantel": 40, "kreuzheben konventionell": 50,
+  "bankdrücken langhantel": 30, "bankdrücken kurzhantel": 14, "schrägbankdrücken kurzhantel 30°": 12, "schrägbankdrücken langhantel 30°": 25, "brustpresse maschine": 30,
+  "military press langhantel stehend": 25, "schulterdrücken kurzhantel sitzend": 10, "latzug breiter obergriff": 40, "latzug eng, neutraler griff": 40,
+  "langhantelrudern vorgebeugt": 30, "rudern maschine mit brustauflage": 40, "t-bar-rudern": 30, "seitheben kurzhantel": 6, "seitheben am kabel": 5,
+  "seitheben maschine": 20, "face pulls am seil": 15, "reverse butterfly maschine": 25, "sz-curls": 20, "hammercurls": 10, "bayesian curls": 7.5,
+  "french press sz-stange schrägbank": 15, "trizepsstrecken über kopf am kabel": 15, "trizepsdrücken kabel mit seil": 15, "beinbeuger sitzend": 30,
+  "beinbeuger liegend": 25, "beinstrecker": 30, "wadenheben stehend": 40, "wadenheben sitzend": 30, "kabel-crunch kniend": 30
+};
+function refE1rm(name) {
+  const n = name.toLowerCase();
+  for (const s of S.sessions) for (const x of s.exercises || []) {
+    if (String(x.name || "").toLowerCase() !== n) continue;
+    const v = Math.max(0, ...(x.sets || []).map(z => e1rm(z.kg, z.reps)));
+    if (v > 0) return { v, s, x };
+  }
+  return null;
+}
+function firstGuess(ex) {
+  if (!ex || ex.bw) return null;
+  const key = String(ex.name || "").trim().toLowerCase(), step = ex.step > 0 ? ex.step : 2.5, reps = (ex.max || ex.min || 10) + 3;
+  for (const [ref, f] of REL[key] || []) {
+    const r = refE1rm(ref); if (!r) continue;
+    const kg = floorStep(r.v * f / (1 + reps / 30), step);
+    if (kg > 0) { const top = r.x.sets.reduce((a, z) => e1rm(z.kg, z.reps) > e1rm(a.kg, a.reps) ? z : a, r.x.sets[0]); return { kg, text: `Erstes Mal ~${kgLabel(ex, kg)} · aus ${r.x.name} ${fmtKg(top.kg)} × ${top.reps}` }; }
+  }
+  if (START_KG[key]) return { kg: START_KG[key], text: `Erstes Mal ~${kgLabel(ex, START_KG[key])} · Richtwert, vorsichtig starten` };
+  return null;
+}
 function recommend(ex, entry) {
-  if (!entry) return { kg: null, up: false, text: ex.max ? "Erstes Mal: Arbeitsgewicht finden" : "Neue Übung" };
+  if (!entry) { const g = ex.max ? firstGuess(ex) : null; return g ? { kg: g.kg, up: false, first: true, text: g.text } : { kg: null, up: false, text: ex.max ? (ex.bw ? "Erstes Mal: ohne Zusatzgewicht starten" : "Erstes Mal: Arbeitsgewicht finden") : "Neue Übung" }; }
   const sets = entry.e.sets.filter(x => (x.reps || 0) > 0);
   if (!sets.length) return { kg: null, up: false, text: "Erstes Mal: Arbeitsgewicht finden" };
   const W = Math.max(...sets.map(x => x.kg || 0));

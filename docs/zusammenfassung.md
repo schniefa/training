@@ -13,6 +13,7 @@ Stand: 18.12.2026
 | 6 | Ernährung angepasst: Erhaltungsbedarf 2.950–3.100 kcal, Protein 170–190 g, Tagespläne statt Wochenplan | App, Ernährungsplan |
 | 7 | Rezepte, Tagespläne und Einkaufsliste in der App, Zutaten mit Knuspr verlinkt | App |
 | 8 | Übungslinks führen direkt zur modusx-Seite statt zur Google-Suche | App |
+| 9 | Gewichtsvorschlag für Übungen ohne Verlauf | App |
 
 ## 1. Trainingsplan ([trainingsplan.md](trainingsplan.md))
 - **Ziel:** Kraft aufbauen und eine athletische Figur bekommen, im Stil von Hemsworth oder Ritchson. Ausgangsdaten: 105 kg, 187 cm, 34 Jahre. Aktuelle Phase ist **Definition**. Der Lean Bulk beginnt, wenn Taille, Fotos und Körperfett-Trend (ca. 12–15 %) passen, nicht bei einem festen Gewicht.
@@ -51,6 +52,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Einheiten pro Woche:** 3 (Standard) oder 4, einstellbar unter *Plan → Trainingsblock*. Danach richten sich Wochenziel, Serie und das Pausenfenster: Bei 3 Einheiten sind bis zu 2 Ruhetage im grünen Bereich (z. B. Fr → Mo).
 - **Verlauf aus Plan v5:** bleibt erhalten. Alte Trainings tragen den Zusatz „(Plan A–D)“, gestrichene Übungen stehen unter *Fortschritt → Frühere Übungen*. Mit v6 hat ein neuer Block begonnen.
 - **Start-Knopf:** Die Karte „Nächstes Training“ zeigt den idealen Zeitpunkt und startet den nächsten Tag direkt.
+- **Gewichtsvorschlag für neue Übungen:** Ohne Verlauf rechnet GymBuddy aus einer verwandten Übung um (bester Satz → e1RM × Kraftverhältnis, Gewicht für das obere Ende des Bereichs mit RIR 3). Ohne verwandte Übung gibt es einen vorsichtigen Richtwert. Körpergewichtsübungen starten ohne Zusatz.
 - **Übungen tauschen:** „⇄ Tauschen“ gilt nur heute oder dauerhaft im Plan. Jede Übung behält ihren eigenen Verlauf.
 - **Ausführung:** Jede Karte zeigt einen kurzen Technik-Tipp, eine Animation und einen Link direkt zur passenden Übungsseite auf modusx.de. Für Alternativen ohne eigene Seite öffnet sich die Suche von modusx.de.
   - Die Animation blendet Start- und Endposition im Wechsel über, wie ein GIF.
@@ -89,7 +91,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Farben:** heller und dunkler Modus. Die Tagesfarben folgen den Hantelscheiben.
 
 ## 6. Technik und Stand
-- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v25.
+- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v26.
 - **Getestet:**
   - Die früheren Funktionen im Browser mit den echten Trainingsdaten.
   - Serie, Kalender, Taille, Ernährung und das neue UI im Browser mit Testdaten, hell und dunkel.

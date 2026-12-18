@@ -72,7 +72,7 @@ Mehr Volumen kommt in dieser Reihenfolge dazu: Bleiben Kraft und Erholung 3–4 
 - **Doppelte Progression:** Schaffst du das obere Ende des Wiederholungsbereichs, schlägt GymBuddy die nächste Steigerung vor (2,5 kg an der Langhantel, 2 kg an Kurzhanteln, 5 kg an Maschinen). Sonst bleibt das Gewicht gleich, und du steigerst die Wiederholungen.
 - **Kleine Gewichte:** Bei Seitheben und Curls zuerst die Wiederholungen bis ans obere Ende ausreizen, von 8 auf 10 kg sind es +25 %. Am Kabel lässt sich feiner steigern.
 - **RIR (Wiederholungen in Reserve):** Grundübungen 1–2, Isolation 0–1. Bei RIR 4 oder mehr den nächsten Satz schwerer machen.
-- **Neue Übungen:** Beim ersten Mal zeigt GymBuddy „Erstes Mal: Arbeitsgewicht finden“ (RIR 3). Eine eigene Einstiegsrunde für den ganzen Block gibt es nicht mehr.
+- **Neue Übungen:** Beim ersten Mal schlägt GymBuddy ein Gewicht vor, mit RIR 3. Hast du eine verwandte Übung schon gemacht, rechnet die App aus deren bestem Satz um (z. B. Kurzhantel-Bankdrücken aus Langhantel-Bankdrücken). Sonst gibt sie einen vorsichtigen Richtwert vor. Liegt Satz 1 deutlich über dem Zielbereich, erhöht sie die Folgesätze. Eine eigene Einstiegsrunde für den ganzen Block gibt es nicht mehr.
 - **Tempo:** kontrolliert ablassen, kraftvoll drücken oder ziehen.
 
 ## Block (6 Runden, bei 3 Einheiten etwa 6 Wochen)
