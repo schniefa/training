@@ -1,6 +1,6 @@
-# Fester Drei-Tage-Plan schlägt rollierenden Split
+# Rollierender Drei-Tage-Zyklus statt Vier-Tage-Split
 
-**Urteil: Plan v5 ist im Kern solide, passt aber nicht zu den 3 Einheiten, die du realistisch schaffst. Deshalb sind Anpassungen nötig, aber kein Neuanfang.** Die Bausteine sind gut belegt und können bleiben: schwere Grundübungen mit 5–8 Wiederholungen, Isolationsübungen mit 12–20, RIR 1–2 bzw. 0–1, doppelte Progression, Supersätze, ein moderates Defizit um 2.600 kcal, rund 190 g Protein und Kreatin. Das Problem ist die Struktur. Bei 3 Einheiten pro Woche wird der rollierende 4-Tage-Split zu einem Neun-Tage-Zyklus. Dann kommt jede Muskelgruppe nur 1,5× pro Woche dran, jede Hauptübung nur etwa alle neun Tage, und die seitliche und hintere Schulter, also genau die Muskeln für den Hemsworth/Ritchson-Look, bekommen mit rund 5 bzw. 2 direkten Sätzen pro Woche zu wenig. Gleichzeitig entfallen etwa 43 % aller Sätze auf Beine, Waden und Bauch. Die Aussage im Plan „jede Muskelgruppe 2× pro Woche, 10–16 Sätze“ stimmt bei 3 Einheiten nicht. Empfohlen wird ein **fester 3-Tage-Plan (Mo Ganzkörper Kraft, Mi Oberkörper, Fr Ganzkörper Hypertrophie) mit 20–22 Sätzen pro Einheit und 60–70 Minuten**. Er trainiert jeden Muskel 2–3× pro Woche, gibt mehr Volumen auf Schultern, Rücken und Brust und hält die Beine auf einer Dosis, die für Erhalt und leichten Aufbau reicht. Bei der Ernährung ist die Kalorienvorgabe richtig, die Herleitung aber nicht: Der Erhaltungsbedarf liegt bei 3 Einheiten eher bei 2.950–3.100 kcal als bei 3.200. Das Defizit ist also kleiner als angenommen, was für den Muskelerhalt eher günstig ist. Das größte Problem auf der Ernährungsseite ist die Schwelle für den Lean Bulk: „90–95 kg mit sichtbaren Bauchmuskeln“ ist rechnerisch sehr wahrscheinlich nicht erreichbar. Dieser Bericht ist kein medizinischer Rat. Bei BMI 30 ist ein ärztlicher Check-up zu Beginn der Diät sinnvoll.
+**Urteil: Plan v5 ist im Kern solide, passt aber nicht zu den 3 Einheiten, die du realistisch schaffst. Deshalb sind Anpassungen nötig, aber kein Neuanfang.** Die Bausteine sind gut belegt und können bleiben: schwere Grundübungen mit 5–8 Wiederholungen, Isolationsübungen mit 12–20, RIR 1–2 bzw. 0–1, doppelte Progression, Supersätze, ein moderates Defizit um 2.600 kcal, rund 190 g Protein und Kreatin. Das Problem ist die Struktur. Bei 3 Einheiten pro Woche wird der rollierende 4-Tage-Split zu einem Neun-Tage-Zyklus. Dann kommt jede Muskelgruppe nur 1,5× pro Woche dran, jede Hauptübung nur etwa alle neun Tage, und die seitliche und hintere Schulter, also genau die Muskeln für den Hemsworth/Ritchson-Look, bekommen mit rund 5 bzw. 2 direkten Sätzen pro Woche zu wenig. Gleichzeitig entfallen etwa 43 % aller Sätze auf Beine, Waden und Bauch. Die Aussage im Plan „jede Muskelgruppe 2× pro Woche, 10–16 Sätze“ stimmt bei 3 Einheiten nicht. Empfohlen wird ein **rollierender 3-Tage-Zyklus (A Ganzkörper Kraft → B Oberkörper → C Ganzkörper Hypertrophie → A …) mit 20–22 Sätzen pro Einheit und 60–70 Minuten**, ohne feste Wochentage. Weil ein Zyklus nur noch 3 statt 4 Einheiten hat, ist er bei 3 Einheiten pro Woche genau eine Woche lang; bei einer Woche mit nur 2 Einheiten läuft er einfach weiter. Er trainiert jeden Muskel 2–3× pro Zyklus, gibt mehr Volumen auf Schultern, Rücken und Brust und hält die Beine auf einer Dosis, die für Erhalt und leichten Aufbau reicht. Bei der Ernährung ist die Kalorienvorgabe richtig, die Herleitung aber nicht: Der Erhaltungsbedarf liegt bei 3 Einheiten eher bei 2.950–3.100 kcal als bei 3.200. Das Defizit ist also kleiner als angenommen, was für den Muskelerhalt eher günstig ist. Das größte Problem auf der Ernährungsseite ist die Schwelle für den Lean Bulk: „90–95 kg mit sichtbaren Bauchmuskeln“ ist rechnerisch sehr wahrscheinlich nicht erreichbar. Dieser Bericht ist kein medizinischer Rat. Bei BMI 30 ist ein ärztlicher Check-up zu Beginn der Diät sinnvoll.
 
 Zur Lesart: **[Studie stark]** bedeutet mehrere konsistente Metaanalysen. **[Studie moderat]** bedeutet eine Metaanalyse mit wenigen Studien oder mehrere RCTs. **[Studie schwach]** bedeutet einzelne kleine Studien oder Preprints. **[Ableitung]** ist eine eigene Rechnung oder Schlussfolgerung aus Studien. **[Praxis]** ist Coaching-Konsens ohne direkte Studiendaten. Einige Primärquellen ließen sich während der Recherche nicht im Volltext öffnen, darunter Pelland 2026 und das Remmert-Preprint. Deren Zahlen stammen aus Abstracts oder Sekundärquellen und sind entsprechend vorsichtig zu lesen.
 
@@ -10,7 +10,7 @@ Zur Lesart: **[Studie stark]** bedeutet mehrere konsistente Metaanalysen. **[Stu
 
 Bei gleichem Wochenvolumen spielt es für Muskelwachstum und Kraft keine messbare Rolle, ob man Split oder Ganzkörper trainiert. Eine Metaanalyse über 14 Studien fand weder beim Bankdrücken (MD 1,19; p = 0,34) noch beim Muskelquerschnitt einen Unterschied **[Studie moderat]** ([Ramos-Campo 2024](https://pubmed.ncbi.nlm.nih.gov/38595233/)). Auch die Frequenz ist für Hypertrophie bei gleichem Volumen weitgehend egal **[Studie moderat]** ([Schoenfeld, Grgic & Krieger 2019](https://vuir.vu.edu.au/38370/)). Für Kraft zeigt die große Dosis-Wirkungs-Metaregression von Pelland et al. (67 Studien, 2.058 Teilnehmer) aber einen eigenen, kleinen Frequenzeffekt, der bis etwa 3× pro Woche nachweisbar bleibt **[Studie moderat, Zahlen nur aus Abstract/Snippet]** ([Pelland 2026](https://link.springer.com/article/10.1007/s40279-025-02344-w); [Remmert-Kommentar](https://sportrxiv.org/index.php/server/preprint/download/537/1148/1071)). Laut einem Preprint lässt der Kraftzuwachs schon nach etwa **2 direkten Sätzen pro Einheit** nach, beim Muskelwachstum erst nach etwa 11 fraktionalen Sätzen **[Studie schwach, nicht begutachtet]** ([Remmert 2025](https://sportrxiv.org/index.php/server/preprint/download/537/1148/1071)). Kraft profitiert also eher davon, eine Übung öfter mit weniger Sätzen zu trainieren als selten mit vier Sätzen.
 
-Beim rollierenden A–D-Plan kommt jede Hauptübung (Bank, Kniebeuge, Military Press) nur etwa 0,75× pro Woche dran. Jeder Muskel wird 1,5× pro Woche trainiert. Dazu wechselt der Wochentag ständig: Der schwere Beintag B wandert über Mo, Mi und Fr und landet so zwangsläufig auch vor dem Basketball. Die doppelte Progression mit „+1 Wiederholung pro Einheit“ läuft dadurch im Kalender langsamer. Diese Nachteile ergeben sich aus der Logik des Plans. Eine Studie, die rollierende und feste Splits direkt vergleicht, gibt es nicht **[Ableitung]**. Ein fester Mo-Mi-Fr-Plan behebt alle drei Probleme, ohne dass dafür eine Studie gegen ihn sprechen würde.
+Beim rollierenden A–D-Plan kommt jede Hauptübung (Bank, Kniebeuge, Military Press) nur etwa 0,75× pro Woche dran. Jeder Muskel wird 1,5× pro Woche trainiert. Dazu wechselt der Wochentag ständig: Der schwere Beintag B wandert über Mo, Mi und Fr und landet so zwangsläufig auch vor dem Basketball. Die doppelte Progression mit „+1 Wiederholung pro Einheit“ läuft dadurch im Kalender langsamer. Diese Nachteile ergeben sich aus der Logik des Plans. Eine Studie, die rollierende und feste Splits direkt vergleicht, gibt es nicht **[Ableitung]**. Das Problem ist dabei nicht das Rollieren selbst, sondern die Länge des Zyklus: vier Einheiten bei drei Trainings pro Woche. Ein rollierender **3-Tage-Zyklus** behebt die Frequenz- und Volumenprobleme und behält die Flexibilität bei den Wochentagen. Die Kollision mit Basketball regelt eine einfache Tauschregel (siehe Rotationsregeln) statt eines festen Kalenders **[Ableitung]**.
 
 ### Volumen je Muskel: umverteilen
 
@@ -64,7 +64,7 @@ Fett mit 60–80 g (21–28 % der Kalorien) liegt im Korridor von 15–30 % ([He
 
 ## Basketball, Schlaf und Supplements: wenig Interferenz, klare Platzierung
 
-Ausdauertraining zusätzlich zum Krafttraining beeinträchtigt laut Metaanalyse über 43 Studien weder Maximalkraft noch Muskelwachstum. Gedämpft wird nur die Explosivkraft, und zwar stärker, wenn beides in derselben Einheit stattfindet **[Studie stark]** ([Schumann 2022](https://pubmed.ncbi.nlm.nih.gov/34757594/)). Bei trainierten Männern leidet am ehesten die Kraft im Unterkörper ([Sports Med 2023](https://pubmed.ncbi.nlm.nih.gov/37847373/)). 1× Basketball und gelegentlich MTB sind dafür ein kleines Volumen. Basketball belastet die Beine aber stark exzentrisch durch Landungen und Richtungswechsel. Deshalb gilt: **nicht am Tag vor einem Beintag, sondern danach bzw. vor einem Oberkörpertag** **[Ableitung]**. Im neuen Plan ist das **Dienstag**, der Tag nach Ganzkörper-Kraft und vor dem Oberkörpertag. Ist Basketball fest am Donnerstag, tauschst du die Reihenfolge: Mo Tag 1, Mi Tag 3, Fr Tag 2. Lange MTB-Touren über 2 Stunden im Defizit brauchen Kohlenhydrate unterwegs. Die verbrauchte Energie steckt im Erhaltungsbedarf und wird nicht zusätzlich „zurückgegessen“.
+Ausdauertraining zusätzlich zum Krafttraining beeinträchtigt laut Metaanalyse über 43 Studien weder Maximalkraft noch Muskelwachstum. Gedämpft wird nur die Explosivkraft, und zwar stärker, wenn beides in derselben Einheit stattfindet **[Studie stark]** ([Schumann 2022](https://pubmed.ncbi.nlm.nih.gov/34757594/)). Bei trainierten Männern leidet am ehesten die Kraft im Unterkörper ([Sports Med 2023](https://pubmed.ncbi.nlm.nih.gov/37847373/)). 1× Basketball und gelegentlich MTB sind dafür ein kleines Volumen. Basketball belastet die Beine aber stark exzentrisch durch Landungen und Richtungswechsel. Deshalb gilt: **nicht am Tag vor einem Beintag, sondern danach bzw. vor einem Oberkörpertag** **[Ableitung]**. Im rollierenden Zyklus heißt das: Steht am Tag nach Basketball A oder C an, ziehst du B vor. Danach geht es mit dem ausgelassenen Tag weiter (siehe Rotationsregeln). Lange MTB-Touren über 2 Stunden im Defizit brauchen Kohlenhydrate unterwegs. Die verbrauchte Energie steckt im Erhaltungsbedarf und wird nicht zusätzlich „zurückgegessen“.
 
 Schlaf ist neben Defizitgröße und Protein der dritte große Hebel. In einer kleinen Crossover-Studie mit Übergewichtigen halbierte Schlaf von 5,5 statt 8,5 Stunden den Fettanteil am Gewichtsverlust (0,6 statt 1,4 kg). Der Verlust an fettfreier Masse stieg dabei um 60 % **[Studie schwach–moderat]** ([Nedeltcheva 2010](https://pubmed.ncbi.nlm.nih.gov/20921542/)). 7–9 Stunden sind richtig und gehören prominent auch in den Ernährungsplan.
 
@@ -74,22 +74,30 @@ Kreatin-Monohydrat **behalten**. Es ist gut belegt und sicher **[Studie stark]**
 
 | Prio | Änderung | Warum | Evidenz |
 |---|---|---|---|
-| 1 | Rollierenden A–D-Plan durch festen 3-Tage-Plan ersetzen (Mo/Mi/Fr) | 2–3× Frequenz statt 1,5×, fester Wochenrhythmus, schnellere Progression | Studie moderat + Ableitung |
+| 1 | Rollierenden 4-Tage-Plan (A–D) durch rollierenden 3-Tage-Zyklus (A–C) ersetzen, weiter ohne feste Wochentage | 2–3× Frequenz pro Zyklus statt 1,5×, Zyklus = 1 Woche bei 3 Einheiten, schnellere Progression | Studie moderat + Ableitung |
 | 2 | Volumen umverteilen: seitliche Schulter ~9, hintere ~5 direkt, Rücken 12, Brust 9; Beine 8/5, Waden/Bauch je 2 | Zielmuskeln für den Look waren unterversorgt, Beine reichen im Defizit mit weniger | Studie schwach–moderat + Praxis |
 | 3 | Lean-Bulk-Schwelle von Gewicht auf Taille/Fotos/KFA-Trend (~12–15 %) umstellen; Diätdauer 7–9 Monate kommunizieren | 90–95 kg + Sixpack ist rechnerisch unwahrscheinlich | Ableitung |
 | 4 | Erhaltungsbedarf auf 2.950–3.100 kcal korrigieren, 2.600 kcal als Startwert behalten, nach 3–4 Wochen empirisch nachsteuern | Faktor 1,55 galt für 4× Gym | Studie moderat + Ableitung |
-| 5 | Basketball auf Di legen (bzw. Reihenfolge tauschen), nie vor dem Beintag | Exzentrische Beinermüdung | Studie stark (Interferenz gering) + Ableitung |
+| 5 | Nach Basketball als Nächstes B (Oberkörper) trainieren, A oder C frühestens mit 1 Tag Abstand; dafür B vorziehen erlaubt | Exzentrische Beinermüdung | Studie stark (Interferenz gering) + Ableitung |
 | 6 | Einstiegsrunde nur pro neuer Übung; Deload alle 6–8 Wochen als 1 Woche; optional mit 1–2 Wochen Erhaltungskalorien koppeln | Weniger „leere“ Wochen; Diätpause hilft gegen Hunger | Praxis + Studie moderat (ICECAP, MATADOR) |
 | 7 | Progressionsregel lockern (Satz 1 oben, Rest ≥ Mitte); kleine Sprünge bei Isolation; Stagnation = Rückgang; Regeln vereinheitlichen | Strenge Regel bremst im Defizit | Ableitung/Praxis |
 | 8 | Pausen Isolation 1:00–1:30, Grundübungen ~2:00 (Hauptlift 2:30–3:00); mehr Supersätze | Kleiner Wachstumsvorteil >60 s, Zeitersparnis durch Supersätze | Studie moderat |
 | 9 | Übungstausche: Beinbeuger sitzend statt liegend, Waden stehend, Beinstrecker zurückgelehnt, Hip Thrust streichen, Brustauflage-Rudern am Kniebeugetag | Training in gedehnter Position; weniger Belastung für den unteren Rücken | Studie schwach–moderat |
 | 10 | Protein 170–190 g (Ziel ~180, Bezug Zielgewicht), Fett ≥ 60 g Wochenschnitt, Kreatin einheitlich 3–5 g, Tempo „kontrolliert“ | Konsistenz, evidenzbasierte Spannen | Studie stark–moderat |
 
-## Neuer Plan: 63 Sätze, drei feste Tage, je gut eine Stunde
+## Neuer Plan: 63 Sätze, rollierender Drei-Tage-Zyklus, je gut eine Stunde
 
 Alle Zeilen sind Arbeitssätze. Aufwärmen wie bisher etwa 8 Minuten plus 2–3 Aufwärmsätze bei der ersten Langhantelübung. Die Zahlen sind eine **[Ableitung]** aus den oben zitierten Studien und kein getestetes Protokoll. Für die Übungen gelten die bisherigen Alternativen in GymBuddy.
 
-**Tag 1 – Ganzkörper Kraft (Montag), 20 Sätze, ca. 65 min**
+**Rotationsregeln [Ableitung/Praxis]**
+
+1. **Reihenfolge A → B → C → A …, egal an welchem Wochentag.** Eine Runde ist A, B, C. Bei 3 Einheiten pro Woche dauert eine Runde eine Woche, und jeder Muskel kommt 2–3× pro Woche dran. In einer Woche mit nur 2 Einheiten läuft die Runde in die nächste Woche weiter. Jeder Muskel kommt dann immer noch etwa 1,4–2× pro Woche dran, mehr als im alten A–D-Plan bei 3 Einheiten.
+2. **Ideal 1–2 Ruhetage zwischen zwei Einheiten.** Alle drei Tage trainieren den Oberkörper, A und C auch die Beine. Zwei Tage hintereinander gehen nur im Notfall. Dann die zweite Einheit als leichten Tag machen: je Übung ein Satz weniger, RIR 3.
+3. **Basketball-Regel:** Am Tag nach Basketball, oder wenn die Beine schwer sind, kommt B (Oberkörper) dran, auch wenn eigentlich A oder C an der Reihe wäre. Danach geht es mit dem ausgelassenen Tag weiter, die Runde bleibt vollständig. Am Tag nach A oder C ist Basketball in Ordnung.
+4. **Lange Pause (über 5 Tage):** Einfach mit dem nächsten Tag der Reihe weitermachen, gleiches Gewicht, Ziel-RIR eine Stufe höher.
+5. **Block:** 6 Runden, Runden 1–5 Aufbau, Runde 6 Deload (halbe Sätze, gleiche Last, RIR 3–4). Bei 3 Einheiten pro Woche sind das etwa 6 Wochen, also im Bereich der üblichen 4–6 Wochen bis zum Deload. Die Einstiegsrunde mit RIR 3 entfällt. RIR 3 gilt nur beim ersten Mal einer neuen Übung.
+
+**Tag A – Ganzkörper Kraft, 20 Sätze, ca. 65 min**
 
 | # | Übung | Sätze × Wdh. | Pause | RIR |
 |---|---|---|---|---|
@@ -100,7 +108,7 @@ Alle Zeilen sind Arbeitssätze. Aufwärmen wie bisher etwa 8 Minuten plus 2–3 
 | 5a/5b | Seitheben Kabel + Wadenheben stehend (Supersatz, 1–2 s Pause in der Dehnung) | 3 × 12–15 / 2 × 8–12 | 1:00–1:15 | 0–1 |
 | 6a/6b | SZ-Curls + French Press Schrägbank (Supersatz) | 2 × 8–12 / 2 × 8–12 | 1:15 | 0–1 |
 
-**Tag 2 – Oberkörper (Mittwoch), 22 Sätze, ca. 65 min**
+**Tag B – Oberkörper, 22 Sätze, ca. 65 min**
 
 | # | Übung | Sätze × Wdh. | Pause | RIR |
 |---|---|---|---|---|
@@ -111,7 +119,7 @@ Alle Zeilen sind Arbeitssätze. Aufwärmen wie bisher etwa 8 Minuten plus 2–3 
 | 5a/5b | Seitheben KH (letzter Satz Myo-Reps) + Reverse Butterfly (Supersatz) | 3 × 12–20 / 3 × 15–20 | 1:00–1:15 | 0–1 |
 | 6a/6b | Bayesian Curls + Trizepsstrecken über Kopf Kabel (Supersatz) | 2 × 10–15 / 2 × 10–15 | 1:00 | 0–1 |
 
-**Tag 3 – Ganzkörper Hypertrophie (Freitag), 21 Sätze, ca. 65–70 min**
+**Tag C – Ganzkörper Hypertrophie, 21 Sätze, ca. 65–70 min**
 
 | # | Übung | Sätze × Wdh. | Pause | RIR |
 |---|---|---|---|---|
@@ -123,7 +131,7 @@ Alle Zeilen sind Arbeitssätze. Aufwärmen wie bisher etwa 8 Minuten plus 2–3 
 | 6 | Beinstrecker, Lehne zurückgestellt | 2 × 12–15 | 1:00 | 0–1 |
 | 7 | Kabel-Crunch (optional im Supersatz mit 2 × Wadenheben) | 2 × 10–15 | 1:00 | 0–1 |
 
-**Sätze pro Muskel und Woche (direkt / fraktional mit indirekten Sätzen × 0,5)**
+**Sätze pro Muskel und Runde, bei 3 Einheiten pro Woche = pro Woche (direkt / fraktional mit indirekten Sätzen × 0,5)**
 
 | Muskel | Bisher bei 3×/Woche (direkt) | Neu direkt | Neu fraktional | Frequenz |
 |---|---|---|---|---|
@@ -138,9 +146,9 @@ Alle Zeilen sind Arbeitssätze. Aufwärmen wie bisher etwa 8 Minuten plus 2–3 
 | Gesäß | ~2 direkt | 0 direkt | ~4–5 (Kniebeuge, RDL, Presse) | 2× |
 | Waden | 6 | 2 (+2 optional) | 2–4 | 1–2× |
 | Bauch | ~7 | 2 | 2 + Rumpfstabilisation | 1× |
-| **Summe/Woche** | **~69** | **63** | | |
+| **Summe pro Woche** | **~69** | **63** | | |
 
-Die Hauptkraftübungen kommen damit jeweils 1× pro Woche mit 3 Sätzen dran statt 0,75× mit 4 Sätzen. Wer Bankdrücken 2× pro Woche will, wechselt an Tag 3 Dips gegen Bankdrücken mit Kurzhanteln oder Langhantel. Volumen kommt in dieser Reihenfolge hinzu: Bleiben Kraft und Erholung 3–4 Wochen stabil, zuerst +1 Satz Seitheben (Tag 1 oder 3) und +1 Satz Rudern. Gehen die Grundübungen zurück, fallen zuerst die zusätzlichen Isolationssätze weg und nie die schweren Sätze. Zum Blockaufbau: 5–7 Wochen Aufbau, danach 1 Deload-Woche mit halben Sätzen, gleicher Last und RIR 3–4. Ein früher Deload folgt, wenn mehrere Übungen zurückgehen. RIR 3 gilt nur in der ersten Woche einer neuen Übung.
+Die Hauptkraftübungen kommen damit jeweils 1× pro Runde mit 3 Sätzen dran, bei 3 Einheiten also 1× pro Woche statt 0,75× mit 4 Sätzen. Wer Bankdrücken 2× pro Runde will, wechselt an Tag C Dips gegen Bankdrücken mit Kurzhanteln oder Langhantel. Volumen kommt in dieser Reihenfolge hinzu: Bleiben Kraft und Erholung 3–4 Wochen stabil, zuerst +1 Satz Seitheben (Tag A oder C) und +1 Satz Rudern. Gehen die Grundübungen zurück, fallen zuerst die zusätzlichen Isolationssätze weg und nie die schweren Sätze. Zum Blockaufbau siehe Rotationsregel 5. Ein früher Deload folgt, wenn mehrere Übungen zurückgehen.
 
 ## Korrigierte Ernährungsziele
 
@@ -159,14 +167,14 @@ Die Hauptkraftübungen kommen damit jeweils 1× pro Woche mit 3 Sätzen dran sta
 | Kreatin | 5 g (Trainingsplan: 3–5 g) | einheitlich 3–5 g, praktisch 5 g täglich | Studie stark |
 | Schlaf | 7–9 h (nur Trainingsplan) | 7–9 h, auch im Ernährungsplan als Hebel | Studie schwach–moderat |
 
-Im Wochenplan der Ernährung stehen noch vier Trainingstage (Mo A, Di B, Do C, Fr D). Er sollte auf Mo/Mi/Fr Gym und Di Basketball umgestellt werden. Die Gesamtkalorien ändern sich dadurch kaum.
+Im Wochenplan der Ernährung stehen noch vier Trainingstage (Mo A, Di B, Do C, Fr D). Er sollte nicht mehr an Wochentage gebunden sein, sondern zwischen Trainingstag (Gym oder Basketball) und Ruhetag unterscheiden. Das macht die App bereits. Die Gesamtkalorien ändern sich dadurch kaum.
 
 ## Was nur du klären kannst
 
-Mehrere Empfehlungen hängen an Werten, die in den Unterlagen fehlen. Am wichtigsten ist der **tatsächliche Körperfettanteil**. Die Annahme von 25–30 % bestimmt Protein-Bezugsgröße, Zielgewicht und Diätdauer. Eine DEXA- oder zumindest eine regelmäßige BIA-Messung plus Taillenumfang würde das klären. Ebenfalls unbekannt sind Beruf und Schrittzahl. Die Alltagsaktivität ist der größte Unsicherheitsfaktor beim Erhaltungsbedarf, und ein Kalorienlog über 3–4 Wochen beantwortet die Frage besser als jede Formel. Zu klären ist auch, ob Basketball fest an einem Wochentag stattfindet und wie lange gespielt wird. Davon hängt die Reihenfolge der Trainingstage ab. Beim Equipment ist offen, ob dein Gym Rudern mit Brustauflage, Kabelzüge mit Feinsteigerung und einen Beinbeuger sitzend hat. Unklar ist außerdem, was „Kraft“ für dich konkret heißt: Bedeutet es Langhantel-Leistung, bleiben Kniebeuge und Military Press mit der Langhantel. Wenn nicht, sind Hack Squat und Schulterdrücken sitzend die ermüdungsärmere Wahl. Schließlich: Sind dir Waden, Bauch oder Gesäß optisch wichtig? Sie wurden zugunsten der Schultern bewusst minimal gehalten. Die Blutwerte (B12, Ferritin, Vitamin D) und der ärztliche Check-up bei BMI 30 kann nur eine Ärztin oder ein Arzt beurteilen.
+Mehrere Empfehlungen hängen an Werten, die in den Unterlagen fehlen. Am wichtigsten ist der **tatsächliche Körperfettanteil**. Die Annahme von 25–30 % bestimmt Protein-Bezugsgröße, Zielgewicht und Diätdauer. Eine DEXA- oder zumindest eine regelmäßige BIA-Messung plus Taillenumfang würde das klären. Ebenfalls unbekannt sind Beruf und Schrittzahl. Die Alltagsaktivität ist der größte Unsicherheitsfaktor beim Erhaltungsbedarf, und ein Kalorienlog über 3–4 Wochen beantwortet die Frage besser als jede Formel. Zu klären ist auch, wie lange und wie intensiv du Basketball spielst. Davon hängt ab, wie streng die Basketball-Regel sein muss. Beim Equipment ist offen, ob dein Gym Rudern mit Brustauflage, Kabelzüge mit Feinsteigerung und einen Beinbeuger sitzend hat. Unklar ist außerdem, was „Kraft“ für dich konkret heißt: Bedeutet es Langhantel-Leistung, bleiben Kniebeuge und Military Press mit der Langhantel. Wenn nicht, sind Hack Squat und Schulterdrücken sitzend die ermüdungsärmere Wahl. Schließlich: Sind dir Waden, Bauch oder Gesäß optisch wichtig? Sie wurden zugunsten der Schultern bewusst minimal gehalten. Die Blutwerte (B12, Ferritin, Vitamin D) und der ärztliche Check-up bei BMI 30 kann nur eine Ärztin oder ein Arzt beurteilen.
 
 ## Fazit
 
-Der Plan scheitert nicht an der Wissenschaft, sondern an der Umsetzung im Kalender. Ein Vier-Tage-Konzept mit drei Einheiten pro Woche wird zu einem Neun-Tage-Zyklus. Dieser verwässert genau die Frequenz, die für Kraft zählt, und das Volumen, das die Schultern für den angestrebten Look brauchen. Ein fester Drei-Tage-Plan mit etwas weniger Gesamtsätzen setzt diese Sätze gezielter ein. Er passt sich außerdem dem Basketball an, statt mit ihm zu kollidieren.
+Der Plan scheitert nicht an der Wissenschaft, sondern an der Umsetzung im Kalender. Ein Vier-Tage-Konzept mit drei Einheiten pro Woche wird zu einem Neun-Tage-Zyklus. Dieser verwässert genau die Frequenz, die für Kraft zählt, und das Volumen, das die Schultern für den angestrebten Look brauchen. Ein rollierender Drei-Tage-Zyklus mit etwas weniger Gesamtsätzen setzt diese Sätze gezielter ein und behält die Freiheit bei den Wochentagen. Mit der Tauschregel nach Basketball kollidiert er auch nicht mit dem Sport.
 
 Auf der Ernährungsseite ist die Korrektur günstiger, als sie zunächst wirkt: Der niedrigere Erhaltungsbedarf macht das Defizit kleiner und damit muskelschonender, ohne dass sich auf dem Teller etwas ändert. Die wichtigste neue Erkenntnis ist die Bulk-Schwelle. Wer bei 90–95 kg auf ein Sixpack wartet, verlängert die Diät entweder unbemerkt oder bricht sie enttäuscht ab. Mit Taille und Körperfett als Kompass wird aus der Definition ein planbares Projekt von 7–9 Monaten. Deine niedrigen Startgewichte sind dabei ein Vorteil: Sie bedeuten, dass Kraft und wahrscheinlich auch etwas Muskelmasse noch lange weiter steigen können, selbst im Defizit.
