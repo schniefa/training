@@ -1597,7 +1597,7 @@ function workoutHTML() {
   if (!D.editingId && D.week !== 6) h += D.light ? `<div class="phase-note"><strong>Leichter Tag:</strong> ein Satz weniger je Übung, Ziel RIR 3. <button class="link" id="light-off" data-act="light-draft" data-v="0">Normal trainieren</button></div>` : `<div class="reo-top"><button class="link" id="light-on" data-act="light-draft" data-v="1">Müde? Leichter Tag</button></div>`;
   if (D.advice) h += `<div class="phase-note"><strong>Nach deinem Feedback${D.advice.from ? ` vom ${fmtDate(D.advice.from)}` : ""}:</strong> ein Satz ${D.advice.d > 0 ? "mehr" : "weniger"} bei ${esc(D.advice.name)}.</div>`;
   if (S.reorder) {
-    h += `<div class="reo-bar"><p class="note-line">Übungen am Griff in die gewünschte Reihenfolge ziehen. Gilt nur für dieses Training, dein Plan bleibt gleich.</p><button class="btn primary" id="reo-done" data-act="reo-done">Fertig</button></div>
+    h += `<div class="reo-bar"><p class="note-line">Übungen am Griff in die gewünschte Reihenfolge ziehen. Gilt nur für dieses Training, dein Plan bleibt gleich.</p><button class="btn primary" id="reo-done" data-act="reo-done">Übernehmen</button></div>
     <ol class="reo" id="reo">${list.map(e => { const st = D.ex[e.id]; return `<li data-id="${e.id}"><button class="grip" data-grip="${e.id}" aria-label="${esc(e.name)} verschieben">${GRIP}</button><span class="ex-n">${esc(labels[e.id])}</span><span class="rn">${esc(e.name)}</span><span class="rc num">${st.sets.filter(x => x.done).length}/${st.sets.length}</span></li>`; }).join("")}</ol>
     <div class="row"><button class="link" id="reo-reset" data-act="reo-reset">Reihenfolge wie im Plan</button></div>`;
   } else {
@@ -1606,7 +1606,7 @@ function workoutHTML() {
     for (const e of list) h += `<article class="ex ${isComplete(e.id) ? "complete" : ""}" id="ex-${e.id}" data-id="${e.id}">${cardInner(e, labels[e.id])}</article>`;
     h += addExHTML();
   }
-  h += `<div class="row" id="discard-row">${S.confirm === "discard-w" ? confirmHTML("Dieses Training verwerfen?", "discard-yes", "Verwerfen") : `<button class="link" id="w-discard" data-act="confirm" data-v="discard-w">Training verwerfen</button>`}</div>`;
+  if (!S.reorder) h += `<div class="row" id="discard-row">${S.confirm === "discard-w" ? confirmHTML("Dieses Training verwerfen?", "discard-yes", "Verwerfen") : `<button class="link" id="w-discard" data-act="confirm" data-v="discard-w">Training verwerfen</button>`}</div>`;
   h += `</div></main>
   <div class="dock"><div class="wrap">
     <div class="timer" id="timer" hidden>
@@ -1617,7 +1617,7 @@ function workoutHTML() {
     </div>
     <div class="dock-row">
       <span class="dock-count num" id="dock-count"></span>
-      <button class="btn primary" id="w-save" data-act="save">${D.editingId ? "Änderungen speichern" : "Training speichern"}</button>
+      ${S.reorder ? `<button class="btn primary" id="reo-done-dock" data-act="reo-done">Reihenfolge übernehmen</button>` : `<button class="btn primary" id="w-save" data-act="save">${D.editingId ? "Änderungen speichern" : "Training speichern"}</button>`}
     </div>
   </div></div>`;
   return h;
