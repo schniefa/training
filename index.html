@@ -146,7 +146,7 @@ main .wrap { padding-block: 16px calc(40px + env(safe-area-inset-bottom, 0px)); 
 .phase-note { font-size: 14px; background: var(--surface); border-radius: var(--r); padding: 10px 12px; border-left: 4px solid var(--accent); }
 .ex { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); padding: 14px 12px 12px; display: grid; gap: 10px; }
 .ex.complete { box-shadow: inset 0 0 0 2px var(--good); }
-.ex-h { display: grid; grid-template-columns: auto auto 1fr auto; gap: 6px 8px; align-items: start; }
+.ex-h { display: grid; grid-template-columns: auto auto 1fr auto auto; gap: 6px 8px; align-items: start; }
 .grip { border: 0; background: none; width: 26px; height: 30px; margin-left: -6px; display: grid; place-items: center; color: var(--muted); touch-action: none; cursor: grab; padding: 0; -webkit-user-select: none; user-select: none; }
 .grip svg { width: 12px; height: 20px; fill: currentColor; }
 .reo-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--surface); border-radius: var(--r); padding: 10px 12px; box-shadow: var(--shadow); }
@@ -355,8 +355,20 @@ td { padding: 6px 8px 6px 0; border-top: 1px solid var(--line); vertical-align: 
 .body-st.off { background: var(--warn-soft); }
 .sumcard { border-left: 6px solid var(--c); }
 .ex-cue { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.35; }
+.demo-a { position: relative; display: block; overflow: hidden; background: #fff; border-radius: 6px; padding: 0; border: 1px solid var(--line); }
+.demo-a img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.demo-a img + img { animation: demo-fade 2.6s ease-in-out infinite; }
+.demo-a.err { display: none; }
+.demo-th { width: 54px; height: 36px; cursor: pointer; align-self: center; }
+button.demo-th::after { content: "▶"; position: absolute; right: 2px; bottom: 2px; z-index: 1; font-size: 9px; line-height: 1; color: #fff; background: rgba(0,0,0,.55); border-radius: 3px; padding: 2px 3px; }
+.demo-big { width: 100%; aspect-ratio: 850 / 567; margin-top: 8px; }
+.demo-big img { object-fit: contain; }
+.demo .note-line { margin: 6px 0 0; }
+.demo small { color: var(--muted); font-size: 11px; }
+@keyframes demo-fade { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .demo-a img + img { animation-duration: 6s; } }
 .swap { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; display: grid; gap: 8px; }
-.swap-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; align-items: center; }
+.swap-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 6px; align-items: center; }
 .swap-row a { color: var(--fg); font-weight: 600; text-decoration: none; font-size: 15px; }
 .swap-row small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
 .btn.sm { min-height: 40px; padding: 6px 10px; font-size: 14px; }
@@ -391,6 +403,29 @@ const NDAYS = DAY_KEYS.length, WEEK_GOAL = NDAYS; /* Ziel: jeder Tag einmal pro 
 const MX = "https://modusx.de/fitness-uebungen/";
 /* Anleitung für Übungen ohne festen Link: Suche auf modusx.de */
 const GUIDE = n => "https://www.google.com/search?q=" + encodeURIComponent("modusx " + n);
+/* Ausführungs-Animation: je Übung Start- und Endbild aus der freien free-exercise-db (github.com/yuhonas/free-exercise-db),
+   im Wechsel überblendet wie ein GIF. Die Bilder werden nicht im Repo gespeichert, sondern geladen und vom Service Worker offline vorgehalten. */
+const MEDIA_BASE = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
+const MEDIA = {"bankdrücken langhantel":"Barbell_Bench_Press_-_Medium_Grip","bankdrücken kurzhantel":"Dumbbell_Bench_Press","schrägbankdrücken langhantel 30°":"Barbell_Incline_Bench_Press_-_Medium_Grip","langhantelrudern vorgebeugt":"Bent_Over_Barbell_Row","t-bar-rudern":"T-Bar_Row_with_Handle","pendlay-rudern":"Bent_Over_Barbell_Row","latzug breiter obergriff":"Wide-Grip_Lat_Pulldown","klimmzüge (zusatzgewicht)":"Pullups","latzug neutraler griff":"V-Bar_Pulldown","military press langhantel stehend":"Standing_Military_Press","schulterdrücken kurzhantel sitzend":"Seated_Dumbbell_Press","schulterdrückmaschine":"Machine_Shoulder_Military_Press","seitheben am kabel":"Cable_Seated_Lateral_Raise","seitheben am kabel (myo-reps)":"Cable_Seated_Lateral_Raise","seitheben einarmig am kabel":"Cable_Seated_Lateral_Raise","seitheben kurzhantel":"Side_Lateral_Raise","seitheben maschine":"Side_Lateral_Raise","seitheben sitzend kurzhantel":"Seated_Side_Lateral_Raise","sz-curls":"EZ-Bar_Curl","langhantel-curls":"Barbell_Curl","schrägbank-curls kurzhantel":"Incline_Dumbbell_Curl","french press sz-stange schrägbank":"Incline_Barbell_Triceps_Extension","enges bankdrücken":"Close-Grip_Barbell_Bench_Press","skullcrusher kurzhantel":"Decline_Dumbbell_Triceps_Extension","hängendes beinheben":"Hanging_Leg_Raise","beinheben am dip-barren":"Knee_Hip_Raise_On_Parallel_Bars","ab-wheel-rollout":"Ab_Roller","kniebeuge langhantel":"Barbell_Squat","hackenschmidt-kniebeuge (hack squat)":"Hack_Squat","frontkniebeuge":"Front_Barbell_Squat","rumänisches kreuzheben langhantel":"Romanian_Deadlift","kreuzheben konventionell":"Barbell_Deadlift","rumänisches kreuzheben kurzhantel":"Stiff-Legged_Dumbbell_Deadlift","bulgarian split squats kurzhantel (je bein)":"Split_Squat_with_Dumbbells","ausfallschritte gehend kurzhantel":"Dumbbell_Lunges","step-ups kurzhantel":"Dumbbell_Step_Ups","beinbeuger sitzend":"Seated_Leg_Curl","beinbeuger liegend":"Lying_Leg_Curls","nordic curls":"Natural_Glute_Ham_Raise","wadenheben stehend":"Standing_Calf_Raises","wadenheben an der beinpresse":"Calf_Press_On_The_Leg_Press_Machine","wadenheben multipresse":"Smith_Machine_Calf_Raise","wadenheben sitzend":"Seated_Calf_Raise","kabel-crunch kniend":"Cable_Crunch","crunch-maschine":"Ab_Crunch_Machine","schrägbankdrücken kurzhantel 30°":"Incline_Dumbbell_Press","schrägbankdrücken multipresse":"Smith_Machine_Incline_Bench_Press","schrägbankpresse maschine":"Leverage_Incline_Chest_Press","rudern maschine mit brustauflage":"Leverage_Iso_Row","kabelrudern einarmig sitzend":"Seated_One-arm_Cable_Pulley_Rows","kurzhantelrudern einarmig":"One-Arm_Dumbbell_Row","kurzhantelrudern einarmig, lat-betont":"One-Arm_Dumbbell_Row","dips":"Dips_-_Chest_Version","brustpresse maschine":"Leverage_Chest_Press","cable crossover von oben":"Cable_Crossover","latzug eng, neutraler griff":"V-Bar_Pulldown","überzüge am kabel":"Straight-Arm_Pulldown","klimmzüge neutraler griff":"V-Bar_Pullup","reverse butterfly maschine":"Reverse_Machine_Flyes","reverse flys kurzhantel vorgebeugt":"Seated_Bent-Over_Rear_Delt_Raise","face pulls am seil":"Face_Pull","bayesian curls":"Standing_One-Arm_Cable_Curl","hammercurls":"Hammer_Curls","trizepsstrecken über kopf am kabel":"Cable_Rope_Overhead_Triceps_Extension","trizepsdrücken kabel mit seil":"Triceps_Pushdown_-_Rope_Attachment","french press kurzhantel":"Seated_Triceps_Press","beinpresse":"Leg_Press","goblet squat":"Goblet_Squat","hip thrust langhantel":"Barbell_Hip_Thrust","hip-thrust-maschine":"Barbell_Hip_Thrust","hyperextensions (rückenstrecker)":"Hyperextensions_Back_Extensions","beinstrecker":"Leg_Extensions","sissy squats":"Weighted_Sissy_Squat","plank mit zusatzgewicht":"Plank","hängendes beinheben (kg)":"Hanging_Leg_Raise"};
+function mediaOf(e) {
+  if (!e) return null;
+  const key = e.media || MEDIA[String(e.name || "").trim().toLowerCase()];
+  return key && /^[A-Za-z0-9_.\-]+$/.test(key) ? [MEDIA_BASE + key + "/0.jpg", MEDIA_BASE + key + "/1.jpg"] : null;
+}
+function demoImgs(m, alt) {
+  return `<img src="${m[0]}" alt="${esc(alt)}" loading="lazy" decoding="async" crossorigin="anonymous" onerror="this.closest('.demo-a').classList.add('err')"><img src="${m[1]}" alt="" loading="lazy" decoding="async" crossorigin="anonymous">`;
+}
+function demoThumb(e, act) {
+  const m = mediaOf(e); if (!m) return "";
+  if (act === "static") return `<span class="demo-a demo-th" aria-hidden="true">${demoImgs(m, "")}</span>`;
+  return `<button class="demo-a demo-th" data-act="demo" aria-expanded="${S.demoOpen === e.id}" aria-label="Ausführung von ${esc(e.name)} zeigen">${demoImgs(m, "")}</button>`;
+}
+function demoHTML(e) {
+  const m = mediaOf(e); if (!m) return "";
+  const l = safeLink(e.link);
+  return `<div class="demo"><div class="demo-a demo-big">${demoImgs(m, "Ausführung " + e.name + ": Start- und Endposition")}</div>
+    <p class="note-line">Start ⇄ Endposition, langsam und kontrolliert.${l ? ` <a href="${esc(l)}" target="_blank" rel="noopener">Ausführliche Anleitung ↗</a>` : ""}<br><small>Bilder: free-exercise-db (Open Source)</small></p></div>`;
+}
 /* Plan v5: 4 Tage Oberkörper/Unterkörper für Kraft und Muskelaufbau (erste Phase: Definition).
    Bestehende IDs bleiben bei gleicher Übung, damit der Verlauf erhalten bleibt. alts = Alternativen zum Tauschen, cue = Ausführungshinweis. */
 const DEFAULT_PLAN = {
@@ -1630,7 +1665,7 @@ function cardInner(e, label) {
   const ent = lastEntry(S.sessions, e.id, D.date, D.editingId), rec = recommend(e, ent);
   const done = st.sets.filter(s => s.done).length;
   const target = (e.extra && !e.swapFor) ? `Spontan · Pause ${fmtRest(e.rest, e.restMax)}` : `${e.sets} × ${e.min}–${e.max} · Pause ${fmtRest(e.rest, e.restMax)}${e.swapFor ? ` · statt ${esc((findPlanEx(e.swapFor) || {}).name || "")}` : ""}`;
-  let h = `<div class="ex-h"><button class="grip" data-grip="${e.id}" aria-label="${esc(e.name)} verschieben">${GRIP}</button><span class="ex-n">${esc(label || "")}</span><div class="ex-t"><h3>${exTitle(e)}</h3><p class="ex-target">${target}</p>${e.cue ? `<p class="ex-cue">${esc(e.cue)}</p>` : ""}</div><span class="ex-count num">${done}/${st.sets.length}</span></div>`;
+  let h = `<div class="ex-h"><button class="grip" data-grip="${e.id}" aria-label="${esc(e.name)} verschieben">${GRIP}</button><span class="ex-n">${esc(label || "")}</span><div class="ex-t"><h3>${exTitle(e)}</h3><p class="ex-target">${target}</p>${e.cue ? `<p class="ex-cue">${esc(e.cue)}</p>` : ""}</div>${demoThumb(e)}<span class="ex-count num">${done}/${st.sets.length}</span></div>${S.demoOpen === e.id ? demoHTML(e) : ""}`;
   h += `<div class="ex-last">${ent ? `<span class="num">${fmtDate(ent.s.date)}: ${esc(setsStr(ent.e.sets, e))}</span>` : ""}<span class="pill ${rec.up ? "up" : ""}">${esc(rec.text)}</span></div>`;
   if (e.ss) h += `<div class="ss-note">Supersatz: nach jedem Satz direkt zur nächsten Übung.</div>`;
   h += `<div class="sets"><div class="set-head"><span></span><span>${e.bw ? "Zusatz kg" : "kg"}</span><span>Wdh.</span><span></span></div>`;
@@ -1879,7 +1914,7 @@ function toast(msg, ms) {
 }
 
 /* ---------- actions ---------- */
-function openWorkout() { S.view = "workout"; S.confirm = null; S.addOpen = false; S.reorder = false; S.swapOpen = null; S.summary = null; render(); window.scrollTo(0, 0); keepAwake(true); }
+function openWorkout() { S.view = "workout"; S.confirm = null; S.addOpen = false; S.reorder = false; S.swapOpen = null; S.demoOpen = null; S.summary = null; render(); window.scrollTo(0, 0); keepAwake(true); }
 function goHome() { S.view = "home"; S.tab = "home"; S.confirm = null; S.reorder = false; keepAwake(false); render(); window.scrollTo(0, 0); }
 function setCtx(el) {
   const card = el.closest(".ex"); if (!card || !S.draft) return null;
@@ -2077,7 +2112,7 @@ function swapHTML(e) {
   const rows = swapOptions(e).map(n => {
     const id = idByName(n) || "sp-" + slug(n), ent = lastEntry(S.sessions, id, S.draft.date, S.draft.editingId);
     const info = findPlanEx(id) || extraInfo(id) || {}, link = safeLink(info.link) || GUIDE(n);
-    return `<div class="swap-row"><a href="${esc(link)}" target="_blank" rel="noopener">${esc(n)} ↗<small>${ent ? `Zuletzt ${fmtDate(ent.s.date)}: ${esc(setsStr(ent.e.sets, info))}` : "Noch nicht gemacht"}</small></a>
+    return `<div class="swap-row">${demoThumb({ name: n, media: info.media }, "static")}<a href="${esc(link)}" target="_blank" rel="noopener">${esc(n)} ↗<small>${ent ? `Zuletzt ${fmtDate(ent.s.date)}: ${esc(setsStr(ent.e.sets, info))}` : "Noch nicht gemacht"}</small></a>
       <button class="btn ghost sm" data-act="swap-today" data-v="${esc(n)}">Heute</button><button class="btn ghost sm" data-act="swap-plan" data-v="${esc(n)}">Im Plan</button></div>`;
   }).join("");
   return `<div class="swap" role="group" aria-label="Alternativen">${rows}<p class="note-line">„Heute“ gilt nur für dieses Training. „Im Plan“ ersetzt die Übung dauerhaft. Jede Übung behält ihren eigenen Verlauf.</p></div>`;
@@ -2239,6 +2274,7 @@ function sanitizePlan(p) {
     const l = safeLink(e.link); if (l) o.link = l;
     const al = (Array.isArray(e.alts) ? e.alts : String(e.alts || "").split(/[;,\n]/)).map(x => String(x).trim().slice(0, 80)).filter(Boolean).slice(0, 6); if (al.length) o.alts = al;
     const cu = String(e.cue || "").trim().slice(0, 300); if (cu) o.cue = cu;
+    if (typeof e.media === "string" && /^[A-Za-z0-9_.\-]{1,80}$/.test(e.media)) o.media = e.media;
     return o;
   });
   return p;
@@ -2368,6 +2404,7 @@ document.addEventListener("click", ev => {
     }
   } else if (act === "rir") { const n = Number(v); if (!s) return; s.rir = s.rir === n ? null : n; st.rir = s.rir; rirAdapt(e, st, i); }
   else if (act === "swap-open") { S.swapOpen = S.swapOpen === id ? null : id; }
+  else if (act === "demo") { S.demoOpen = S.demoOpen === id ? null : id; }
   else if (act === "swap-today" || act === "swap-plan") { swapExercise(e, v, act === "swap-plan"); return; }
   else if (act === "addset") { const l = st.sets[st.sets.length - 1]; st.sets.push({ kg: l ? l.kg : null, reps: null, done: false, kgSet: false }); }
   else if (act === "rmex") {

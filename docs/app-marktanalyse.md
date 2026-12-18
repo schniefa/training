@@ -13,7 +13,7 @@ Stand: 18.12.2026. Verglichen wurden die verbreiteten Trainings-Tracker Hevy, St
 | Pausentimer, startet beim Abhaken | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ mit Ton und Vibration | ✓ |
 | Aufwärm- und Scheibenrechner | Scheiben | ✓ beides (Pro) | – | – | – | ✓ beides | ✓ |
 | Supersätze | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Ausführungshinweise / Anleitung | Video | Bild | Video | Video | Video | Link | Link + **Kurzhinweis in der Karte** |
+| Ausführungshinweise / Anleitung | Video | Bild | Video | Video | Video | Link | Link, Kurzhinweis und **Animation in der Karte** |
 | Rekorde (PR) | ✓ | ✓ | ✓ | – | ✓ | ✓ Hinweis beim Satz | ✓ |
 | Zusammenfassung nach dem Training | ✓ | ✓ | ✓ | ✓ | ✓ | nur kurze Meldung | ✓ **neu**: Dauer, Sätze, Volumen im Vergleich, Rekorde |
 | Körpergewicht / Maße | frei: Gewicht | ✓ | ✓ | – | – | – | ✓ **neu**: Gewicht mit Zielrate |
@@ -51,6 +51,17 @@ Fitbod und Alpha Progression passen das Training selbst an. GymBuddy wusste viel
 2. **Leichter Tag:** Meldet Garmin wenig Erholung, bietet der Coach einen leichten Tag an. Im Training geht das auch von Hand über „Müde? Leichter Tag“. Dann fällt je Übung ein Satz weg (mindestens 2 bleiben), Ziel RIR 3. Rückgängig mit „Normal trainieren“.
 3. **RIR steuert den nächsten Satz:** Gibst du RIR 4+ an, rechnet GymBuddy über das e1RM inklusive Reserve das passende Gewicht für den nächsten Satz aus (+1 bis +2 Stufen). Bei RIR 0 in einer Grundübung erinnert die App daran, dass RIR 1–2 reicht.
 4. **RIR steuert die Pause:** Bei RIR 0 läuft die volle maximale Pause, bei RIR 3 oder mehr nur die Mindestpause.
+
+## Update: Ausführung als Animation
+Hevy, Jefit und Fitbod zeigen zu jeder Übung ein kurzes Loop-Video. GymBuddy macht das jetzt auch:
+- Jede Übungskarte hat ein kleines bewegtes Vorschaubild. Ein Tipp darauf öffnet die große Animation mit dem Link zur ausführlichen Anleitung.
+- Die Alternativen unter „⇄ Tauschen“ zeigen ebenfalls eine Vorschau, damit du vor dem Tausch die Übung erkennst.
+- Die Animation blendet Start- und Endposition im Wechsel über, wie ein GIF.
+- Bildquelle: [free-exercise-db](https://github.com/yuhonas/free-exercise-db), eine Open-Source-Übungsdatenbank. Alle Übungen und Alternativen des Plans sind abgedeckt.
+- Die Bilder liegen nicht im Repo. Sie werden beim ersten Anzeigen geladen und danach vom Service Worker offline gespeichert, also auch ohne Netz im Gym verfügbar.
+- Für die Bilder nennt die Datenbank keine eindeutige Lizenz. Für eine private App ist das unkritisch.
+- **Nicht genutzt:** modusx-Bilder. Sie sind urheberrechtlich geschützt. Eine daraus gebaute Animation läge im öffentlichen Repo, das wäre eine Weiterverbreitung. Die modusx-Anleitungen bleiben als Link „↗“.
+- Eigene Übungen ohne Bild in der Datenbank zeigen keine Animation.
 
 ## Bewusst nicht umgesetzt
 - **Progress-Fotos:** Sie bräuchten viel Speicher im Drive-Sync. Fotos in der Handy-Galerie reichen.
