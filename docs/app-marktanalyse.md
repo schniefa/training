@@ -40,6 +40,18 @@ Stand: 18.12.2026. Verglichen wurden die verbreiteten Trainings-Tracker Hevy, St
 8. Feedback-Abfrage und Satzanpassung beziehen sich nur noch auf Einheiten des neuen Plans.
 9. Service-Worker-Cache auf v16, damit das Update auf dem Handy ankommt.
 
+## Update „intelligenter“ (Coach)
+Fitbod und Alpha Progression passen das Training selbst an. GymBuddy wusste vieles schon (Stagnation, Erholung, Gewichtstrend), zeigte es aber nur als Zahl. Jetzt zieht die App selbst Schlüsse daraus:
+1. **Coach-Karte** auf der Startseite mit höchstens 3 Hinweisen, die wichtigsten zuerst. Jeder Hinweis lässt sich mit ✕ ausblenden.
+   - **Stagnation je Übung:** Bewertet werden mindestens 4 vergleichbare Einheiten ohne Deload. Liegt das beste e1RM der letzten 3 nicht über dem Bestwert davor, schlägt der Coach vor, einmal mit 10 % weniger Gewicht neu aufzubauen (Knopf **Nächstes Mal −10 %**) oder gegen die erste Alternative zu tauschen. Ausreißer durch Gerätewechsel oder Tippfehler (über 25 % Sprung) zählen nicht. Wer das obere Wdh.-Ende erreicht, stagniert nicht: Dort ist die Steigerung fällig.
+   - **Vorgezogener Deload:** wenn ab Runde 3 drei oder mehr Übungen gleichzeitig stagnieren.
+   - **Gewicht und Kraft zusammen:** Sinkt das Gewicht schneller als geplant und stagnieren dabei Grundübungen, empfiehlt der Coach 200 kcal pro Tag mehr, um Muskeln zu schützen. Sonst gilt der normale Kalorientipp, wenn das Gewicht außerhalb des Ziels liegt.
+   - **Erinnerung:** Fehlt das Körpergewicht seit über einer Woche, erinnert der Coach daran.
+   - **Was ansteht:** Der Coach nennt die Steigerungen, die im nächsten Training fällig sind.
+2. **Leichter Tag:** Meldet Garmin wenig Erholung, bietet der Coach einen leichten Tag an. Im Training geht das auch von Hand über „Müde? Leichter Tag“. Dann fällt je Übung ein Satz weg (mindestens 2 bleiben), Ziel RIR 3. Rückgängig mit „Normal trainieren“.
+3. **RIR steuert den nächsten Satz:** Gibst du RIR 4+ an, rechnet GymBuddy über das e1RM inklusive Reserve das passende Gewicht für den nächsten Satz aus (+1 bis +2 Stufen). Bei RIR 0 in einer Grundübung erinnert die App daran, dass RIR 1–2 reicht.
+4. **RIR steuert die Pause:** Bei RIR 0 läuft die volle maximale Pause, bei RIR 3 oder mehr nur die Mindestpause.
+
 ## Bewusst nicht umgesetzt
 - **Progress-Fotos:** Sie bräuchten viel Speicher im Drive-Sync. Fotos in der Handy-Galerie reichen.
 - **Satztypen** (Aufwärm-, Drop-, Failure-Satz): GymBuddy zeigt Aufwärmsätze getrennt an, Drop-Sätze sieht dein Plan nicht vor.

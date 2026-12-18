@@ -344,6 +344,12 @@ td { padding: 6px 8px 6px 0; border-top: 1px solid var(--line); vertical-align: 
 .day .rec-b i { width: 8px; height: 8px; border-radius: 50%; }
 .setrir { grid-column: 1 / -1; justify-content: flex-end; padding: 2px 0 4px; }
 .set-hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; padding-left: 2px; }
+.coach h2::before { content: "★ "; color: var(--accent); }
+.coach-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.coach-l li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; font-size: 14px; line-height: 1.4; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.coach-l li:last-child { border-bottom: 0; padding-bottom: 0; }
+.coach-l .btn.sm { margin-top: 6px; }
+.coach-x { border: 0; background: none; color: var(--muted); font-size: 16px; min-width: 36px; min-height: 36px; }
 .body-st { margin: 0; font-size: 14px; line-height: 1.4; padding: 8px 10px; border-radius: 8px; }
 .body-st.ok { background: var(--good-soft); color: var(--good); }
 .body-st.off { background: var(--warn-soft); }
@@ -542,6 +548,8 @@ function recommend(ex, entry) {
   if (!sets.length) return { kg: null, up: false, text: "Erstes Mal: Arbeitsgewicht finden" };
   const W = Math.max(...sets.map(x => x.kg || 0));
   if (!ex.max) return { kg: W, up: false, text: `Zuletzt ${kgLabel(ex, W)}` };
+  const rs = S.settings && S.settings.resets && S.settings.resets[ex.id];
+  if (rs && rs > entry.s.date && ex.step > 0 && W > 0) { const kg = Math.max(0, floorStep(W * 0.9, ex.step)); return { kg, up: false, text: `Neustart mit ${kgLabel(ex, kg)} (−10 %), dann wieder steigern` }; }
   const allW = sets.every(x => Math.abs((x.kg || 0) - W) < 0.01);
   const hit = sets.length >= ex.sets && allW && sets.every(x => x.reps >= ex.max);
   const rir = lastRir(entry.e);
@@ -1342,6 +1350,7 @@ function newDraft(day) {
   for (const e of planEx(day)) S.draft.ex[e.id] = freshExState(e, week);
   const dd = dayDelta(S.sessions, day, week);
   if (dd.d) S.draft.advice = applyDayDelta(day, dd.d, dd.from);
+  if (lightToday() && week !== 6) setLight(true);
   touch();
 }
 /* Ein Satz mehr oder weniger, abgeleitet aus dem Feedback zum letzten Training dieses Tages */
@@ -1451,7 +1460,7 @@ function homeHTML() {
       ${S.confirm === "discard-home" ? confirmHTML("Training verwerfen? Nicht gespeicherte Sätze gehen verloren.", "discard-yes", "Verwerfen") :
         `<div class="row"><button class="btn primary" id="resume" data-act="resume">Weiter</button><button class="btn ghost" id="discard" data-act="confirm" data-v="discard-home">Verwerfen</button></div>`}
     </section>`;
-  } else h += reminderHTML();
+  } else h += reminderHTML() + coachHTML();
   h += `<section class="week" aria-label="Trainingsblock">
     <div class="week-num num">${ri.round}<span>/6</span></div>
     <div class="week-phase">Runde · ${ph.name}</div>
@@ -1550,6 +1559,7 @@ function workoutHTML() {
   <main class="workout"><div class="wrap">`;
   if (D.editingId) h += `<div class="phase-note">Du bearbeitest das Training vom ${fmtDateLong(D.date)}. Speichern überschreibt den alten Eintrag.</div>`;
   else if (D.week === 1 || D.week === 6) h += `<div class="phase-note"><strong>${ph.name}:</strong> ${ph.hint}</div>`;
+  if (!D.editingId && D.week !== 6) h += D.light ? `<div class="phase-note"><strong>Leichter Tag:</strong> ein Satz weniger je Übung, Ziel RIR 3. <button class="link" id="light-off" data-act="light-draft" data-v="0">Normal trainieren</button></div>` : `<div class="reo-top"><button class="link" id="light-on" data-act="light-draft" data-v="1">Müde? Leichter Tag</button></div>`;
   if (D.advice) h += `<div class="phase-note"><strong>Nach deinem Feedback${D.advice.from ? ` vom ${fmtDate(D.advice.from)}` : ""}:</strong> ein Satz ${D.advice.d > 0 ? "mehr" : "weniger"} bei ${esc(D.advice.name)}.</div>`;
   if (S.reorder) {
     h += `<div class="reo-bar"><p class="note-line">Übungen am Griff in die gewünschte Reihenfolge ziehen. Gilt nur für dieses Training, dein Plan bleibt gleich.</p><button class="btn primary" id="reo-done" data-act="reo-done">Fertig</button></div>
@@ -1913,6 +1923,94 @@ function addExtraNamed(name, n) {
   const y = window.scrollY; render(); window.scrollTo(0, y);
   const card = document.getElementById("ex-" + meta.id); if (card) card.scrollIntoView({ block: "center" });
 }
+/* ---------- Coach: wertet Verlauf, Körpergewicht und Erholung aus und schlägt konkrete Schritte vor ---------- */
+const isCompound = e => !!e && !e.bw && e.max > 0 && e.max <= 8;
+const fmtPct = v => (v < 0 ? "−" : "") + fmtKg(Math.abs(v));
+const floorStep = (kg, step) => step > 0 ? round2(Math.floor(kg / step + 1e-9) * step) : kg;
+/* Stagnation: mindestens 4 vergleichbare Einheiten ohne Deload, und das beste e1RM der letzten 3 liegt nicht über dem besten davor */
+function stallOf(exId) {
+  const pts = [];
+  for (const s of S.sessions) {
+    if (s.week === 6) continue;
+    const x = (s.exercises || []).find(y => y.id === exId); if (!x) continue;
+    const v = Math.max(0, ...(x.sets || []).map(z => z.kg > 0 ? e1rm(z.kg, z.reps || 0) : (z.reps || 0)));
+    if (!(v > 0)) continue;
+    /* Liegt ein älterer Wert über 25 % höher, war das ein anderes Gerät, eine andere Ausführung oder ein Tippfehler: Reihe dort abschneiden */
+    if (pts.length && v > 1.25 * Math.max(...pts.map(p => p.v))) break;
+    pts.push({ date: s.date, v });
+    if (pts.length >= 6) break;
+  }
+  if (pts.length < 4) return null;
+  const rs = (S.settings.resets || {})[exId];
+  if (rs && rs >= pts[3].date) return null; /* nach einem Neustart erst wieder neu bewerten */
+  const recent = Math.max(...pts.slice(0, 3).map(p => p.v)), before = Math.max(...pts.slice(3).map(p => p.v));
+  if (recent > before + 1e-9) return null;
+  return { since: pts[2].date, drop: before > 0 ? Math.round((1 - recent / before) * 100) : 0 };
+}
+function lightToday() { const l = LS.get("lightNext"); return !!(l && l.date === todayISO()); }
+function coachTips() {
+  const tips = [], hide = LS.get("coachHide") || {}, today = todayISO(), nd = nextDay(), ri = currentRound();
+  const add = (key, prio, html) => { if (!hide[key]) tips.push({ key, prio, html }); };
+  /* 1. Erholung laut Garmin */
+  if (gmOn() && !S.draft) {
+    const c = gmData().days[today], r = c && readiness(c);
+    if (r && r.level === "low") add("ready-" + today, 0, `<b>Laut Garmin wenig erholt.</b> Trainiere heute leichter: ein Satz weniger je Übung und RIR 3. Das schützt den Fortschritt besser als ein schlechtes schweres Training. ${lightToday() ? `<button class="btn ghost sm" data-act="light-next" data-v="0">Leichter Tag ist an · aus</button>` : `<button class="btn ghost sm" data-act="light-next" data-v="1">Leichter Tag</button>`}`);
+  }
+  /* 2. Stagnation je Übung und vorgezogener Deload */
+  const seen = new Set(), stalls = [];
+  for (const k of DAY_KEYS) for (const e of planEx(k)) { if (seen.has(e.id)) continue; seen.add(e.id); const st = stallOf(e.id); if (st && !recommend(e, lastEntry(S.sessions, e.id)).up) stalls.push({ e, st }); } /* obere Wdh.-Grenze erreicht = Steigerung fällig, keine Stagnation */
+  if (stalls.length >= 3 && ri.round >= 3 && ri.round < 6) add("deload-" + (S.settings.blockStart || "") + "-" + ri.round, 1, `<b>${stalls.length} Übungen stagnieren gleichzeitig.</b> Das deutet auf Ermüdung hin, nicht auf zu wenig Training. Zieh den Deload vor: Tippe im Training oben auf „Runde“ und wähle Runde 6.`);
+  for (const { e, st } of stalls.slice(0, 2)) add("stall-" + e.id + "-" + st.since, 1, `<b>${esc(e.name)}: seit 3 Einheiten kein Fortschritt${st.drop > 0 ? ` (−${st.drop} %)` : ""}.</b> ${e.step > 0 && !e.bw ? "Bau einmal mit 10 % weniger Gewicht neu auf" : "Variiere die Ausführung (Tempo, Pause unten)"}${e.alts && e.alts.length ? ` oder tausch sie im Training gegen ${esc(e.alts[0])}` : ""}. ${e.step > 0 && !e.bw ? `<button class="btn ghost sm" data-act="coach-reset" data-v="${e.id}">Nächstes Mal −10 %</button>` : ""}`);
+  /* 3. Körpergewicht und Kraft zusammen betrachten */
+  const bl = bodyList(), t = bodyTrend(bl), goal = goalOf(), g = GOALS[goal];
+  if (!bl.length || bl[bl.length - 1].date < addDaysIso(today, -7)) add("body-" + today, 3, `<b>Seit über einer Woche kein Körpergewicht eingetragen.</b> Ohne diese Werte kann GymBuddy deine Kalorien nicht nachsteuern. <button class="btn ghost sm" data-act="tab" data-v="ana">Eintragen</button>`);
+  else if (t && t.pct != null) {
+    const weak = stalls.filter(x => isCompound(x.e)).map(x => x.e.name), key = "w-" + bl[bl.length - 1].date;
+    if (goal === "cut" && t.pct < g.lo && weak.length) add(key, 0, `<b>Du verlierst ${fmtKg(Math.abs(t.pct))} % pro Woche, und ${esc(weak.slice(0, 2).join(" und "))} ${weak.length === 1 ? "stagniert" : "stagnieren"}.</b> Das Defizit ist zu groß, du riskierst Muskeln. Iss rund 200 kcal pro Tag mehr, zum Beispiel einen Skyr-Becher.`);
+    else if (t.pct < g.lo || t.pct > g.hi) add(key, 2, `<b>Gewicht: ${t.pct >= 0 ? "+" : "−"}${fmtKg(Math.abs(t.pct))} % pro Woche, Ziel ${fmtPct(g.lo)} bis ${fmtPct(g.hi)} %.</b> ${t.pct < g.lo ? "Iss rund 150–200 kcal pro Tag mehr." : "Iss rund 150–200 kcal pro Tag weniger."}`);
+  }
+  /* 4. Was im nächsten Training ansteht */
+  if (!S.draft) {
+    const ups = planEx(nd).map(e => ({ e, r: recommend(e, lastEntry(S.sessions, e.id)) })).filter(x => x.r.up && x.r.kg != null && !x.r.reps && x.e.step > 0);
+    if (ups.length) add("up-" + nd + "-" + (S.sessions[0] ? S.sessions[0].id : ""), 2, `<b>Tag ${nd}: ${ups.length} ${ups.length === 1 ? "Steigerung" : "Steigerungen"} fällig.</b> ${ups.map(x => `${esc(x.e.name)} auf ${kgLabel(x.e, x.r.kg)}`).join(" · ")}`);
+  }
+  return tips.sort((a, b) => a.prio - b.prio).slice(0, 3);
+}
+function coachHTML() {
+  if (!S.sessions.length) return "";
+  const tips = coachTips(); if (!tips.length) return "";
+  return `<section class="card coach" aria-label="Coach"><h2>Coach</h2><ul class="coach-l">${tips.map(x => `<li><div>${x.html}</div><button class="coach-x" data-act="coach-hide" data-v="${esc(x.key)}" aria-label="Hinweis ausblenden">✕</button></li>`).join("")}</ul></section>`;
+}
+/* Leichter Tag im laufenden Training: ein Satz weniger je Übung (mindestens 2), Ziel RIR 3 */
+function setLight(on) {
+  const D = S.draft; if (!D || !!D.light === on) return;
+  D.light = on; D.lightIds = D.lightIds || [];
+  if (on) { for (const e of draftList()) { const st = D.ex[e.id]; if (e.extra && !e.swapFor) continue; const l = st.sets[st.sets.length - 1]; if (st.sets.length > 2 && l && !l.done) { st.sets.pop(); D.lightIds.push(e.id); } } }
+  else { for (const id of D.lightIds) { const st = D.ex[id]; if (!st) continue; const l = st.sets[st.sets.length - 1]; st.sets.push({ kg: l ? l.kg : null, reps: null, done: false, kgSet: false, rir: null }); } D.lightIds = []; }
+  touch();
+}
+/* Nach der RIR-Angabe: Pause und nächsten Satz an die tatsächliche Anstrengung anpassen */
+function rirAdapt(e, st, i) {
+  const s = st.sets[i]; if (!s || !s.done || s.rir == null) return;
+  const now = Date.now();
+  if (T.endAt > now && T.label === e.name) {
+    if (s.rir === 0) { T.minAt = T.endAt; T.f1 = false; }
+    else if (s.rir >= 3) { T.endAt = Math.max(now + 15000, T.minAt); }
+    tickTimer();
+  }
+  const next = st.sets.slice(i + 1).filter(x => !x.done && !x.kgSet);
+  if (!next.length || !(e.step > 0) || !(s.kg > 0) || !(s.reps > 0)) return;
+  if (s.rir >= 4 && (!e.min || s.reps >= e.min)) {
+    const target = e.max || s.reps, tRir = isCompound(e) ? 2 : 1;
+    const est = e1rm(s.kg, s.reps + s.rir) / (1 + (target + tRir) / 30);
+    const kg = Math.min(round2(s.kg + 2 * e.step), Math.max(round2(s.kg + e.step), floorStep(est, e.step)));
+    next.forEach(x => { x.kg = kg; });
+    st.hint = `Satz ${i + 1} war zu leicht (RIR 4+) · Vorschlag für den nächsten Satz: ${kgLabel(e, kg)}`;
+  } else if (s.rir === 0 && isCompound(e) && D_week() >= 2 && D_week() <= 5 && i + 1 < st.sets.length) {
+    st.hint = `Satz ${i + 1} ging bis ans Limit. Bei Grundübungen reicht RIR 1–2: Pause voll ausnutzen, Gewicht halten.`;
+  }
+}
+const D_week = () => (S.draft && S.draft.week) || 1;
 /* ---------- Zusammenfassung nach dem Training (wie Hevy/Strong) ---------- */
 function workoutSummary(D, exercises, id, startedAt, endedAt) {
   const sets = exercises.reduce((a, x) => a + x.sets.length, 0);
@@ -1959,7 +2057,7 @@ function bodyHTML() {
   if (t && t.pct != null) {
     const ok = t.pct >= g.lo && t.pct <= g.hi, low = t.pct < g.lo;
     const tip = ok ? "Im Ziel. Kalorien so lassen." : low ? (goalOf() === "cut" ? "Zu schnell. Rund 150–200 kcal pro Tag mehr essen, sonst leidet die Kraft." : "Zu langsam. Rund 150–200 kcal pro Tag mehr essen.") : (goalOf() === "cut" ? "Zu langsam. Rund 150–200 kcal pro Tag weniger essen." : "Zu schnell, das wäre vor allem Fett. Rund 150–200 kcal pro Tag weniger essen.");
-    status = `<p class="body-st ${ok ? "ok" : "off"}"><b>${t.pct >= 0 ? "+" : "−"}${fmtKg(Math.abs(t.pct))} % pro Woche</b> (${t.kg >= 0 ? "+" : "−"}${fmtKg(Math.abs(t.kg))} kg) · Ziel ${g.name}: ${fmtKg(g.lo)} bis ${fmtKg(g.hi)} %. ${tip}</p>`;
+    status = `<p class="body-st ${ok ? "ok" : "off"}"><b>${t.pct >= 0 ? "+" : "−"}${fmtKg(Math.abs(t.pct))} % pro Woche</b> (${t.kg >= 0 ? "+" : "−"}${fmtKg(Math.abs(t.kg))} kg) · Ziel ${g.name}: ${fmtPct(g.lo)} bis ${fmtPct(g.hi)} %. ${tip}</p>`;
   } else if (t) status = `<p class="note-line">Ø der letzten 7 Tage: ${fmtKg(t.now)} kg. Ab der zweiten Woche zeigt GymBuddy hier, ob du im Ziel liegst.</p>`;
   const from = list.length ? list[Math.max(0, list.length - 60)].date : today;
   return `<section class="card" id="bodycard"><h2>Körpergewicht</h2>
@@ -2204,6 +2302,10 @@ document.addEventListener("click", ev => {
     }
     case "ana-weeks": S.anaWeeks = Number(v) || 4; render(); return;
     case "sum-close": S.summary = null; render(); return;
+    case "coach-hide": { const hd = LS.get("coachHide") || {}; hd[v] = todayISO(); const ks = Object.keys(hd).sort((a, b) => hd[b].localeCompare(hd[a])).slice(0, 150); LS.set("coachHide", Object.fromEntries(ks.map(k => [k, hd[k]]))); render(); return; }
+    case "coach-reset": { const rs = Object.assign({}, S.settings.resets, { [v]: todayISO() }); saveSettings(Object.assign({}, S.settings, { resets: rs })); const ex = findPlanEx(v); render(); toast(`${ex ? ex.name : "Übung"}: nächstes Mal 10 % leichter, dann wieder steigern`, 4000); syncFromTap(false); return; }
+    case "light-next": if (v === "1") LS.set("lightNext", { date: todayISO() }); else LS.del("lightNext"); render(); toast(v === "1" ? "Leichter Tag: Beim Start fällt je Übung ein Satz weg" : "Leichter Tag aus"); return;
+    case "light-draft": setLight(v === "1"); { const y = window.scrollY; render(); window.scrollTo(0, y); } return;
     case "goal": saveSettings(Object.assign({}, S.settings, { goal: v })); render(); syncFromTap(false); return;
     case "body-save": {
       const kg = parseNum(($("#body-kg") || {}).value);
@@ -2264,7 +2366,7 @@ document.addEventListener("click", ev => {
       if (e.rest > 0) startTimer(e.rest, e.restMax, e.name);
       else { const list = draftList(), nx = list[list.findIndex(x => x.id === id) + 1]; if (nx) toast(`Direkt weiter: ${nx.name}`); }
     }
-  } else if (act === "rir") { const n = Number(v); if (!s) return; s.rir = s.rir === n ? null : n; st.rir = s.rir; }
+  } else if (act === "rir") { const n = Number(v); if (!s) return; s.rir = s.rir === n ? null : n; st.rir = s.rir; rirAdapt(e, st, i); }
   else if (act === "swap-open") { S.swapOpen = S.swapOpen === id ? null : id; }
   else if (act === "swap-today" || act === "swap-plan") { swapExercise(e, v, act === "swap-plan"); return; }
   else if (act === "addset") { const l = st.sets[st.sets.length - 1]; st.sets.push({ kg: l ? l.kg : null, reps: null, done: false, kgSet: false }); }
