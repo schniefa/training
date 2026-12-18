@@ -668,7 +668,8 @@ const DEFAULT_PLAN = {
     { id: "a5", name: "Seitheben am Kabel", sets: 3, min: 12, max: 15, rest: 0, restMax: 0, step: 2.5, ss: true, link: MX + "seitheben-am-kabelzug/", alts: ["Seitheben Kurzhantel", "Seitheben Maschine"], cue: "Supersatz mit Wadenheben. Ellbogen führt, bis Schulterhöhe." },
     { id: "e3", name: "Wadenheben stehend", sets: 2, min: 8, max: 12, rest: 60, restMax: 75, step: 5, link: GUIDE("Wadenheben stehend"), alts: ["Wadenheben an der Beinpresse", "Wadenheben Multipresse"], cue: "Unten 1–2 s in der Dehnung halten, oben voll hoch." },
     { id: "a6", name: "SZ-Curls", sets: 2, min: 8, max: 12, rest: 0, restMax: 0, step: 2, ss: true, link: MX + "sz-curls/", alts: ["Langhantel-Curls", "Schrägbank-Curls Kurzhantel"] },
-    { id: "a7", name: "French Press SZ-Stange Schrägbank", sets: 2, min: 8, max: 12, rest: 75, restMax: 75, step: 2, link: MX + "french-press/french-press-mit-der-sz-stange/", alts: ["Enges Bankdrücken", "Skullcrusher Kurzhantel"] }
+    { id: "a7", name: "French Press SZ-Stange Schrägbank", sets: 2, min: 8, max: 12, rest: 75, restMax: 75, step: 2, link: MX + "french-press/french-press-mit-der-sz-stange/", alts: ["Enges Bankdrücken", "Skullcrusher Kurzhantel"] },
+    { id: "a8", name: "Hängendes Beinheben", sets: 2, min: 10, max: 15, rest: 60, restMax: 60, step: 2.5, bw: true, link: MX + "beinheben-haengend/", alts: ["Beinheben am Dip-Barren", "Kabel-Crunch kniend"], cue: "Becken einrollen, nicht schwingen. Zu leicht? Knie gestreckt oder Kurzhantel zwischen die Füße." }
   ] },
   B: { title: "Oberkörper", focus: "Schultern, Rücken & obere Brust", ex: [
     { id: "a10", name: "Military Press Langhantel stehend", sets: 3, min: 6, max: 8, rest: 150, restMax: 150, step: 2.5, link: GUIDE("Military Press Langhantel stehend"), alts: ["Schulterdrücken Kurzhantel sitzend", "Schulterdrückmaschine"], cue: "Po und Bauch fest, kein Hohlkreuz. Kopf nach dem Vorbeiführen der Stange nach vorn." },
@@ -678,7 +679,8 @@ const DEFAULT_PLAN = {
     { id: "b6", name: "Seitheben Kurzhantel", sets: 3, min: 12, max: 20, rest: 0, restMax: 0, step: 1, ss: true, link: MX + "kurzhantel-seitheben/kurzhantel-seitheben-im-stehen/", alts: ["Seitheben Maschine", "Seitheben sitzend Kurzhantel"], cue: "Supersatz mit Reverse Butterfly. Letzter Satz als Myo-Reps: 5 Atemzüge Pause, 3–5 Wdh., wiederholen bis keine 3 mehr gehen." },
     { id: "b5", name: "Reverse Butterfly Maschine", sets: 3, min: 15, max: 20, rest: 60, restMax: 75, step: 5, link: MX + "butterfly-reverse-am-geraet/", alts: ["Reverse Flys Kurzhantel vorgebeugt", "Face Pulls am Seil"] },
     { id: "c7a", name: "Bayesian Curls", sets: 2, min: 10, max: 15, rest: 0, restMax: 0, step: 2.5, ss: true, link: MX + "cable-curls/cable-curl-mit-einem-arm-am-tiefen-block/", alts: ["Hammercurls", "Schrägbank-Curls Kurzhantel"] },
-    { id: "b8", name: "Trizepsstrecken über Kopf am Kabel", sets: 2, min: 10, max: 15, rest: 60, restMax: 60, step: 2.5, link: MX + "trizepsdruecken-kabelzug/trizepsdruecken-ueber-kopf-am-kabelzug/", alts: ["Trizepsdrücken Kabel mit Seil", "French Press Kurzhantel"] }
+    { id: "b8", name: "Trizepsstrecken über Kopf am Kabel", sets: 2, min: 10, max: 15, rest: 60, restMax: 60, step: 2.5, link: MX + "trizepsdruecken-kabelzug/trizepsdruecken-ueber-kopf-am-kabelzug/", alts: ["Trizepsdrücken Kabel mit Seil", "French Press Kurzhantel"] },
+    { id: "c8", name: "Ab-Wheel-Rollout", sets: 2, min: 8, max: 12, rest: 60, restMax: 60, step: 0, bw: true, link: MX + "bauchroller-uebung/bauchrolle-mit-dem-wheel-roller/", alts: ["Plank mit Zusatzgewicht", "Hängendes Beinheben"], cue: "Bauch fest, kein Hohlkreuz. Nur so weit rollen, wie der Rücken gerade bleibt." }
   ] },
   C: { title: "Ganzkörper Hypertrophie", focus: "Hüfte, Beine, Lat & Schultern", ex: [
     { id: "c9", name: "Rumänisches Kreuzheben Langhantel", sets: 3, min: 6, max: 8, rest: 120, restMax: 150, step: 2.5, link: MX + "gestrecktes-kreuzheben/", alts: ["Kreuzheben konventionell", "Rumänisches Kreuzheben Kurzhantel"], cue: "RIR 2. Hüfte nach hinten schieben, Stange nah am Bein, bis Dehnung im Beinbeuger." },
@@ -705,6 +707,11 @@ function migratePlan(p) {
 function migrateData(d) {
   let ch = false;
   const mp = migratePlan(d.plan); if (mp) { d.plan = mp; d.planAt = Date.now(); ch = true; }
+  /* Einmalig: Bauchübung an Tag A und B, auch wenn der Plan schon angepasst wurde */
+  if (d.plan && !d.plan.abs) {
+    for (const [k, id] of [["A", "a8"], ["B", "c8"]]) { const day = d.plan[k]; if (day && Array.isArray(day.ex) && !day.ex.some(x => x.id === id)) day.ex.push(clone(DEFAULT_PLAN[k].ex.find(x => x.id === id))); }
+    d.plan.abs = 1; d.planAt = Date.now(); ch = true;
+  }
   const st = d.settings || {};
   if (!(st.planV >= PLAN_V)) {
     const has = Object.keys(d.sessions || {}).length > 0;

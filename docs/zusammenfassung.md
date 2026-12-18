@@ -15,12 +15,13 @@ Stand: 18.12.2026
 | 8 | Übungslinks führen direkt zur modusx-Seite statt zur Google-Suche | App |
 | 9 | Gewichtsvorschlag für Übungen ohne Verlauf | App |
 | 10 | Verlauf und Fortschritt in einem Tab, Ernährung als eigener Tab | App |
+| 11 | Bauchübung an jedem Tag: Hängendes Beinheben (A), Ab-Wheel (B), Kabel-Crunch (C) | App, Trainingsplan |
 
 ## 1. Trainingsplan ([trainingsplan.md](trainingsplan.md))
 - **Ziel:** Kraft aufbauen und eine athletische Figur bekommen, im Stil von Hemsworth oder Ritchson. Ausgangsdaten: 105 kg, 187 cm, 34 Jahre. Aktuelle Phase ist **Definition**. Der Lean Bulk beginnt, wenn Taille, Fotos und Körperfett-Trend (ca. 12–15 %) passen, nicht bei einem festen Gewicht.
-- **Aufbau (Plan v6):** rollierender **3-Tage-Zyklus A → B → C** ohne feste Wochentage, 63 Sätze pro Runde, je 65–70 min. Bei 3 Einheiten pro Woche ist eine Runde eine Woche, jeder Muskel kommt 2–3× dran. Schwerpunkt auf Schultern und Rücken.
-  - **A, Ganzkörper Kraft:** Kniebeuge, Bankdrücken LH, Rudern Brustauflage, Beinbeuger sitzend, Seitheben Kabel + Wadenheben, SZ-Curls + French Press
-  - **B, Oberkörper:** Military Press, Latzug breit, Schrägbank KH, LH-Rudern, Seitheben KH + Reverse Butterfly, Bayesian Curls + Trizeps über Kopf
+- **Aufbau (Plan v6):** rollierender **3-Tage-Zyklus A → B → C** ohne feste Wochentage, 67 Sätze pro Runde, je 65–70 min. Jeder Tag endet mit einer Bauchübung. Bei 3 Einheiten pro Woche ist eine Runde eine Woche, jeder Muskel kommt 2–3× dran. Schwerpunkt auf Schultern und Rücken.
+  - **A, Ganzkörper Kraft:** Kniebeuge, Bankdrücken LH, Rudern Brustauflage, Beinbeuger sitzend, Seitheben Kabel + Wadenheben, SZ-Curls + French Press, Hängendes Beinheben
+  - **B, Oberkörper:** Military Press, Latzug breit, Schrägbank KH, LH-Rudern, Seitheben KH + Reverse Butterfly, Bayesian Curls + Trizeps über Kopf, Ab-Wheel-Rollout
   - **C, Ganzkörper Hypertrophie:** RDL, Beinpresse, Dips, Latzug eng, Seitheben Maschine + Face Pulls, Beinstrecker, Kabel-Crunch
 - **Basketball-Regel:** Am Tag nach Basketball kommt B dran, danach der ausgelassene Tag.
 - **Steuerung:** Doppelte Progression, Blöcke aus 6 Runden (5 Aufbau, 1 Deload), keine Einstiegsrunde mehr. Die Herleitung steht im Bericht unter `reports/`.
@@ -93,7 +94,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Farben:** heller und dunkler Modus. Die Tagesfarben folgen den Hantelscheiben.
 
 ## 6. Technik und Stand
-- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v27.
+- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v28.
 - **Getestet:**
   - Die früheren Funktionen im Browser mit den echten Trainingsdaten.
   - Serie, Kalender, Taille, Ernährung und das neue UI im Browser mit Testdaten, hell und dunkel.

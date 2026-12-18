@@ -19,7 +19,7 @@ Stand: 18.12.2026. In GymBuddy als **Plan v6** hinterlegt: ein rollierender 3-Ta
 ## Die drei Tage
 Schreibweise: Sätze × Wiederholungen. Supersatz bedeutet: beide Übungen direkt nacheinander, Pause erst nach der zweiten. Jede Übung hat Alternativen, die du in der App über **⇄ Tauschen** wählst, nur für heute oder dauerhaft im Plan.
 
-### Tag A – Ganzkörper Kraft (20 Sätze, ca. 65 min)
+### Tag A – Ganzkörper Kraft (22 Sätze, ca. 70 min)
 | # | Übung | Sätze × Wdh. | Pause | RIR |
 |---|---|---|---|---|
 | 1 | Kniebeuge Langhantel (Alt. Hack Squat) | 3 × 5–7 | 2:30–3:00 | 2 |
@@ -28,8 +28,9 @@ Schreibweise: Sätze × Wiederholungen. Supersatz bedeutet: beide Übungen direk
 | 4 | Beinbeuger sitzend | 2 × 8–12 | 1:15 | 0–1 |
 | 5a/5b | Seitheben am Kabel + Wadenheben stehend (Supersatz, 1–2 s Pause in der Dehnung) | 3 × 12–15 / 2 × 8–12 | 1:00–1:15 | 0–1 |
 | 6a/6b | SZ-Curls + French Press Schrägbank (Supersatz) | 2 × 8–12 / 2 × 8–12 | 1:15 | 0–1 |
+| 7 | Hängendes Beinheben (Alt. Beinheben am Dip-Barren) | 2 × 10–15 | 1:00 | 1 |
 
-### Tag B – Oberkörper (22 Sätze, ca. 65 min)
+### Tag B – Oberkörper (24 Sätze, ca. 70 min)
 | # | Übung | Sätze × Wdh. | Pause | RIR |
 |---|---|---|---|---|
 | 1 | Military Press Langhantel stehend (Alt. KH sitzend) | 3 × 6–8 | 2:30 | 1–2 |
@@ -38,6 +39,7 @@ Schreibweise: Sätze × Wiederholungen. Supersatz bedeutet: beide Übungen direk
 | 4 | Langhantelrudern vorgebeugt (Alt. Kabelrudern) | 3 × 8–10 | 2:00 | 2 |
 | 5a/5b | Seitheben Kurzhantel (letzter Satz Myo-Reps) + Reverse Butterfly (Supersatz) | 3 × 12–20 / 3 × 15–20 | 1:00–1:15 | 0–1 |
 | 6a/6b | Bayesian Curls + Trizepsstrecken über Kopf am Kabel (Supersatz) | 2 × 10–15 / 2 × 10–15 | 1:00 | 0–1 |
+| 7 | Ab-Wheel-Rollout (Alt. Plank mit Zusatzgewicht) | 2 × 8–12 | 1:00 | 1 |
 
 ### Tag C – Ganzkörper Hypertrophie (21 Sätze, ca. 65–70 min)
 | # | Übung | Sätze × Wdh. | Pause | RIR |
@@ -50,7 +52,7 @@ Schreibweise: Sätze × Wiederholungen. Supersatz bedeutet: beide Übungen direk
 | 6 | Beinstrecker, Lehne zurückgestellt | 2 × 12–15 | 1:00 | 0–1 |
 | 7 | Kabel-Crunch | 2 × 10–15 | 1:00 | 0–1 |
 
-**Gestrichen gegenüber v5:** Hip Thrust, Bulgarian Split Squats als feste Übung, Beinbeuger liegend, Wadenheben sitzend, Hängendes Beinheben, Ab-Wheel. Ihr Verlauf bleibt in GymBuddy unter *Verlauf → Übungen → Frühere Übungen* sichtbar. Im Training kannst du sie über „+ Übung hinzufügen“ jederzeit wieder einbauen.
+**Gestrichen gegenüber v5:** Hip Thrust, Bulgarian Split Squats als feste Übung, Beinbeuger liegend, Wadenheben sitzend. Hängendes Beinheben und Ab-Wheel sind seit dem 18.12. wieder dabei, als Bauchübung an Tag A und B. Ihr Verlauf bleibt in GymBuddy unter *Verlauf → Übungen → Frühere Übungen* sichtbar. Im Training kannst du sie über „+ Übung hinzufügen“ jederzeit wieder einbauen.
 
 ## Sätze pro Woche (bei 3 Einheiten = 1 Runde)
 | Muskel | v5 bei 3×/Woche | v6 direkt | Frequenz |
@@ -63,8 +65,8 @@ Schreibweise: Sätze × Wiederholungen. Supersatz bedeutet: beide Übungen direk
 | Quadrizeps | 10,5 | 8 | 2× |
 | Beinbeuger | ~7 | 5 | 2× |
 | Waden | 6 | 2 | 1× |
-| Bauch | ~7 | 2 (+ Rumpfstabilität) | 1× |
-| **Summe** | **~69** | **63** | |
+| Bauch | ~7 | 6 | 3× (jeder Tag eine Übung) |
+| **Summe** | **~69** | **67** | |
 
 Mehr Volumen kommt in dieser Reihenfolge dazu: Bleiben Kraft und Erholung 3–4 Wochen stabil, zuerst +1 Satz Seitheben (A oder C) und +1 Satz Rudern. Gehen die Grundübungen zurück, fallen zuerst die zusätzlichen Isolationssätze weg, nie die schweren Sätze.
 
