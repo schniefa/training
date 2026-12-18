@@ -1,7 +1,7 @@
 {
   "name": "GymBuddy",
   "short_name": "GymBuddy",
-  "description": "Trainings-Tracker für den Plan A/B/C",
+  "description": "Trainings-Tracker für den Plan A–D (Ober-/Unterkörper)",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
