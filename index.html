@@ -586,7 +586,9 @@ main .wrap { padding-block: 16px calc(var(--tabbar-h) + 28px + env(safe-area-ins
 <script>
 /*PURE-START*/
 const DAY_KEYS = ["A", "B", "C", "D"];
-const NDAYS = DAY_KEYS.length, WEEK_GOAL = NDAYS; /* Ziel: jeder Tag einmal pro Woche */
+const NDAYS = DAY_KEYS.length;
+/* Einheiten pro Woche (Einstellung, 3 oder 4). Die Tage laufen trotzdem immer A → B → C → D, auch über die Woche hinaus. */
+let WEEK_GOAL = 3;
 const MX = "https://modusx.de/fitness-uebungen/";
 /* Anleitung für Übungen ohne festen Link: Suche auf modusx.de */
 const GUIDE = n => "https://www.google.com/search?q=" + encodeURIComponent("modusx " + n);
@@ -705,7 +707,8 @@ function roundInfo(pos, shift) {
   return { round: Math.floor(p / NDAYS) + 1, step: p % NDAYS + 1, pos: p };
 }
 /* Erinnerung: Oberkörper und Unterkörper wechseln sich ab, daher reicht ein Tag Pause zwischen zwei Einheiten */
-const REST_IDEAL = 1, REST_LATEST = 2;
+/* Pausenfenster: ideal nach 1 Tag. Spätestens nach 2 Tagen bei 4 Einheiten pro Woche, nach 3 Tagen bei 3 (z. B. Fr → Mo) */
+const REST_IDEAL = 1; let REST_LATEST = 3;
 const isImported = s => /-csv$/.test(s.id || "");
 function usualStart(sessions) {
   const mins = sessions.slice(0, 12).map(s => {
@@ -1330,6 +1333,7 @@ function planFrom(p) {
 function derive() {
   S.plan = planFrom(S.data.plan);
   S.settings = Object.assign({ blockStart: null }, S.data.settings || {});
+  WEEK_GOAL = S.settings.weekGoal === 4 ? 4 : 3; REST_LATEST = WEEK_GOAL >= 4 ? 2 : 3;
   S.sessions = Object.entries(S.data.sessions).map(([id, s]) => Object.assign({ id }, s));
   S.sessions.sort((a, b) => (b.date + (b.createdAt || "")).localeCompare(a.date + (a.createdAt || "")));
 }
@@ -1759,7 +1763,7 @@ function reminderHTML() {
     text = `Seit ${Math.floor(slot.daysSince)} Tagen kein Training. Starte am besten einen neuen Block mit einer Einstiegsrunde: Technik sauber, RIR 3.`;
     extra = ri0() === 1 ? cal : `<button class="btn primary" id="pause-newblock" data-act="newblock-yes">Neuen Block starten</button>`;
   }
-  return `<section class="nextcard ${slot.state}" aria-label="Nächstes Training"><span class="next-k">Nächstes Training · Pause 24–48 Std.</span><span class="next-h">${head}</span><p>${text}</p>${readyHTML()}${slot.state === "pause" ? "" : windowHTML(slot)}${slot.state === "pause" ? "" : go}<details class="more"><summary>Warum diese Pause?</summary><p class="note-line">Oberkörper und Unterkörper wechseln sich ab: Jede Muskelgruppe hat so 72–96 Stunden Erholung, auch wenn du an aufeinanderfolgenden Tagen trainierst.</p></details><div class="row">${extra}</div></section>`;
+  return `<section class="nextcard ${slot.state}" aria-label="Nächstes Training"><span class="next-k">Nächstes Training · Pause 24–${REST_LATEST * 24} Std.</span><span class="next-h">${head}</span><p>${text}</p>${readyHTML()}${slot.state === "pause" ? "" : windowHTML(slot)}${slot.state === "pause" ? "" : go}<details class="more"><summary>Warum diese Pause?</summary><p class="note-line">Oberkörper und Unterkörper wechseln sich ab: Jede Muskelgruppe hat so 72–96 Stunden Erholung, auch wenn du an aufeinanderfolgenden Tagen trainierst.</p></details><div class="row">${extra}</div></section>`;
 }
 /* Pausenfenster zwischen zwei Trainingstagen: Training · (Erholung) · Ideal · Noch gut · Spät */
 function windowHTML(slot) {
@@ -2007,6 +2011,8 @@ function planHTML() {
     ${linked() ? (S.confirm === "unlink" ? confirmHTML("Verbindung trennen? Deine Daten bleiben auf dem Handy und im Drive.", "unlink-yes", "Trennen") : `<div class="row"><button class="link" id="unlink" data-act="confirm" data-v="unlink">Verbindung trennen</button></div>`) : ""}
   </section>
   <section class="card"><h2>Trainingsblock</h2>
+    <div class="field"><span>Einheiten pro Woche</span><div class="seg seg2" role="group" aria-label="Einheiten pro Woche">${[3, 4].map(n => `<button id="wg-${n}" data-act="week-goal" data-v="${n}" aria-pressed="${WEEK_GOAL === n}">${n}× pro Woche</button>`).join("")}</div></div>
+    <p class="note-line">${WEEK_GOAL === 3 ? "Bei 3 Einheiten läuft der Plan rollierend weiter: Diese Woche A, B, C, nächste Woche D, A, B. Jede Muskelgruppe kommt so etwa 1,5× pro Woche dran, eine Runde dauert gut 9 Tage. Zwischen zwei Einheiten sind bis zu 2 Ruhetage im grünen Bereich." : "Bei 4 Einheiten kommt jeder Tag einmal pro Woche dran, jede Muskelgruppe 2×. Zwischen zwei Einheiten ist höchstens 1 Ruhetag ideal."}</p>
     <p class="note-line">Eine Runde ist einmal Tag A bis D. Runde 1 Einstieg, Runden 2–5 Aufbau, Runde 6 Deload mit halber Satzzahl. Als Nächstes: Runde ${currentRound().round} von 6 · ${phase(currentRound().round).name}, Training ${currentRound().step} von ${NDAYS}.</p>
     <p class="note-line">${S.settings.blockStart ? `Block läuft seit ${fmtDateLong(S.settings.blockStart.slice(0, 10))} · ${blockPos()} ${blockPos() === 1 ? "Training" : "Trainings"}.` : "Der Block startet mit deinem ersten gespeicherten Training."} Nach mehr als zwei Wochen Pause schlägt GymBuddy einen neuen Block vor.</p>
     ${S.confirm === "newblock" ? confirmHTML("Neuen Block mit Einstiegsrunde starten? Das nächste Training zählt dann als Runde 1.", "newblock-yes", "Neuen Block starten") : `<div class="row"><button class="btn ghost" id="newblock" data-act="confirm" data-v="newblock">Neuen Block starten</button></div>`}
@@ -2299,7 +2305,7 @@ function weekCounts() {
 }
 /* Wochen in Folge mit erreichtem Ziel. Wochen im alten 3-Tage-Plan zählen mit 3 Einheiten. Die laufende Woche zählt erst, wenn das Ziel erreicht ist. */
 function streakWeeks() {
-  const m = weekCounts(), goalOf = o => o.cur ? WEEK_GOAL : 3;
+  const m = weekCounts(), goalOf = o => o.cur ? WEEK_GOAL : Math.min(3, WEEK_GOAL);
   let wk = mondayOf(todayISO()), n = 0;
   const cur = m[wk]; if (!(cur && cur.n >= goalOf(cur))) wk = addDaysIso(wk, -7);
   for (;;) { const o = m[wk]; if (!o || o.n < goalOf(o)) break; n++; wk = addDaysIso(wk, -7); }
@@ -2656,6 +2662,7 @@ document.addEventListener("click", ev => {
     case "coach-reset": { const rs = Object.assign({}, S.settings.resets, { [v]: todayISO() }); saveSettings(Object.assign({}, S.settings, { resets: rs })); const ex = findPlanEx(v); render(); toast(`${ex ? ex.name : "Übung"}: nächstes Mal 10 % leichter, dann wieder steigern`, 4000); syncFromTap(false); return; }
     case "light-next": if (v === "1") LS.set("lightNext", { date: todayISO() }); else LS.del("lightNext"); render(); toast(v === "1" ? "Leichter Tag: Beim Start fällt je Übung ein Satz weg" : "Leichter Tag aus"); return;
     case "light-draft": setLight(v === "1"); { const y = window.scrollY; render(); window.scrollTo(0, y); } return;
+    case "week-goal": saveSettings(Object.assign({}, S.settings, { weekGoal: Number(v) === 4 ? 4 : 3 })); render(); toast(`Ziel: ${v} Einheiten pro Woche`); syncFromTap(false); return;
     case "goal": saveSettings(Object.assign({}, S.settings, { goal: v })); render(); syncFromTap(false); return;
     case "body-save": {
       const kg = parseNum(($("#body-kg") || {}).value), wa = parseNum(($("#body-waist") || {}).value);

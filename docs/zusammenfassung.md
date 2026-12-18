@@ -4,7 +4,7 @@ Stand: 18.12.2026
 
 ## 1. Trainingsplan ([trainingsplan.md](trainingsplan.md))
 - **Ziel:** Kraft aufbauen und eine athletische Figur bekommen, im Stil von Hemsworth oder Ritchson. Ausgangsdaten: 105 kg, 187 cm, 34 Jahre. Aktuelle Phase ist **Definition**, ein Lean Bulk folgt ab etwa 90–95 kg.
-- **Aufbau:** 4-Tage-Split Oberkörper/Unterkörper. Jede Übung hat mindestens eine Alternative. Kabel-Schulterübungen sind auf eine reduziert (Seitheben am Kabel).
+- **Aufbau:** 4-Tage-Split Oberkörper/Unterkörper, rollierend mit **3 Einheiten pro Woche** (A, B, C, dann D, A, B …). Jede Muskelgruppe kommt so etwa 1,5× pro Woche dran. Jede Übung hat mindestens eine Alternative. Kabel-Schulterübungen sind auf eine reduziert (Seitheben am Kabel).
   - **A, Oberkörper Kraft:** Bankdrücken LH, LH-Rudern, Latzug breit, Military Press stehend, Seitheben Kabel, SZ-Curls und French Press, Hängendes Beinheben
   - **B, Unterkörper Kraft:** Kniebeuge, RDL, Bulgarian Split Squats, Beinbeuger sitzend, Wadenheben stehend, Kabel-Crunch
   - **C, Oberkörper Volumen:** Schrägbank KH 30°, Rudern Maschine, Dips, Latzug eng, Seitheben KH, Reverse Butterfly, Bayesian Curls, Trizeps über Kopf
@@ -27,7 +27,8 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 ## 4. Funktionen in GymBuddy
 
 ### Training
-- **Plan A–D:** 4-Tage-Split Oberkörper/Unterkörper. Der bisherige Verlauf bleibt erhalten, mit dem neuen Plan hat ein neuer Block begonnen.
+- **Plan A–D:** 4-Tage-Split Oberkörper/Unterkörper, rollierend.
+- **Einheiten pro Woche:** 3 (Standard) oder 4, einstellbar unter *Plan → Trainingsblock*. Danach richten sich Wochenziel, Serie und das Pausenfenster: Bei 3 Einheiten sind bis zu 2 Ruhetage im grünen Bereich (z. B. Fr → Mo). Der bisherige Verlauf bleibt erhalten, mit dem neuen Plan hat ein neuer Block begonnen.
 - **Start-Knopf:** Die Karte „Nächstes Training“ zeigt den idealen Zeitpunkt und startet den nächsten Tag direkt.
 - **Übungen tauschen:** „⇄ Tauschen“ gilt nur heute oder dauerhaft im Plan. Jede Übung behält ihren eigenen Verlauf.
 - **Ausführung:** Jede Karte zeigt einen kurzen Technik-Tipp und eine Animation.
@@ -49,7 +50,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - Meldet zu wenig Protein, wenn der Schnitt an mindestens 3 erfassten Tagen der letzten Woche mehr als 25 g unter 190 g liegt.
 
 ### Motivation und Verlauf
-- **Wochenziel und Serie:** Ein Ring zeigt „x von 4 diese Woche“ und wie viele Einheiten in wie vielen Tagen noch fehlen. Daneben steht, wie viele Wochen in Folge das Ziel erreicht wurde.
+- **Wochenziel und Serie:** Ein Ring zeigt „x von 3 diese Woche“ und wie viele Einheiten in wie vielen Tagen noch fehlen. Daneben steht, wie viele Wochen in Folge das Ziel erreicht wurde.
 - **Trainingskalender:** Unter *Verlauf* die letzten 12 Wochen, Farbe = Tag A–D.
 
 ### Körper und Ernährung
@@ -66,7 +67,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Farben:** heller und dunkler Modus. Die Tagesfarben folgen den Hantelscheiben.
 
 ## 5. Technik und Stand
-- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v22.
+- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v23.
 - **Getestet:**
   - Die früheren Funktionen im Browser mit den echten Trainingsdaten.
   - Serie, Kalender, Taille, Ernährung und das neue UI im Browser mit Testdaten, hell und dunkel.

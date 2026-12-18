@@ -7,7 +7,9 @@ Stand: 18.12.2026. Ab sofort in GymBuddy als **Plan v5** hinterlegt. Der alte 3-
 - **Phase:** Definition. Bei 105 kg und 187 cm bringt ein moderates Defizit (ca. 2.600 kcal) zuerst die Definition. Bei deinem Trainingsstand baust du dabei weiter Muskeln und Kraft auf. Ziel sind −0,4 bis −0,75 % Körpergewicht pro Woche, also etwa 0,5–0,7 kg. Unter *Analyse → Körpergewicht* zeigt GymBuddy, ob du im Ziel liegst. Bei etwa 90–95 kg und sichtbaren Bauchmuskeln folgt der Lean Bulk.
 - **Im Defizit gilt:** Die schweren Sätze bleiben schwer, Gewicht nie für mehr Wiederholungen opfern. Gehen die Grundübungen zwei Wochen in Folge zurück, isst du 150–200 kcal mehr.
 - **Split:** 4 Tage, Oberkörper und Unterkörper im Wechsel. Jede Muskelgruppe wird 2× pro Woche trainiert, mit 10–16 harten Sätzen pro Woche.
-- **Beispielwoche:** Mo A · Di B · Mi Basketball · Do C · Fr oder Sa D · Wochenende MTB, wenn du Lust hast. Die Tage laufen immer der Reihe nach A → B → C → D, unabhängig vom Wochentag. Zwischen zwei Einheiten reicht ein Tag Pause.
+- **Realistisch sind 3 Einheiten pro Woche.** Das ist in GymBuddy unter *Plan → Trainingsblock* eingestellt. Bei Bedarf lässt sich dort auf 4 umstellen.
+- **Beispiel bei 3 Einheiten (rollierend):** Woche 1 Mo A · Mi B · Fr C, Woche 2 Mo D · Mi A · Fr B, und so weiter. Basketball am Dienstag oder Donnerstag, MTB am Wochenende, wenn du Lust hast. Die Tage laufen immer der Reihe nach A → B → C → D, unabhängig vom Wochentag. Ideal ist ein Ruhetag zwischen zwei Einheiten, zwei sind auch in Ordnung (Fr → Mo).
+- **Beispiel bei 4 Einheiten:** Mo A · Di B · Mi Basketball · Do C · Fr oder Sa D.
 - **Basketball und MTB** halten die Ausdauer hoch (Hemsworth-Hybrid). Nach einem schweren Beintag (B) am Mittwoch Basketball ist in Ordnung. Die Erholungsanzeige in GymBuddy rechnet deine Garmin-Aktivitäten mit ein.
 
 ## Die vier Tage
@@ -59,7 +61,13 @@ Schreibweise: Sätze × Wiederholungen. **Alt.** = Alternative, in der App über
 
 **Weniger Kabelzug für die Schultern:** Im alten Plan gab es drei Schulterübungen am Kabel (Seitheben an A und C, Face Pulls). Jetzt bleibt nur Seitheben am Kabel an Tag A. Die hintere Schulter trainierst du an der Maschine, die seitliche an Tag C mit Kurzhanteln.
 
-## Sätze pro Woche (harte Sätze)
+## Was 3 statt 4 Einheiten bedeuten
+- Jede Muskelgruppe wird etwa 1,5× statt 2× pro Woche trainiert, die Sätze pro Woche sinken um rund ein Viertel (Tabelle unten: Werte × 0,75, z. B. Brust etwa 8 statt 11).
+- Das reicht für Kraftaufbau und, im Defizit, um Muskeln zu halten und weiter aufzubauen. Das Defizit kostet ohnehin Erholung, deshalb sind 3 schwere Einheiten oft sogar besser als 4 halbherzige.
+- Eine Runde (A–D) dauert gut 9 Tage, ein Block mit 6 Runden etwa 8 Wochen statt 6. Steigerungen und Deload richten sich nach den Runden, nicht nach Kalenderwochen.
+- Der Plan bleibt unverändert. Wenn eine Muskelgruppe hinterherhinkt, zuerst bei Tag A und C je einen Satz Seitheben bzw. Rudern ergänzen.
+
+## Sätze pro Woche (harte Sätze, bei 4 Einheiten)
 | Muskel | Sätze | Muskel | Sätze |
 |---|---|---|---|
 | Brust | 11 (+ Trizeps-Mitarbeit) | Quadrizeps | 14 |
@@ -89,7 +97,7 @@ GymBuddy schlägt diese Werte automatisch vor, sobald eine Übung einen Verlauf 
 - **RIR (Wiederholungen in Reserve):** Bei Grundübungen 1–2 Wdh. Reserve lassen, bei Isolationsübungen 0–1.
 - **Tempo:** 2–3 s ablassen, kraftvoll drücken oder ziehen.
 
-## Block (6 Runden à 4 Trainings)
+## Block (6 Runden à 4 Trainings, bei 3 Einheiten pro Woche etwa 8 Wochen)
 | Runde | Phase | Intensität |
 |---|---|---|
 | 1 | Einstieg: Technik, Gewichte für neue Übungen finden | RIR 3 |

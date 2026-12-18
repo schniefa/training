@@ -68,7 +68,7 @@ Ein zweiter Abgleich mit Hevy, Strong, Jefit und Fitbod hat vier Lücken gezeigt
 
 | Funktion | Vorbild | In GymBuddy |
 |---|---|---|
-| **Serie (Streak)** | Hevy | Ring „x von 4 diese Woche“ mit Hinweis, wie viele Einheiten in wie vielen Tagen fehlen, und die Zahl der Wochen in Folge mit erreichtem Ziel. Wochen im alten 3-Tage-Plan zählen mit 3 Einheiten. |
+| **Serie (Streak)** | Hevy | Ring „x von 3 diese Woche“ (Ziel 3 oder 4 einstellbar) mit Hinweis, wie viele Einheiten in wie vielen Tagen fehlen, und die Zahl der Wochen in Folge mit erreichtem Ziel. Wochen im alten 3-Tage-Plan zählen mit 3 Einheiten. |
 | **Trainingskalender** | Hevy, Strong | Unter *Verlauf* die letzten 12 Wochen als Raster, Farbe = Tag A–D. Antippen zeigt Datum und Tag. |
 | **Körpermaße** | Strong, Jefit | **Taillenumfang** neben dem Gewicht, mit Kurve. Steht die Waage in der Definition still, die Taille ist aber in 3 Wochen mindestens 1 cm schmaler, rät der Coach, die Kalorien *nicht* zu senken (Rekomposition). Erscheint als Spalte im Blatt „Körpergewicht“. |
 | **Ernährung** | MacroFactor-Idee, in Trainings-Apps selten | Karte *Ernährung heute* auf der Startseite: Gerichte aus deinem Ernährungsplan (F1–A5, Snacks) antippen, dazu eigene Einträge mit kcal und Protein. Balken gegen 190 g Protein und das Kalorienziel (Trainingstag 2.675, Ruhetag 2.400 in der Definition). Liegt das Protein an mindestens 3 erfassten Tagen der letzten Woche im Schnitt über 25 g unter Ziel, meldet sich der Coach. Synchronisiert über Drive, eigenes Blatt „Ernährung“. |
