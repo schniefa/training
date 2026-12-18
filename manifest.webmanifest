@@ -1,7 +1,7 @@
 {
   "name": "GymBuddy",
   "short_name": "GymBuddy",
-  "description": "Trainings-Tracker für den Plan A–D (Ober-/Unterkörper)",
+  "description": "Trainings-Tracker für den rollierenden 3-Tage-Zyklus A–C",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

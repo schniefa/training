@@ -1,115 +1,100 @@
 # Trainingsplan: Kraft und Physis (Hemsworth / Ritchson)
 
-Stand: 18.12.2026. Ab sofort in GymBuddy als **Plan v5** hinterlegt. Der alte 3-Tage-Plan (nur Oberkörper) ist abgelöst. Dein Verlauf bleibt erhalten.
+Stand: 18.12.2026. In GymBuddy als **Plan v6** hinterlegt: ein rollierender 3-Tage-Zyklus A → B → C ohne feste Wochentage. Er ersetzt den 4-Tage-Split A–D (Plan v5). Dein Verlauf bleibt erhalten. Die Begründung steht im Bericht [Trainingsplan Prüfung Definition](../reports/Trainingsplan%20Prüfung%20Definition.md).
 
 ## Ziel und Rahmen
-- **Ziel:** mehr Kraft und sichtbar mehr Muskelmasse. Breite Schultern, dicker Rücken, volle Brust, starke Beine. Der Look von Chris Hemsworth (Thor) und Alan Ritchson (Reacher) entsteht vor allem durch Masse an Schultern, Rücken und Brust bei niedrigem Körperfett. Deshalb liegt der Schwerpunkt beim Oberkörper auf Schultern und Rücken.
-- **Phase:** Definition. Bei 105 kg und 187 cm bringt ein moderates Defizit (ca. 2.600 kcal) zuerst die Definition. Bei deinem Trainingsstand baust du dabei weiter Muskeln und Kraft auf. Ziel sind −0,4 bis −0,75 % Körpergewicht pro Woche, also etwa 0,5–0,7 kg. Unter *Analyse → Körpergewicht* zeigt GymBuddy, ob du im Ziel liegst. Bei etwa 90–95 kg und sichtbaren Bauchmuskeln folgt der Lean Bulk.
-- **Im Defizit gilt:** Die schweren Sätze bleiben schwer, Gewicht nie für mehr Wiederholungen opfern. Gehen die Grundübungen zwei Wochen in Folge zurück, isst du 150–200 kcal mehr.
-- **Split:** 4 Tage, Oberkörper und Unterkörper im Wechsel. Jede Muskelgruppe wird 2× pro Woche trainiert, mit 10–16 harten Sätzen pro Woche.
-- **Realistisch sind 3 Einheiten pro Woche.** Das ist in GymBuddy unter *Plan → Trainingsblock* eingestellt. Bei Bedarf lässt sich dort auf 4 umstellen.
-- **Beispiel bei 3 Einheiten (rollierend):** Woche 1 Mo A · Mi B · Fr C, Woche 2 Mo D · Mi A · Fr B, und so weiter. Basketball am Dienstag oder Donnerstag, MTB am Wochenende, wenn du Lust hast. Die Tage laufen immer der Reihe nach A → B → C → D, unabhängig vom Wochentag. Ideal ist ein Ruhetag zwischen zwei Einheiten, zwei sind auch in Ordnung (Fr → Mo).
-- **Beispiel bei 4 Einheiten:** Mo A · Di B · Mi Basketball · Do C · Fr oder Sa D.
-- **Basketball und MTB** halten die Ausdauer hoch (Hemsworth-Hybrid). Nach einem schweren Beintag (B) am Mittwoch Basketball ist in Ordnung. Die Erholungsanzeige in GymBuddy rechnet deine Garmin-Aktivitäten mit ein.
+- **Ziel:** mehr Kraft und sichtbar mehr Muskelmasse: breite Schultern, dicker Rücken, volle Brust, starke Beine. Den Look von Hemsworth und Ritchson machen vor allem Schultern und Rücken bei niedrigem Körperfett. Deshalb bekommen Schultern und Rücken die meisten Sätze.
+- **Phase:** Definition mit ca. 2.600 kcal. Ziel sind etwa −0,5 % Körpergewicht pro Woche (≈ 0,5 kg). Die Kraft steigt dabei weiter, die Muskeln bleiben erhalten und wachsen höchstens leicht. Realistisch dauert die Diät 7–9 Monate.
+- **Wann der Lean Bulk beginnt:** Ausschlaggebend sind Taillenumfang, Fotos und der Trend beim Körperfett (Ziel ca. 12–15 %), nicht das Gewicht. Je nach Startwert liegt das eher bei 84–92 kg als bei 90–95 kg.
+- **Trainingserfahrung:** 1–3 Jahre, keine Beschwerden, 60–75 min pro Einheit, 1× Basketball pro Woche.
+- **3 Einheiten pro Woche**, eingestellt unter *Plan → Trainingsblock* (4 sind möglich).
 
-## Die vier Tage
-Schreibweise: Sätze × Wiederholungen. **Alt.** = Alternative, in der App über **⇄ Tauschen** wählbar, nur für heute oder dauerhaft im Plan.
+## Rotationsregeln
+1. **Reihenfolge A → B → C → A …, egal an welchem Wochentag.** Eine Runde ist A, B und C. Bei 3 Einheiten pro Woche dauert eine Runde eine Woche, und jeder Muskel kommt 2–3× dran. Schaffst du in einer Woche nur 2 Einheiten, läuft die Runde einfach in die nächste Woche weiter.
+2. **Ideal sind 1–2 Ruhetage zwischen zwei Einheiten.** Zwei Tage hintereinander gehen nur im Notfall. Dann die zweite Einheit leicht machen: je Übung ein Satz weniger, RIR 3.
+3. **Basketball-Regel:** Am Tag nach Basketball, oder wenn die Beine schwer sind, kommt B (Oberkörper) dran, auch wenn eigentlich A oder C an der Reihe wäre. Danach geht es mit dem ausgelassenen Tag weiter, die Runde bleibt vollständig. In GymBuddy steht dafür unter dem Start-Knopf **„Tag B vorziehen“**. Zeigt Garmin gestern oder heute Basketball, ist der Link hervorgehoben. Am Tag nach A oder C ist Basketball in Ordnung.
+4. **Lange Pause (über 5 Tage):** mit dem nächsten Tag der Reihe weitermachen, gleiches Gewicht, Ziel-RIR eine Stufe höher.
+5. **Block:** 6 Runden. Runden 1–5 sind Aufbau, Runde 6 ist Deload. Bei 3 Einheiten pro Woche sind das etwa 6 Wochen.
 
-### Tag A – Oberkörper Kraft (26 Sätze, ca. 70 min)
-| # | Übung | Sätze × Wdh. | Pause | Alternativen |
+## Die drei Tage
+Schreibweise: Sätze × Wiederholungen. Supersatz bedeutet: beide Übungen direkt nacheinander, Pause erst nach der zweiten. Jede Übung hat Alternativen, die du in der App über **⇄ Tauschen** wählst, nur für heute oder dauerhaft im Plan.
+
+### Tag A – Ganzkörper Kraft (20 Sätze, ca. 65 min)
+| # | Übung | Sätze × Wdh. | Pause | RIR |
 |---|---|---|---|---|
-| 1 | Bankdrücken Langhantel | 4 × 5–7 | 2:30–3:00 | Bankdrücken Kurzhantel · Schrägbankdrücken LH 30° |
-| 2 | Langhantelrudern vorgebeugt | 4 × 6–8 | 2:00–3:00 | T-Bar-Rudern · Pendlay-Rudern |
-| 3 | Latzug breiter Obergriff | 3 × 6–8 | 2:00–2:30 | Klimmzüge mit Zusatzgewicht · Latzug neutraler Griff |
-| 4 | Military Press Langhantel stehend | 3 × 6–8 | 2:00–2:30 | Schulterdrücken KH sitzend · Schulterdrückmaschine |
-| 5 | Seitheben am Kabel | 3 × 12–15 | 0:45–1:00 | Seitheben Kurzhantel · Seitheben Maschine |
-| 6a | SZ-Curls (Supersatz mit 6b) | 3 × 8–10 | keine | Langhantel-Curls · Schrägbank-Curls KH |
-| 6b | French Press SZ-Stange Schrägbank | 3 × 8–10 | 1:15–1:30 | Enges Bankdrücken · Skullcrusher KH |
-| 7 | Hängendes Beinheben | 3 × 10–15 | 0:45–1:00 | Beinheben am Dip-Barren · Ab-Wheel-Rollout |
+| 1 | Kniebeuge Langhantel (Alt. Hack Squat) | 3 × 5–7 | 2:30–3:00 | 2 |
+| 2 | Bankdrücken Langhantel | 3 × 5–7 | 2:30–3:00 | 1–2 |
+| 3 | Rudern mit Brustauflage, schwer | 3 × 6–8 | 2:00 | 1–2 |
+| 4 | Beinbeuger sitzend | 2 × 8–12 | 1:15 | 0–1 |
+| 5a/5b | Seitheben am Kabel + Wadenheben stehend (Supersatz, 1–2 s Pause in der Dehnung) | 3 × 12–15 / 2 × 8–12 | 1:00–1:15 | 0–1 |
+| 6a/6b | SZ-Curls + French Press Schrägbank (Supersatz) | 2 × 8–12 / 2 × 8–12 | 1:15 | 0–1 |
 
-### Tag B – Unterkörper Kraft (20 Sätze, ca. 60 min)
-| # | Übung | Sätze × Wdh. | Pause | Alternativen |
+### Tag B – Oberkörper (22 Sätze, ca. 65 min)
+| # | Übung | Sätze × Wdh. | Pause | RIR |
 |---|---|---|---|---|
-| 1 | Kniebeuge Langhantel | 4 × 5–7 | 2:30–3:00 | Hack Squat · Frontkniebeuge |
-| 2 | Rumänisches Kreuzheben Langhantel | 3 × 6–8 | 2:00–2:30 | Kreuzheben konventionell · RDL Kurzhantel |
-| 3 | Bulgarian Split Squats KH (je Bein) | 3 × 8–10 | 1:30–2:00 | Ausfallschritte gehend · Step-ups |
-| 4 | Beinbeuger sitzend | 3 × 8–12 | 1:00–1:30 | Beinbeuger liegend · Nordic Curls |
-| 5 | Wadenheben stehend | 4 × 8–12 | 1:00–1:30 | Wadenheben an der Beinpresse · Multipresse |
-| 6 | Kabel-Crunch kniend | 3 × 10–15 | 0:45–1:00 | Crunch-Maschine · Ab-Wheel-Rollout |
+| 1 | Military Press Langhantel stehend (Alt. KH sitzend) | 3 × 6–8 | 2:30 | 1–2 |
+| 2 | Latzug breit (Alt. Klimmzug mit Zusatzgewicht) | 3 × 6–10 | 2:00 | 1–2 |
+| 3 | Schrägbankdrücken Kurzhantel 30° | 3 × 8–12 | 1:45 | 1 |
+| 4 | Langhantelrudern vorgebeugt (Alt. Kabelrudern) | 3 × 8–10 | 2:00 | 2 |
+| 5a/5b | Seitheben Kurzhantel (letzter Satz Myo-Reps) + Reverse Butterfly (Supersatz) | 3 × 12–20 / 3 × 15–20 | 1:00–1:15 | 0–1 |
+| 6a/6b | Bayesian Curls + Trizepsstrecken über Kopf am Kabel (Supersatz) | 2 × 10–15 / 2 × 10–15 | 1:00 | 0–1 |
 
-### Tag C – Oberkörper Volumen (26 Sätze, ca. 65 min)
-| # | Übung | Sätze × Wdh. | Pause | Alternativen |
+### Tag C – Ganzkörper Hypertrophie (21 Sätze, ca. 65–70 min)
+| # | Übung | Sätze × Wdh. | Pause | RIR |
 |---|---|---|---|---|
-| 1 | Schrägbankdrücken Kurzhantel 30° | 4 × 8–12 | 1:30–2:00 | Schrägbank Multipresse · Schrägbankpresse Maschine |
-| 2 | Rudern Maschine mit Brustauflage | 3 × 10–12 | 1:15–1:30 | Kabelrudern einarmig · KH-Rudern einarmig |
-| 3 | Dips (ggf. Zusatzgewicht) | 3 × 8–12 | 1:30–2:00 | Brustpresse Maschine · Cable Crossover von oben |
-| 4 | Latzug eng, neutraler Griff | 3 × 10–12 | 1:15–1:30 | Überzüge am Kabel · Klimmzüge neutraler Griff |
-| 5 | Seitheben Kurzhantel (letzter Satz Myo-Reps) | 4 × 12–20 | 0:45–1:00 | Seitheben Maschine · Seitheben sitzend KH |
-| 6 | Reverse Butterfly Maschine | 3 × 15–20 | 0:45–1:00 | Reverse Flys KH vorgebeugt · Face Pulls |
-| 7a | Bayesian Curls (Supersatz mit 7b) | 3 × 12–15 | keine | Hammercurls · Schrägbank-Curls KH |
-| 7b | Trizepsstrecken über Kopf am Kabel | 3 × 12–15 | 1:00–1:30 | Trizepsdrücken Seil · French Press KH |
+| 1 | Rumänisches Kreuzheben Langhantel | 3 × 6–8 | 2:00–2:30 | 2 |
+| 2 | Beinpresse (Alt. Bulgarian Split Squats) | 3 × 8–12 | 1:45 | 1 |
+| 3 | Dips (Alt. Brustpresse Maschine) | 3 × 8–12 | 1:30 | 1 |
+| 4 | Latzug eng, neutraler Griff | 3 × 10–12 | 1:30 | 1 |
+| 5a/5b | Seitheben Maschine + Face Pulls am Seil (Supersatz) | 3 × 12–20 / 2 × 15–20 | 1:00–1:15 | 0–1 |
+| 6 | Beinstrecker, Lehne zurückgestellt | 2 × 12–15 | 1:00 | 0–1 |
+| 7 | Kabel-Crunch | 2 × 10–15 | 1:00 | 0–1 |
 
-### Tag D – Unterkörper Volumen (20 Sätze, ca. 55 min)
-| # | Übung | Sätze × Wdh. | Pause | Alternativen |
-|---|---|---|---|---|
-| 1 | Beinpresse | 4 × 10–15 | 1:30–2:00 | Hack Squat · Goblet Squat |
-| 2 | Hip Thrust Langhantel | 3 × 8–12 | 1:30–2:00 | Hip-Thrust-Maschine · Hyperextensions |
-| 3 | Beinstrecker | 3 × 12–15 | 1:00–1:30 | Sissy Squats · Ausfallschritte gehend |
-| 4 | Beinbeuger liegend | 3 × 10–15 | 1:00–1:30 | Beinbeuger sitzend · RDL Kurzhantel |
-| 5 | Wadenheben sitzend | 4 × 12–20 | 0:45–1:00 | Wadenheben stehend · an der Beinpresse |
-| 6 | Ab-Wheel-Rollout | 3 × 8–12 | 0:45–1:00 | Hängendes Beinheben · Plank mit Zusatzgewicht |
+**Gestrichen gegenüber v5:** Hip Thrust, Bulgarian Split Squats als feste Übung, Beinbeuger liegend, Wadenheben sitzend, Hängendes Beinheben, Ab-Wheel. Ihr Verlauf bleibt in GymBuddy unter *Fortschritt → Frühere Übungen* sichtbar. Im Training kannst du sie über „+ Übung hinzufügen“ jederzeit wieder einbauen.
 
-**Weniger Kabelzug für die Schultern:** Im alten Plan gab es drei Schulterübungen am Kabel (Seitheben an A und C, Face Pulls). Jetzt bleibt nur Seitheben am Kabel an Tag A. Die hintere Schulter trainierst du an der Maschine, die seitliche an Tag C mit Kurzhanteln.
-
-## Was 3 statt 4 Einheiten bedeuten
-- Jede Muskelgruppe wird etwa 1,5× statt 2× pro Woche trainiert, die Sätze pro Woche sinken um rund ein Viertel (Tabelle unten: Werte × 0,75, z. B. Brust etwa 8 statt 11).
-- Das reicht für Kraftaufbau und, im Defizit, um Muskeln zu halten und weiter aufzubauen. Das Defizit kostet ohnehin Erholung, deshalb sind 3 schwere Einheiten oft sogar besser als 4 halbherzige.
-- Eine Runde (A–D) dauert gut 9 Tage, ein Block mit 6 Runden etwa 8 Wochen statt 6. Steigerungen und Deload richten sich nach den Runden, nicht nach Kalenderwochen.
-- Der Plan bleibt unverändert. Wenn eine Muskelgruppe hinterherhinkt, zuerst bei Tag A und C je einen Satz Seitheben bzw. Rudern ergänzen.
-
-## Sätze pro Woche (harte Sätze, bei 4 Einheiten)
-| Muskel | Sätze | Muskel | Sätze |
+## Sätze pro Woche (bei 3 Einheiten = 1 Runde)
+| Muskel | v5 bei 3×/Woche | v6 direkt | Frequenz |
 |---|---|---|---|
-| Brust | 11 (+ Trizeps-Mitarbeit) | Quadrizeps | 14 |
-| Rücken / Lat | 13 | Beinbeuger & Po | 12 |
-| Seitliche Schulter | 7 + Drücken | Waden | 8 |
-| Hintere Schulter | 3 + Rudern | Bauch | 9 |
-| Bizeps / Trizeps | je 6 + Mitarbeit | | |
+| Brust | ~8 | 9 | 3× |
+| Rücken / Lat | ~10 | 12 | 3× |
+| Seitliche Schulter | ~5 | 9 | 3× |
+| Hintere Schulter | ~2 | 5 (+ Rudern) | 2× direkt |
+| Bizeps / Trizeps | je 4,5 | je 4 (+ Mitarbeit) | 2× direkt |
+| Quadrizeps | 10,5 | 8 | 2× |
+| Beinbeuger | ~7 | 5 | 2× |
+| Waden | 6 | 2 | 1× |
+| Bauch | ~7 | 2 (+ Rumpfstabilität) | 1× |
+| **Summe** | **~69** | **63** | |
 
-## Startgewichte (aus deinem Log bis 17.12.)
-| Übung | Zuletzt | Start Woche 1 |
-|---|---|---|
-| Bankdrücken LH | 35 kg × 7 | 35 kg, Ziel 4 × 7 |
-| Langhantelrudern | 35 kg × 10 | 37,5 kg (der neue Bereich ist 6–8) |
-| Latzug breit | 70 kg × 7 | 70 kg |
-| Military Press LH | neu (KH sitzend 20 kg × 8) | Stange + 10 kg (30 kg), dann steigern |
-| Kniebeuge LH | neu | 40 kg, sauber und tief, in Woche 1 hocharbeiten |
-| RDL LH | 40 kg × 10 | 45 kg × 6–8 |
-| Bulgarian Split Squats | 30 kg × 10 | 30 kg |
-| Schrägbank KH 30° | 20 kg × 10 | 20 kg |
-| Rudern Brustauflage | 90 kg × 12 | 90 kg |
-| Seitheben KH | 8 kg × 15 | 8 kg |
-
-GymBuddy schlägt diese Werte automatisch vor, sobald eine Übung einen Verlauf hat. Für neue Übungen zeigt die App „Erstes Mal: Arbeitsgewicht finden“.
+Mehr Volumen kommt in dieser Reihenfolge dazu: Bleiben Kraft und Erholung 3–4 Wochen stabil, zuerst +1 Satz Seitheben (A oder C) und +1 Satz Rudern. Gehen die Grundübungen zurück, fallen zuerst die zusätzlichen Isolationssätze weg, nie die schweren Sätze.
 
 ## Progression
-- **Doppelte Progression:** Schaffst du in allen Sätzen mit gleichem Gewicht das obere Ende des Wiederholungsbereichs, schlägt GymBuddy die nächste Steigerung vor (2,5 kg an der Langhantel, 2 kg an Kurzhanteln, 5 kg an Maschinen). Sonst bleibt das Gewicht gleich, und du steigerst die Wiederholungen.
-- **RIR (Wiederholungen in Reserve):** Bei Grundübungen 1–2 Wdh. Reserve lassen, bei Isolationsübungen 0–1.
-- **Tempo:** 2–3 s ablassen, kraftvoll drücken oder ziehen.
+- **Doppelte Progression:** Schaffst du das obere Ende des Wiederholungsbereichs, schlägt GymBuddy die nächste Steigerung vor (2,5 kg an der Langhantel, 2 kg an Kurzhanteln, 5 kg an Maschinen). Sonst bleibt das Gewicht gleich, und du steigerst die Wiederholungen.
+- **Kleine Gewichte:** Bei Seitheben und Curls zuerst die Wiederholungen bis ans obere Ende ausreizen, von 8 auf 10 kg sind es +25 %. Am Kabel lässt sich feiner steigern.
+- **RIR (Wiederholungen in Reserve):** Grundübungen 1–2, Isolation 0–1. Bei RIR 4 oder mehr den nächsten Satz schwerer machen.
+- **Neue Übungen:** Beim ersten Mal zeigt GymBuddy „Erstes Mal: Arbeitsgewicht finden“ (RIR 3). Eine eigene Einstiegsrunde für den ganzen Block gibt es nicht mehr.
+- **Tempo:** kontrolliert ablassen, kraftvoll drücken oder ziehen.
 
-## Block (6 Runden à 4 Trainings, bei 3 Einheiten pro Woche etwa 8 Wochen)
+## Block (6 Runden, bei 3 Einheiten etwa 6 Wochen)
 | Runde | Phase | Intensität |
 |---|---|---|
-| 1 | Einstieg: Technik, Gewichte für neue Übungen finden | RIR 3 |
-| 2–5 | Aufbau | Grundübungen RIR 1–2, Isolation RIR 0–1 |
+| 1–5 | Aufbau | Grundübungen RIR 1–2, Isolation RIR 0–1 |
 | 6 | Deload | halbe Satzzahl, gleiches Gewicht, RIR 3–4 |
 
-Mit dem Wechsel auf diesen Plan hat GymBuddy einen neuen Block gestartet. Dein nächstes Training ist Tag A, Runde 1.
+Optional kannst du den Deload mit 1–2 Wochen Erhaltungskalorien koppeln, etwa alle 8–12 Wochen Diät. Mit dem Wechsel auf v6 hat GymBuddy einen neuen Block gestartet. Dein nächstes Training ist Tag A, Runde 1.
+
+## Wenn es nicht vorangeht
+Im Defizit heißt Stagnation „Rückgang“, nicht „keine Steigerung“. Halten ist gegen Ende der Diät schon ein Erfolg. Gehen die Grundübungen zwei Runden in Folge zurück, gilt diese Reihenfolge:
+1. Schlaf (7–9 h) und Kalorien prüfen, ggf. 150–200 kcal mehr essen.
+2. Den Wiederholungsbereich anpassen.
+3. Die Übung tauschen.
+4. Erst dann das Gewicht um etwa 10 % zurücksetzen. Der Coach in GymBuddy schlägt das vor.
+
+Gehen mehrere Übungen gleichzeitig zurück, empfiehlt der Coach einen frühen Deload.
 
 ## Aufwärmen (ca. 8 min)
-5 min Rudergerät oder Crosstrainer. Danach Schultern (Oberkörpertage) oder Hüfte und Knie (Unterkörpertage) mobilisieren, 2–3 Aufwärmsätze der ersten Übung mit etwa 40, 60 und 80 %. Die Aufwärmsätze und die Scheiben je Seite zeigt GymBuddy bei jeder Langhantelübung an.
+5 min Rudergerät oder Crosstrainer, dann Schultern sowie Hüfte und Knie mobilisieren. Bei der ersten Langhantelübung 2–3 Aufwärmsätze mit etwa 40, 60 und 80 %. GymBuddy zeigt die Aufwärmsätze und die Scheiben je Seite an.
 
 ## Regeln
-- Bei Schmerz (nicht Muskelbrennen) tauschst du die Übung über **⇄ Tauschen** gegen eine Alternative.
-- Stagniert die Kraft zwei Wochen lang, prüfst du zuerst Schlaf und Kalorien und reduzierst dann zusätzlichen Sport.
-- 7–9 h Schlaf. Protein ca. 190 g pro Tag. Kreatin 3–5 g täglich. Details im Ernährungsplan.
+- Bei Schmerz (nicht Muskelbrennen) die Übung über **⇄ Tauschen** gegen eine Alternative wechseln.
+- 7–9 h Schlaf. Protein 170–190 g pro Tag. Kreatin 3–5 g täglich, praktisch 5 g. Details im [Ernährungsplan](ernaehrungsplan.md).

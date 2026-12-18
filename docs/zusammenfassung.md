@@ -3,13 +3,13 @@
 Stand: 18.12.2026
 
 ## 1. Trainingsplan ([trainingsplan.md](trainingsplan.md))
-- **Ziel:** Kraft aufbauen und eine athletische Figur bekommen, im Stil von Hemsworth oder Ritchson. Ausgangsdaten: 105 kg, 187 cm, 34 Jahre. Aktuelle Phase ist **Definition**, ein Lean Bulk folgt ab etwa 90–95 kg.
-- **Aufbau:** 4-Tage-Split Oberkörper/Unterkörper, rollierend mit **3 Einheiten pro Woche** (A, B, C, dann D, A, B …). Jede Muskelgruppe kommt so etwa 1,5× pro Woche dran. Jede Übung hat mindestens eine Alternative. Kabel-Schulterübungen sind auf eine reduziert (Seitheben am Kabel).
-  - **A, Oberkörper Kraft:** Bankdrücken LH, LH-Rudern, Latzug breit, Military Press stehend, Seitheben Kabel, SZ-Curls und French Press, Hängendes Beinheben
-  - **B, Unterkörper Kraft:** Kniebeuge, RDL, Bulgarian Split Squats, Beinbeuger sitzend, Wadenheben stehend, Kabel-Crunch
-  - **C, Oberkörper Volumen:** Schrägbank KH 30°, Rudern Maschine, Dips, Latzug eng, Seitheben KH, Reverse Butterfly, Bayesian Curls, Trizeps über Kopf
-  - **D, Unterkörper Volumen:** Beinpresse, Hip Thrust, Beinstrecker, Beinbeuger liegend, Wadenheben sitzend, Ab-Wheel
-- **Steuerung:** Doppelte Progression und Blöcke aus 6 Runden mit Deload. Die Startgewichte stammen aus dem bisherigen Log.
+- **Ziel:** Kraft aufbauen und eine athletische Figur bekommen, im Stil von Hemsworth oder Ritchson. Ausgangsdaten: 105 kg, 187 cm, 34 Jahre. Aktuelle Phase ist **Definition**. Der Lean Bulk beginnt, wenn Taille, Fotos und Körperfett-Trend (ca. 12–15 %) passen, nicht bei einem festen Gewicht.
+- **Aufbau (Plan v6):** rollierender **3-Tage-Zyklus A → B → C** ohne feste Wochentage, 63 Sätze pro Runde, je 65–70 min. Bei 3 Einheiten pro Woche ist eine Runde eine Woche, jeder Muskel kommt 2–3× dran. Schwerpunkt auf Schultern und Rücken.
+  - **A, Ganzkörper Kraft:** Kniebeuge, Bankdrücken LH, Rudern Brustauflage, Beinbeuger sitzend, Seitheben Kabel + Wadenheben, SZ-Curls + French Press
+  - **B, Oberkörper:** Military Press, Latzug breit, Schrägbank KH, LH-Rudern, Seitheben KH + Reverse Butterfly, Bayesian Curls + Trizeps über Kopf
+  - **C, Ganzkörper Hypertrophie:** RDL, Beinpresse, Dips, Latzug eng, Seitheben Maschine + Face Pulls, Beinstrecker, Kabel-Crunch
+- **Basketball-Regel:** Am Tag nach Basketball kommt B dran, danach der ausgelassene Tag.
+- **Steuerung:** Doppelte Progression, Blöcke aus 6 Runden (5 Aufbau, 1 Deload), keine Einstiegsrunde mehr. Die Herleitung steht im Bericht unter `reports/`.
 
 ## 2. Ernährungsplan ([ernaehrungsplan.md](ernaehrungsplan.md))
 - **Werte:** Etwa 2.600 kcal und etwa 190 g Protein. Grundlage: TDEE etwa 3.200 kcal. Ziel ist ein Gewichtsverlust von 0,4–0,75 % pro Woche.
@@ -27,8 +27,10 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 ## 4. Funktionen in GymBuddy
 
 ### Training
-- **Plan A–D:** 4-Tage-Split Oberkörper/Unterkörper, rollierend.
-- **Einheiten pro Woche:** 3 (Standard) oder 4, einstellbar unter *Plan → Trainingsblock*. Danach richten sich Wochenziel, Serie und das Pausenfenster: Bei 3 Einheiten sind bis zu 2 Ruhetage im grünen Bereich (z. B. Fr → Mo). Der bisherige Verlauf bleibt erhalten, mit dem neuen Plan hat ein neuer Block begonnen.
+- **Plan A–C (v6):** rollierender 3-Tage-Zyklus. Die App schlägt den nächsten Tag der Runde vor, egal an welchem Wochentag.
+- **Tag B vorziehen:** Link unter dem Start-Knopf. Hat Garmin gestern oder heute Basketball erfasst, ist er hervorgehoben. Danach schlägt die App den ausgelassenen Tag vor.
+- **Einheiten pro Woche:** 3 (Standard) oder 4, einstellbar unter *Plan → Trainingsblock*. Danach richten sich Wochenziel, Serie und das Pausenfenster: Bei 3 Einheiten sind bis zu 2 Ruhetage im grünen Bereich (z. B. Fr → Mo).
+- **Verlauf aus Plan v5:** bleibt erhalten. Alte Trainings tragen den Zusatz „(Plan A–D)“, gestrichene Übungen stehen unter *Fortschritt → Frühere Übungen*. Mit v6 hat ein neuer Block begonnen.
 - **Start-Knopf:** Die Karte „Nächstes Training“ zeigt den idealen Zeitpunkt und startet den nächsten Tag direkt.
 - **Übungen tauschen:** „⇄ Tauschen“ gilt nur heute oder dauerhaft im Plan. Jede Übung behält ihren eigenen Verlauf.
 - **Ausführung:** Jede Karte zeigt einen kurzen Technik-Tipp und eine Animation.
@@ -51,7 +53,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 
 ### Motivation und Verlauf
 - **Wochenziel und Serie:** Ein Ring zeigt „x von 3 diese Woche“ und wie viele Einheiten in wie vielen Tagen noch fehlen. Daneben steht, wie viele Wochen in Folge das Ziel erreicht wurde.
-- **Trainingskalender:** Unter *Verlauf* die letzten 12 Wochen, Farbe = Tag A–D.
+- **Trainingskalender:** Unter *Verlauf* die letzten 12 Wochen, Farbe = Tag A, B oder C.
 
 ### Körper und Ernährung
 - **Körpergewicht und Taille:** Eintrag mit Wochentrend und Abgleich mit dem Ziel (Definition, Rekomposition oder Lean Bulk), dazu der Taillenumfang mit Kurve.
@@ -67,10 +69,11 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Farben:** heller und dunkler Modus. Die Tagesfarben folgen den Hantelscheiben.
 
 ## 5. Technik und Stand
-- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v23.
+- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v24.
 - **Getestet:**
   - Die früheren Funktionen im Browser mit den echten Trainingsdaten.
   - Serie, Kalender, Taille, Ernährung und das neue UI im Browser mit Testdaten, hell und dunkel.
+  - Plan v6 im Browser: Umstellung von A–D, Reihenfolge A → B → C, „Tag B vorziehen“ und Rundenwechsel.
   - Auf dem Handy steht der Test noch aus.
 - Zugangsdaten wie das Garmin-Secret sind nicht im Repo.
 

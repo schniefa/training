@@ -321,7 +321,6 @@ td { padding: 6px 8px 6px 0; border-top: 1px solid var(--line); vertical-align: 
 .hrtable > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; }
 .hrtable .zbar { grid-column: 1 / -1; }
 .seg2 { grid-template-columns: repeat(2, 1fr); }
-.seg4 { grid-template-columns: repeat(4, 1fr); }
 .card h3.sub { font-size: 13px; font-weight: 600; color: var(--muted); margin: 4px 0 -6px; }
 .tip { position: fixed; z-index: 30; background: var(--fg); color: var(--bg); font-size: 13px; padding: 6px 10px; border-radius: 8px; pointer-events: none; max-width: 80vw; box-shadow: var(--shadow); }
 .chipbtn input[type="time"] { border: 0; background: none; padding: 0; font-size: 13px; width: 5.4em; }
@@ -549,6 +548,9 @@ main .wrap { padding-block: 16px calc(var(--tabbar-h) + 28px + env(safe-area-ins
 .cal-key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 5px; vertical-align: -1px; }
 
 /* Ernährung */
+.pullb { margin: 0; font-size: 13px; color: var(--muted); }
+.pullb.on { color: var(--fg); background: var(--warn-soft); border-radius: 10px; padding: 8px 10px; }
+.pullb .link { padding: 2px 0; }
 .foodcard { gap: 12px; }
 .foodcard > .btn { justify-self: start; }
 .fbar { display: grid; gap: 6px; }
@@ -585,7 +587,7 @@ main .wrap { padding-block: 16px calc(var(--tabbar-h) + 28px + env(safe-area-ins
 
 <script>
 /*PURE-START*/
-const DAY_KEYS = ["A", "B", "C", "D"];
+const DAY_KEYS = ["A", "B", "C"];
 const NDAYS = DAY_KEYS.length;
 /* Einheiten pro Woche (Einstellung, 3 oder 4). Die Tage laufen trotzdem immer A → B → C → D, auch über die Woche hinaus. */
 let WEEK_GOAL = 3;
@@ -618,46 +620,42 @@ function demoHTML(e) {
 /* Plan v5: 4 Tage Oberkörper/Unterkörper für Kraft und Muskelaufbau (erste Phase: Definition).
    Bestehende IDs bleiben bei gleicher Übung, damit der Verlauf erhalten bleibt. alts = Alternativen zum Tauschen, cue = Ausführungshinweis. */
 const DEFAULT_PLAN = {
-  A: { title: "Oberkörper Kraft", focus: "Brust, Rücken & Schultern schwer", ex: [
-    { id: "a1", name: "Bankdrücken Langhantel", sets: 4, min: 5, max: 7, rest: 150, restMax: 180, step: 2.5, link: MX + "langhantel-flachbankdruecken/", alts: ["Bankdrücken Kurzhantel", "Schrägbankdrücken Langhantel 30°"], cue: "Schulterblätter zusammen, Füße fest. 2–3 s ablassen, kurz auf der Brust, explosiv drücken." },
-    { id: "a2", name: "Langhantelrudern vorgebeugt", sets: 4, min: 6, max: 8, rest: 120, restMax: 180, step: 2.5, link: MX + "langhantelrudern/", alts: ["T-Bar-Rudern", "Pendlay-Rudern"], cue: "Oberkörper ca. 45°, Rücken neutral. Stange zum Bauchnabel ziehen." },
-    { id: "b1", name: "Latzug breiter Obergriff", sets: 3, min: 6, max: 8, rest: 120, restMax: 150, step: 5, link: MX + "latziehen-zur-brust/latzug-breit-zur-brust/", alts: ["Klimmzüge (Zusatzgewicht)", "Latzug neutraler Griff"], cue: "Brust raus, Ellbogen Richtung Hüfte ziehen, oben voll strecken." },
-    { id: "a10", name: "Military Press Langhantel stehend", sets: 3, min: 6, max: 8, rest: 120, restMax: 150, step: 2.5, link: GUIDE("Military Press Langhantel stehend"), alts: ["Schulterdrücken Kurzhantel sitzend", "Schulterdrückmaschine"], cue: "Po und Bauch fest, kein Hohlkreuz. Kopf nach dem Vorbeiführen der Stange nach vorn." },
-    { id: "a5", name: "Seitheben am Kabel", sets: 3, min: 12, max: 15, rest: 45, restMax: 60, step: 2.5, link: MX + "seitheben-am-kabelzug/", alts: ["Seitheben Kurzhantel", "Seitheben Maschine"], cue: "Einzige Kabelübung für die Schultern. Ellbogen führt, bis Schulterhöhe." },
-    { id: "a6", name: "SZ-Curls", sets: 3, min: 8, max: 10, rest: 0, restMax: 0, step: 2, ss: true, link: MX + "sz-curls/", alts: ["Langhantel-Curls", "Schrägbank-Curls Kurzhantel"] },
-    { id: "a7", name: "French Press SZ-Stange Schrägbank", sets: 3, min: 8, max: 10, rest: 75, restMax: 90, step: 2, link: MX + "french-press/french-press-mit-der-sz-stange/", alts: ["Enges Bankdrücken", "Skullcrusher Kurzhantel"] },
-    { id: "a8", name: "Hängendes Beinheben", sets: 3, min: 10, max: 15, rest: 45, restMax: 60, step: 2.5, bw: true, link: MX + "beinheben-haengend/", alts: ["Beinheben am Dip-Barren", "Ab-Wheel-Rollout"], cue: "Becken einrollen, nicht schwingen." }
+  A: { title: "Ganzkörper Kraft", focus: "Kniebeuge, Bank & Rudern schwer", ex: [
+    { id: "e1", name: "Kniebeuge Langhantel", sets: 3, min: 5, max: 7, rest: 150, restMax: 180, step: 2.5, link: GUIDE("Kniebeuge Langhantel"), alts: ["Hackenschmidt-Kniebeuge (Hack Squat)", "Frontkniebeuge"], cue: "RIR 2. Mindestens bis Hüfte auf Kniehöhe, Knie folgen den Zehen, Rumpf fest." },
+    { id: "a1", name: "Bankdrücken Langhantel", sets: 3, min: 5, max: 7, rest: 150, restMax: 180, step: 2.5, link: MX + "langhantel-flachbankdruecken/", alts: ["Bankdrücken Kurzhantel", "Schrägbankdrücken Langhantel 30°"], cue: "Schulterblätter zusammen, Füße fest. Kontrolliert ablassen, kurz auf der Brust, explosiv drücken." },
+    { id: "c2", name: "Rudern Maschine mit Brustauflage", sets: 3, min: 6, max: 8, rest: 120, restMax: 120, step: 5, link: MX + "kurzhantel-rudern-schraegbank/", alts: ["T-Bar-Rudern", "Kabelrudern einarmig sitzend"], cue: "Schwer rudern. Die Brustauflage schont den unteren Rücken am Kniebeugetag." },
+    { id: "e2", name: "Beinbeuger sitzend", sets: 2, min: 8, max: 12, rest: 75, restMax: 75, step: 5, link: GUIDE("Beinbeuger sitzend"), alts: ["Nordic Curls", "Beinbeuger liegend"], cue: "Sitzend dehnt den Beinbeuger stärker als liegend und baut mehr Muskel auf." },
+    { id: "a5", name: "Seitheben am Kabel", sets: 3, min: 12, max: 15, rest: 0, restMax: 0, step: 2.5, ss: true, link: MX + "seitheben-am-kabelzug/", alts: ["Seitheben Kurzhantel", "Seitheben Maschine"], cue: "Supersatz mit Wadenheben. Ellbogen führt, bis Schulterhöhe." },
+    { id: "e3", name: "Wadenheben stehend", sets: 2, min: 8, max: 12, rest: 60, restMax: 75, step: 5, link: GUIDE("Wadenheben stehend Maschine"), alts: ["Wadenheben an der Beinpresse", "Wadenheben Multipresse"], cue: "Unten 1–2 s in der Dehnung halten, oben voll hoch." },
+    { id: "a6", name: "SZ-Curls", sets: 2, min: 8, max: 12, rest: 0, restMax: 0, step: 2, ss: true, link: MX + "sz-curls/", alts: ["Langhantel-Curls", "Schrägbank-Curls Kurzhantel"] },
+    { id: "a7", name: "French Press SZ-Stange Schrägbank", sets: 2, min: 8, max: 12, rest: 75, restMax: 75, step: 2, link: MX + "french-press/french-press-mit-der-sz-stange/", alts: ["Enges Bankdrücken", "Skullcrusher Kurzhantel"] }
   ] },
-  B: { title: "Unterkörper Kraft", focus: "Kniebeuge, Hüfte & Beinbeuger", ex: [
-    { id: "e1", name: "Kniebeuge Langhantel", sets: 4, min: 5, max: 7, rest: 150, restMax: 180, step: 2.5, link: GUIDE("Kniebeuge Langhantel"), alts: ["Hackenschmidt-Kniebeuge (Hack Squat)", "Frontkniebeuge"], cue: "Mindestens bis Hüfte auf Kniehöhe, Knie folgen den Zehen, Rumpf fest." },
-    { id: "c9", name: "Rumänisches Kreuzheben Langhantel", sets: 3, min: 6, max: 8, rest: 120, restMax: 150, step: 2.5, link: MX + "gestrecktes-kreuzheben/", alts: ["Kreuzheben konventionell", "Rumänisches Kreuzheben Kurzhantel"], cue: "Hüfte nach hinten schieben, Stange nah am Bein, bis Dehnung im Beinbeuger." },
-    { id: "a9", name: "Bulgarian Split Squats Kurzhantel (je Bein)", sets: 3, min: 8, max: 10, rest: 90, restMax: 120, step: 2, link: MX + "bulgarian-split-squat/bulgarian-split-kniebeugen-mit-kurzhanteln/", alts: ["Ausfallschritte gehend Kurzhantel", "Step-ups Kurzhantel"] },
-    { id: "e2", name: "Beinbeuger sitzend", sets: 3, min: 8, max: 12, rest: 60, restMax: 90, step: 5, link: GUIDE("Beinbeuger sitzend"), alts: ["Beinbeuger liegend", "Nordic Curls"] },
-    { id: "e3", name: "Wadenheben stehend", sets: 4, min: 8, max: 12, rest: 60, restMax: 90, step: 5, link: GUIDE("Wadenheben stehend Maschine"), alts: ["Wadenheben an der Beinpresse", "Wadenheben Multipresse"], cue: "Unten 2 s in der Dehnung halten, oben voll hoch." },
-    { id: "b9", name: "Kabel-Crunch kniend", sets: 3, min: 10, max: 15, rest: 45, restMax: 60, step: 5, link: MX + "cable-crunches/crunch-kniend-am-seil/", alts: ["Crunch-Maschine", "Ab-Wheel-Rollout"] }
+  B: { title: "Oberkörper", focus: "Schultern, Rücken & obere Brust", ex: [
+    { id: "a10", name: "Military Press Langhantel stehend", sets: 3, min: 6, max: 8, rest: 150, restMax: 150, step: 2.5, link: GUIDE("Military Press Langhantel stehend"), alts: ["Schulterdrücken Kurzhantel sitzend", "Schulterdrückmaschine"], cue: "Po und Bauch fest, kein Hohlkreuz. Kopf nach dem Vorbeiführen der Stange nach vorn." },
+    { id: "b1", name: "Latzug breiter Obergriff", sets: 3, min: 6, max: 10, rest: 120, restMax: 120, step: 5, link: MX + "latziehen-zur-brust/latzug-breit-zur-brust/", alts: ["Klimmzüge (Zusatzgewicht)", "Latzug neutraler Griff"], cue: "Brust raus, Ellbogen Richtung Hüfte ziehen, oben voll strecken." },
+    { id: "a3", name: "Schrägbankdrücken Kurzhantel 30°", sets: 3, min: 8, max: 12, rest: 105, restMax: 105, step: 2, link: MX + "kurzhantel-schraegbankdruecken/", alts: ["Schrägbankdrücken Multipresse", "Schrägbankpresse Maschine"] },
+    { id: "a2", name: "Langhantelrudern vorgebeugt", sets: 3, min: 8, max: 10, rest: 120, restMax: 120, step: 2.5, link: MX + "langhantelrudern/", alts: ["T-Bar-Rudern", "Kabelrudern einarmig sitzend"], cue: "RIR 2. Oberkörper ca. 45°, Rücken neutral, Stange zum Bauchnabel." },
+    { id: "b6", name: "Seitheben Kurzhantel", sets: 3, min: 12, max: 20, rest: 0, restMax: 0, step: 1, ss: true, link: MX + "kurzhantel-seitheben/kurzhantel-seitheben-im-stehen/", alts: ["Seitheben Maschine", "Seitheben sitzend Kurzhantel"], cue: "Supersatz mit Reverse Butterfly. Letzter Satz als Myo-Reps: 5 Atemzüge Pause, 3–5 Wdh., wiederholen bis keine 3 mehr gehen." },
+    { id: "b5", name: "Reverse Butterfly Maschine", sets: 3, min: 15, max: 20, rest: 60, restMax: 75, step: 5, link: MX + "butterfly-reverse-am-geraet/", alts: ["Reverse Flys Kurzhantel vorgebeugt", "Face Pulls am Seil"] },
+    { id: "c7a", name: "Bayesian Curls", sets: 2, min: 10, max: 15, rest: 0, restMax: 0, step: 2.5, ss: true, link: MX + "cable-curls/cable-curl-mit-einem-arm-am-tiefen-block/", alts: ["Hammercurls", "Schrägbank-Curls Kurzhantel"] },
+    { id: "b8", name: "Trizepsstrecken über Kopf am Kabel", sets: 2, min: 10, max: 15, rest: 60, restMax: 60, step: 2.5, link: MX + "trizepsdruecken-kabelzug/trizepsdruecken-ueber-kopf-am-kabelzug/", alts: ["Trizepsdrücken Kabel mit Seil", "French Press Kurzhantel"] }
   ] },
-  C: { title: "Oberkörper Volumen", focus: "Obere Brust, Lat, Schultern & Arme", ex: [
-    { id: "a3", name: "Schrägbankdrücken Kurzhantel 30°", sets: 4, min: 8, max: 12, rest: 90, restMax: 120, step: 2, link: MX + "kurzhantel-schraegbankdruecken/", alts: ["Schrägbankdrücken Multipresse", "Schrägbankpresse Maschine"] },
-    { id: "c2", name: "Rudern Maschine mit Brustauflage", sets: 3, min: 10, max: 12, rest: 75, restMax: 90, step: 5, link: MX + "kurzhantel-rudern-schraegbank/", alts: ["Kabelrudern einarmig sitzend", "Kurzhantelrudern einarmig"] },
-    { id: "b4", name: "Dips", sets: 3, min: 8, max: 12, rest: 90, restMax: 120, step: 2.5, bw: true, link: MX + "trizeps-dips/dips-fuer-den-trizeps-haengend-an-der-dipmaschine/", alts: ["Brustpresse Maschine", "Cable Crossover von oben"], cue: "Nur bis die Oberarme etwa parallel zum Boden sind." },
-    { id: "f1", name: "Latzug eng, neutraler Griff", sets: 3, min: 10, max: 12, rest: 75, restMax: 90, step: 5, link: GUIDE("Latzug enger Griff"), alts: ["Überzüge am Kabel", "Klimmzüge neutraler Griff"] },
-    { id: "b6", name: "Seitheben Kurzhantel", sets: 4, min: 12, max: 20, rest: 45, restMax: 60, step: 1, link: MX + "kurzhantel-seitheben/kurzhantel-seitheben-im-stehen/", alts: ["Seitheben Maschine", "Seitheben sitzend Kurzhantel"], cue: "Letzter Satz als Myo-Reps: 5 Atemzüge Pause, 3–5 Wdh., wiederholen bis keine 3 mehr gehen." },
-    { id: "b5", name: "Reverse Butterfly Maschine", sets: 3, min: 15, max: 20, rest: 45, restMax: 60, step: 5, link: MX + "butterfly-reverse-am-geraet/", alts: ["Reverse Flys Kurzhantel vorgebeugt", "Face Pulls am Seil"] },
-    { id: "c7a", name: "Bayesian Curls", sets: 3, min: 12, max: 15, rest: 0, restMax: 0, step: 2.5, ss: true, link: MX + "cable-curls/cable-curl-mit-einem-arm-am-tiefen-block/", alts: ["Hammercurls", "Schrägbank-Curls Kurzhantel"] },
-    { id: "b8", name: "Trizepsstrecken über Kopf am Kabel", sets: 3, min: 12, max: 15, rest: 60, restMax: 90, step: 2.5, link: MX + "trizepsdruecken-kabelzug/trizepsdruecken-ueber-kopf-am-kabelzug/", alts: ["Trizepsdrücken Kabel mit Seil", "French Press Kurzhantel"] }
-  ] },
-  D: { title: "Unterkörper Volumen", focus: "Maschinen, Po & Waden", ex: [
-    { id: "g1", name: "Beinpresse", sets: 4, min: 10, max: 15, rest: 90, restMax: 120, step: 5, link: GUIDE("Beinpresse"), alts: ["Hackenschmidt-Kniebeuge (Hack Squat)", "Goblet Squat"], cue: "Füße schulterbreit, tief runter ohne dass das Becken abkippt." },
-    { id: "g2", name: "Hip Thrust Langhantel", sets: 3, min: 8, max: 12, rest: 90, restMax: 120, step: 5, link: GUIDE("Hip Thrust Langhantel"), alts: ["Hip-Thrust-Maschine", "Hyperextensions (Rückenstrecker)"], cue: "Oben 1 s halten, Kinn zur Brust, Rippen unten." },
-    { id: "g3", name: "Beinstrecker", sets: 3, min: 12, max: 15, rest: 60, restMax: 90, step: 5, link: GUIDE("Beinstrecker Maschine"), alts: ["Sissy Squats", "Ausfallschritte gehend Kurzhantel"] },
-    { id: "g4", name: "Beinbeuger liegend", sets: 3, min: 10, max: 15, rest: 60, restMax: 90, step: 5, link: GUIDE("Beinbeuger liegend"), alts: ["Beinbeuger sitzend", "Rumänisches Kreuzheben Kurzhantel"] },
-    { id: "g5", name: "Wadenheben sitzend", sets: 4, min: 12, max: 20, rest: 45, restMax: 60, step: 5, link: GUIDE("Wadenheben sitzend"), alts: ["Wadenheben stehend", "Wadenheben an der Beinpresse"] },
-    { id: "c8", name: "Ab-Wheel-Rollout", sets: 3, min: 8, max: 12, rest: 45, restMax: 60, step: 0, bw: true, link: MX + "bauchroller-uebung/bauchrolle-mit-dem-wheel-roller/", alts: ["Hängendes Beinheben", "Plank mit Zusatzgewicht"] }
+  C: { title: "Ganzkörper Hypertrophie", focus: "Hüfte, Beine, Lat & Schultern", ex: [
+    { id: "c9", name: "Rumänisches Kreuzheben Langhantel", sets: 3, min: 6, max: 8, rest: 120, restMax: 150, step: 2.5, link: MX + "gestrecktes-kreuzheben/", alts: ["Kreuzheben konventionell", "Rumänisches Kreuzheben Kurzhantel"], cue: "RIR 2. Hüfte nach hinten schieben, Stange nah am Bein, bis Dehnung im Beinbeuger." },
+    { id: "g1", name: "Beinpresse", sets: 3, min: 8, max: 12, rest: 105, restMax: 105, step: 5, link: GUIDE("Beinpresse"), alts: ["Bulgarian Split Squats Kurzhantel (je Bein)", "Hackenschmidt-Kniebeuge (Hack Squat)"], cue: "Füße schulterbreit, tief runter ohne dass das Becken abkippt." },
+    { id: "b4", name: "Dips", sets: 3, min: 8, max: 12, rest: 90, restMax: 90, step: 2.5, bw: true, link: MX + "trizeps-dips/dips-fuer-den-trizeps-haengend-an-der-dipmaschine/", alts: ["Brustpresse Maschine", "Bankdrücken Kurzhantel"], cue: "Nur bis die Oberarme etwa parallel zum Boden sind." },
+    { id: "f1", name: "Latzug eng, neutraler Griff", sets: 3, min: 10, max: 12, rest: 90, restMax: 90, step: 5, link: GUIDE("Latzug enger Griff"), alts: ["Überzüge am Kabel", "Klimmzüge neutraler Griff"] },
+    { id: "h1", name: "Seitheben Maschine", sets: 3, min: 12, max: 20, rest: 0, restMax: 0, step: 2.5, ss: true, link: GUIDE("Seitheben Maschine"), alts: ["Seitheben am Kabel", "Seitheben sitzend Kurzhantel"], cue: "Supersatz mit Face Pulls. Langsam ablassen, oben nicht abfälschen." },
+    { id: "h2", name: "Face Pulls am Seil", sets: 2, min: 15, max: 20, rest: 60, restMax: 75, step: 2.5, link: GUIDE("Face Pulls am Seil"), alts: ["Reverse Butterfly Maschine", "Reverse Flys Kurzhantel vorgebeugt"], cue: "Seil zur Stirn ziehen, Ellbogen hoch, Daumen nach hinten drehen." },
+    { id: "g3", name: "Beinstrecker", sets: 2, min: 12, max: 15, rest: 60, restMax: 60, step: 5, link: GUIDE("Beinstrecker Maschine"), alts: ["Sissy Squats", "Ausfallschritte gehend Kurzhantel"], cue: "Lehne nach hinten stellen: In gedehnter Hüfte wächst der vordere Oberschenkel mehr." },
+    { id: "b9", name: "Kabel-Crunch kniend", sets: 2, min: 10, max: 15, rest: 60, restMax: 60, step: 5, link: MX + "cable-crunches/crunch-kniend-am-seil/", alts: ["Crunch-Maschine", "Ab-Wheel-Rollout"] }
   ] }
 };
 /* Titel der Tage im alten 3-Tage-Plan (bis Plan v4), damit der Verlauf richtig beschriftet bleibt */
 const LEGACY_TITLES = { A: "Schwer (alter Plan)", B: "Vertikal (alter Plan)", C: "Volumen & Pump (alter Plan)" };
-const PLAN_V = 5;
+/* Titel im 4-Tage-Plan v5 (Ober-/Unterkörper), falls eine Einheit keinen gespeicherten Titel hat */
+const V5_TITLES = { A: "Oberkörper Kraft (Plan A–D)", B: "Unterkörper Kraft (Plan A–D)", C: "Oberkörper Volumen (Plan A–D)", D: "Unterkörper Volumen (Plan A–D)" };
+const PLAN_V = 6;
 /* v5: Wechsel auf den 4-Tage-Plan Oberkörper/Unterkörper. Der alte Plan wird ersetzt, der Verlauf bleibt über die IDs erhalten. */
 function migratePlan(p) {
   if (!p || p.v >= PLAN_V) return null;
@@ -677,7 +675,7 @@ function migrateData(d) {
 }
 /* Einheiten aus dem aktuellen Plan (v5) – ältere gehören zum 3-Tage-Plan */
 const isCur = s => (s.pv || 0) >= PLAN_V;
-const sessTitle = s => s.title || (isCur(s) ? (S.plan[s.day] ? S.plan[s.day].title : "Tag " + s.day) : (LEGACY_TITLES[s.day] || "Tag " + s.day));
+const sessTitle = s => s.title || (isCur(s) ? (S.plan[s.day] ? S.plan[s.day].title : "Tag " + s.day) : ((s.pv === 5 ? V5_TITLES : LEGACY_TITLES)[s.day] || "Tag " + s.day));
 const clone = o => JSON.parse(JSON.stringify(o));
 const round2 = n => Math.round(n * 100) / 100;
 const fmtKg = n => (n == null || isNaN(n)) ? "" : String(round2(n)).replace(".", ",");
@@ -692,11 +690,10 @@ const fmtDate = iso => { const p = iso.split("-"); return `${p[2]}.${p[1]}.`; };
 const fmtDateLong = iso => { const p = iso.split("-"); return `${p[2]}.${p[1]}.${p[0]}`; };
 const fmtDateWd = iso => `${WD[isoToDate(iso).getDay()]} ${fmtDate(iso)}`;
 function phase(w) {
-  if (w === 1) return { name: "Einstieg", hint: "Technik sauber, Arbeitsgewichte finden · RIR 3" };
   if (w === 6) return { name: "Deload", hint: "Halbe Satzzahl, gleiches Gewicht · RIR 3–4" };
   return { name: "Aufbau", hint: "Grundübungen RIR 1–2 · Isolation RIR 0–1" };
 }
-/* Runden: eine Runde = einmal jeder Trainingstag (A–D), ein Block = 6 Runden */
+/* Runden: eine Runde = einmal jeder Trainingstag (A–C), ein Block = 6 Runden */
 const sortKey = s => s.date + (s.createdAt || "");
 function sessionsInBlock(sessions, blockStart, beforeKey) {
   if (!blockStart) return 0;
@@ -1026,7 +1023,7 @@ const MG = ["Brust", "Rücken", "Schultern", "Bizeps", "Trizeps", "Bauch", "Bein
 const MG_BY_ID = { a1: ["Brust", "Trizeps"], a2: ["Rücken", "Bizeps"], a3: ["Brust", "Schultern"], a9: ["Beine & Po"], a4: ["Rücken", "Bizeps"], a5: ["Schultern"], a6: ["Bizeps"], a7: ["Trizeps"], a8: ["Bauch"],
   b1: ["Rücken", "Bizeps"], b2: ["Schultern", "Trizeps"], b3: ["Rücken", "Bizeps"], b4: ["Brust", "Trizeps"], b5: ["Schultern"], b6: ["Schultern"], b7: ["Bizeps"], b8: ["Trizeps"], b10: ["Beine & Po"], b9: ["Bauch"],
   c1: ["Brust", "Trizeps"], c2: ["Rücken", "Bizeps"], c9: ["Beine & Po"], c3: ["Brust"], c4: ["Rücken"], c5: ["Schultern"], c6: ["Schultern", "Rücken"], c7a: ["Bizeps"], c7b: ["Trizeps"], c8: ["Bauch"],
-  a10: ["Schultern", "Trizeps"], e1: ["Beine & Po"], e2: ["Beine & Po"], e3: ["Beine & Po"], f1: ["Rücken", "Bizeps"], g1: ["Beine & Po"], g2: ["Beine & Po"], g3: ["Beine & Po"], g4: ["Beine & Po"], g5: ["Beine & Po"] };
+  a10: ["Schultern", "Trizeps"], e1: ["Beine & Po"], e2: ["Beine & Po"], e3: ["Beine & Po"], f1: ["Rücken", "Bizeps"], g1: ["Beine & Po"], g2: ["Beine & Po"], g3: ["Beine & Po"], g4: ["Beine & Po"], g5: ["Beine & Po"], h1: ["Schultern"], h2: ["Schultern", "Rücken"] };
 function muscleOf(id, name) {
   if (MG_BY_ID[id]) return MG_BY_ID[id];
   const n = String(name || "").toLowerCase();
@@ -1364,7 +1361,13 @@ function knownExtras() {
   for (const s of S.sessions) for (const e of s.exercises || []) ids.add(e.id);
   return [...ids].filter(id => !findPlanEx(id)).map(id => ({ id, ...(extraInfo(id) || { name: id }) })).sort((a, b) => a.name.localeCompare(b.name, "de"));
 }
-function nextDay() { const s = S.sessions.find(isCur); if (!s) return "A"; return DAY_KEYS[(DAY_KEYS.indexOf(s.day) + 1) % NDAYS] || "A"; }
+/* Nächster Tag im rollierenden Zyklus: der erste Tag der laufenden Runde, der noch fehlt. Wer B vorzieht, hat danach A noch offen. */
+function roundDone() {
+  const bs = S.settings.blockStart; if (!bs) return new Set();
+  const k = currentRound().step - 1;
+  return new Set(S.sessions.filter(s => isCur(s) && sortKey(s) >= bs).slice(0, k).map(s => s.day));
+}
+function nextDay() { if (!S.sessions.some(isCur)) return "A"; const done = roundDone(); return DAY_KEYS.find(d => !done.has(d)) || "A"; }
 const blockPos = () => sessionsInBlock(S.sessions, S.settings.blockStart);
 const currentRound = () => roundInfo(blockPos(), S.settings.shift);
 function thisWeekCount() { const m = mondayOf(todayISO()); return S.sessions.filter(s => mondayOf(s.date) === m).length; }
@@ -1706,7 +1709,7 @@ function homeHTML() {
     <div class="week-phase">Runde · ${ph.name}</div>
     <div class="week-hint">${ph.hint}</div>
     <div class="week-bar" aria-hidden="true">${[1, 2, 3, 4, 5, 6].map(r => `<span class="${r === 6 ? "deload" : ""}">${DAY_KEYS.map((_, k) => { const i = (r - 1) * NDAYS + k; return `<i class="${i < ri.pos ? "done" : i === ri.pos ? "now" : ""}"></i>`; }).join("")}</span>`).join("")}</div>
-    <div class="week-legend" aria-hidden="true"><span>Einstieg</span><span>2</span><span>3</span><span>4</span><span>5</span><span>Deload</span></div>
+    <div class="week-legend" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>Deload</span></div>
     <div class="week-meta">Nächstes Training: Nr. ${ri.step} von ${NDAYS} in dieser Runde · Diese Woche: ${wc} von ${WEEK_GOAL} ${wc === 1 ? "Einheit" : "Einheiten"}${wc >= WEEK_GOAL ? " ✓" : ""}${S.settings.blockStart ? "" : " · Der Block startet mit deinem ersten Training"}</div>
   </section>`;
   const rec = S.sessions.length ? recNow() : null;
@@ -1734,13 +1737,20 @@ function calLink(day, when) {
   const f = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const end = new Date(when.getTime() + 90 * 60000);
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(`GymBuddy: Tag ${day} · ${S.plan[day].title}`) +
-    `&dates=${f(when)}/${f(end)}&details=` + encodeURIComponent("Nächstes Training mit GymBuddy. Oberkörper und Unterkörper wechseln sich ab, ein Tag Pause zwischen zwei Einheiten reicht.");
+    `&dates=${f(when)}/${f(end)}&details=` + encodeURIComponent("Nächstes Training mit GymBuddy. Rollierender Zyklus A, B, C. Ideal sind 1–2 Ruhetage zwischen zwei Einheiten.");
+}
+/* Basketball-Regel: Nach Basketball oder mit müden Beinen B (Oberkörper) vorziehen, danach folgt der ausgelassene Tag */
+function pullB(nd) {
+  if (nd === "B" || roundDone().has("B")) return "";
+  const t = todayISO(), y = addDaysIso(t, -1);
+  const bb = gmOn() && gmActsList(gmData(), y, t).some(a => /basketball/i.test(String(a.type || "") + " " + String(a.name || "")));
+  return `<p class="pullb${bb ? " on" : ""}">${bb ? "<b>Basketball gestern oder heute:</b> Mach als Nächstes B, Tag " + nd + " folgt danach." : "Beine müde oder Basketball gestern?"} <button class="link" id="pull-b" data-act="start" data-v="B">Tag B vorziehen</button></p>`;
 }
 function reminderHTML() {
   const nd = nextDay(), d = S.plan[nd], startMin = usualStart(S.sessions), now = Date.now();
   const slot = nextSlot(S.sessions[0], startMin, now);
   const title = `Tag ${nd} · ${esc(d.title)}`;
-  const go = `<button class="btn primary hero-go" id="go-next" data-act="start" data-v="${nd}" data-day="${nd}"><span class="go-plate" aria-hidden="true">${nd}</span>Tag ${nd} starten</button>`;
+  const go = `${slot ? "" : pullB(nd)}<button class="btn primary hero-go" id="go-next" data-act="start" data-v="${nd}" data-day="${nd}"><span class="go-plate" aria-hidden="true">${nd}</span>Tag ${nd} starten</button>`;
   if (!slot) return `<section class="nextcard ready" aria-label="Nächstes Training"><span class="next-k">Nächstes Training</span><span class="next-h">${title}</span><p>Starte, wann es dir passt. Danach zeigt dir GymBuddy, wann der nächste Tag am besten passt.</p>${readyHTML()}${go}</section>`;
   const day = x => `${WD[x.getDay()]} ${pad2(x.getDate())}.${pad2(x.getMonth() + 1)}.`;
   const hm = x => `${pad2(x.getHours())}:${pad2(x.getMinutes())}`;
@@ -1760,10 +1770,10 @@ function reminderHTML() {
     text = `Dein letztes Training war am ${day(slot.end)} Am besten trainierst du heute oder morgen, sonst lässt der Trainingsreiz nach.`;
   } else {
     head = "Lange Pause";
-    text = `Seit ${Math.floor(slot.daysSince)} Tagen kein Training. Starte am besten einen neuen Block mit einer Einstiegsrunde: Technik sauber, RIR 3.`;
+    text = `Seit ${Math.floor(slot.daysSince)} Tagen kein Training. Starte am besten einen neuen Block. Die ersten Einheiten mit RIR 3, Technik sauber.`;
     extra = ri0() === 1 ? cal : `<button class="btn primary" id="pause-newblock" data-act="newblock-yes">Neuen Block starten</button>`;
   }
-  return `<section class="nextcard ${slot.state}" aria-label="Nächstes Training"><span class="next-k">Nächstes Training · Pause 24–${REST_LATEST * 24} Std.</span><span class="next-h">${head}</span><p>${text}</p>${readyHTML()}${slot.state === "pause" ? "" : windowHTML(slot)}${slot.state === "pause" ? "" : go}<details class="more"><summary>Warum diese Pause?</summary><p class="note-line">Oberkörper und Unterkörper wechseln sich ab: Jede Muskelgruppe hat so 72–96 Stunden Erholung, auch wenn du an aufeinanderfolgenden Tagen trainierst.</p></details><div class="row">${extra}</div></section>`;
+  return `<section class="nextcard ${slot.state}" aria-label="Nächstes Training"><span class="next-k">Nächstes Training · Pause 24–${REST_LATEST * 24} Std.</span><span class="next-h">${head}</span><p>${text}</p>${readyHTML()}${slot.state === "pause" ? "" : windowHTML(slot)}${slot.state === "pause" ? "" : go}${pullB(nd)}<details class="more"><summary>Warum diese Pause?</summary><p class="note-line">Alle drei Tage trainieren den Oberkörper, A und C auch die Beine. Nach 1–2 Ruhetagen ist die Muskulatur wieder bereit. Zwei Tage hintereinander nur im Notfall, dann als leichter Tag. Nach Basketball kommt B (Oberkörper) dran, A und C folgen mit einem Tag Abstand.</p></details><div class="row">${extra}</div></section>`;
 }
 /* Pausenfenster zwischen zwei Trainingstagen: Training · (Erholung) · Ideal · Noch gut · Spät */
 function windowHTML(slot) {
@@ -1957,6 +1967,9 @@ function progRows(list) {
   }
   return h;
 }
+/* Übungen mit Verlauf, die im aktuellen Plan nicht mehr vorkommen (z. B. aus dem 4-Tage-Plan) */
+function isFormer(id) { return !S.data.extras[id] && S.sessions.some(s => (s.exercises || []).some(x => x.id === id && !x.extra)); }
+function formerExercises() { return knownExtras().filter(x => isFormer(x.id)).map(x => ({ id: x.id, name: x.name, extra: true })); }
 function progressHTML() {
   if (!S.sessions.length) return `<div class="empty"><b>Noch keine Einheiten</b>Starte unter „Training“ einen Tag oder importiere deine bisherigen Trainings unter „Plan“.</div>`;
   const first = S.sessions[S.sessions.length - 1];
@@ -1966,8 +1979,10 @@ function progressHTML() {
     <div class="stat"><b>${Math.max(1, Math.ceil((isoToDate(todayISO()) - isoToDate(first.date)) / 604800000))}</b><span>Wochen seit ${fmtDate(first.date)}</span></div>
   </div></section>`;
   for (const k of DAY_KEYS) h += `<section class="dsec" data-day="${k}"><header><span class="badge" data-day="${k}">${k}</span><h2>${S.plan[k].title}</h2></header>${progRows(planEx(k))}</section>`;
-  const xs = knownExtras();
+  const xs = knownExtras().filter(x => !isFormer(x.id));
   if (xs.length) h += `<section class="dsec" data-day="X"><header><span class="badge" data-day="X">+</span><h2>Weitere Übungen</h2></header>${progRows(xs.map(x => ({ id: x.id, name: x.name, extra: true })))}</section>`;
+  const olds = formerExercises();
+  if (olds.length) h += `<section class="dsec" data-day="X"><header><span class="badge" data-day="X">↺</span><h2>Frühere Übungen</h2></header>${progRows(olds)}</section>`;
   const all = []; const seenR = new Set();
   for (const k of DAY_KEYS) for (const e of planEx(k)) if (!seenR.has(e.id)) { seenR.add(e.id); all.push(e); }
   for (const x of knownExtras()) if (!seenR.has(x.id)) { seenR.add(x.id); all.push({ id: x.id, name: x.name }); }
@@ -2012,13 +2027,13 @@ function planHTML() {
   </section>
   <section class="card"><h2>Trainingsblock</h2>
     <div class="field"><span>Einheiten pro Woche</span><div class="seg seg2" role="group" aria-label="Einheiten pro Woche">${[3, 4].map(n => `<button id="wg-${n}" data-act="week-goal" data-v="${n}" aria-pressed="${WEEK_GOAL === n}">${n}× pro Woche</button>`).join("")}</div></div>
-    <p class="note-line">${WEEK_GOAL === 3 ? "Bei 3 Einheiten läuft der Plan rollierend weiter: Diese Woche A, B, C, nächste Woche D, A, B. Jede Muskelgruppe kommt so etwa 1,5× pro Woche dran, eine Runde dauert gut 9 Tage. Zwischen zwei Einheiten sind bis zu 2 Ruhetage im grünen Bereich." : "Bei 4 Einheiten kommt jeder Tag einmal pro Woche dran, jede Muskelgruppe 2×. Zwischen zwei Einheiten ist höchstens 1 Ruhetag ideal."}</p>
-    <p class="note-line">Eine Runde ist einmal Tag A bis D. Runde 1 Einstieg, Runden 2–5 Aufbau, Runde 6 Deload mit halber Satzzahl. Als Nächstes: Runde ${currentRound().round} von 6 · ${phase(currentRound().round).name}, Training ${currentRound().step} von ${NDAYS}.</p>
+    <p class="note-line">${WEEK_GOAL === 3 ? "Bei 3 Einheiten ist eine Runde A, B, C genau eine Woche. Schaffst du nur 2, läuft die Runde einfach weiter. Zwischen zwei Einheiten sind bis zu 2 Ruhetage im grünen Bereich." : "Bei 4 Einheiten dauert eine Runde gut 5 Tage. Zwischen zwei Einheiten ist höchstens 1 Ruhetag ideal, zwei Tage hintereinander als leichter Tag."}</p>
+    <p class="note-line">Eine Runde ist einmal Tag A bis C, in beliebiger Woche. Runden 1–5 Aufbau, Runde 6 Deload mit halber Satzzahl. Neue Übungen beginnen mit „Erstes Mal: Arbeitsgewicht finden“ (RIR 3). Als Nächstes: Runde ${currentRound().round} von 6 · ${phase(currentRound().round).name}, Training ${currentRound().step} von ${NDAYS}.</p>
     <p class="note-line">${S.settings.blockStart ? `Block läuft seit ${fmtDateLong(S.settings.blockStart.slice(0, 10))} · ${blockPos()} ${blockPos() === 1 ? "Training" : "Trainings"}.` : "Der Block startet mit deinem ersten gespeicherten Training."} Nach mehr als zwei Wochen Pause schlägt GymBuddy einen neuen Block vor.</p>
-    ${S.confirm === "newblock" ? confirmHTML("Neuen Block mit Einstiegsrunde starten? Das nächste Training zählt dann als Runde 1.", "newblock-yes", "Neuen Block starten") : `<div class="row"><button class="btn ghost" id="newblock" data-act="confirm" data-v="newblock">Neuen Block starten</button></div>`}
+    ${S.confirm === "newblock" ? confirmHTML("Neuen Block starten? Das nächste Training zählt dann als Runde 1.", "newblock-yes", "Neuen Block starten") : `<div class="row"><button class="btn ghost" id="newblock" data-act="confirm" data-v="newblock">Neuen Block starten</button></div>`}
   </section>
   <section class="card"><h2>Übungen</h2>
-    <div class="seg seg4" role="group" aria-label="Tag">${DAY_KEYS.map(k => `<button id="pe-day-${k}" data-act="pe-day" data-v="${k}" aria-pressed="${P.day === k}">Tag ${k}</button>`).join("")}</div>
+    <div class="seg" role="group" aria-label="Tag">${DAY_KEYS.map(k => `<button id="pe-day-${k}" data-act="pe-day" data-v="${k}" aria-pressed="${P.day === k}">Tag ${k}</button>`).join("")}</div>
     <p class="note-line">Name ändern behält den Verlauf. Steigerung = Gewichtssprung, wenn alle Sätze das obere Wdh.-Ende erreichen. Der Link öffnet sich beim Tippen auf den Übungsnamen.</p>
   </section><div class="pe">`;
   list.forEach((e, i) => {
@@ -2715,7 +2730,7 @@ document.addEventListener("click", ev => {
     case "hist": S.openHist = S.openHist === v ? null : v; S.confirm = null; render(); return;
     case "edit": { const s = S.sessions.find(x => x.id === v); if (!s) return; if (S.draft) { toast("Erst das laufende Training speichern oder verwerfen."); return; } draftFromSession(s); openWorkout(); return; }
     case "del-yes": deleteSession(v); S.confirm = null; S.openHist = null; render(); toast("Einheit gelöscht"); syncFromTap(false); return;
-    case "newblock-yes": { saveSettings(Object.assign({}, S.settings, { blockStart: todayISO() + new Date().toISOString(), shift: 0 })); S.confirm = null; render(); toast("Neuer Block: Das nächste Training ist Runde 1 · Einstieg"); syncFromTap(false); return; }
+    case "newblock-yes": { saveSettings(Object.assign({}, S.settings, { blockStart: todayISO() + new Date().toISOString(), shift: 0 })); S.confirm = null; render(); toast("Neuer Block: Das nächste Training ist Runde 1"); syncFromTap(false); return; }
     case "pe-day": S.pe.day = v; S.confirm = null; render(); return;
     case "pe-up": case "pe-down": { const i = Number(b.closest(".pe-item").dataset.idx), L = S.pe.plan[S.pe.day].ex, j = act === "pe-up" ? i - 1 : i + 1; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; S.pe.dirty = true; render(); return; }
     case "pe-del": S.pe.plan[S.pe.day].ex.splice(Number(v), 1); S.pe.dirty = true; S.confirm = null; render(); return;
