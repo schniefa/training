@@ -1,28 +1,41 @@
 # Ernährungsplan: Definition, vegetarisch, schnell
 
-Stand: 18.12.2026. Ausgelegt auf 105 kg, 187 cm, 34 Jahre. Ovo-lacto-vegetarisch, nicht scharf, jedes Rezept in höchstens 20 Minuten. Am Tag gibt es 3 Mahlzeiten und 1 Snack, an Trainingstagen dazu einen Shake. Einkauf bei Knuspr, mittleres Budget.
+Stand: 18.12.2026, angepasst an Plan v6 (3 Einheiten pro Woche plus 1× Basketball). Ausgelegt auf 105 kg, 187 cm, 34 Jahre. Ovo-lacto-vegetarisch, nicht scharf, jedes Rezept in höchstens 20 Minuten. Am Tag gibt es 3 Mahlzeiten und 1 Snack, an Trainingstagen dazu einen Shake. Einkauf bei Knuspr, mittleres Budget.
+
+**In GymBuddy:** *Training → Ernährung heute → Rezepte, Tagespläne & Einkaufsliste*. Dort stehen alle Rezepte mit Zutaten, jede Zutat ist mit Knuspr verlinkt. Ein Tagesplan lässt sich mit einem Tipp für heute erfassen, und die Einkaufsliste kannst du beim Einkaufen abhaken.
 
 ## Warum Definition statt Aufbau
-Mit 105 kg bei 187 cm (BMI 30) bringt ein moderates Defizit dich schneller zum Hemsworth-/Ritchson-Look als ein Aufbau. Das Krafttraining sorgt dafür, dass du dabei Fett verlierst und nicht Muskeln. Bei deinem Trainingsstand steigt die Kraft sogar weiter. Bei etwa 90–95 kg und sichtbaren Bauchmuskeln wechselst du auf einen Lean Bulk.
+Mit 105 kg bei 187 cm (BMI 30) bringt ein moderates Defizit dich schneller zum Hemsworth-/Ritchson-Look als ein Aufbau. Das Krafttraining sorgt dafür, dass du dabei Fett verlierst und nicht Muskeln. Die Kraft steigt weiter, die Muskeln bleiben erhalten und wachsen höchstens leicht. Realistisch dauert die Diät 7–9 Monate.
+
+**Wann der Lean Bulk beginnt:** Entscheidend sind Taillenumfang, Fotos und der Trend beim Körperfett, nicht das Gewicht. Ziel sind etwa 12–15 % Körperfett, grob ein Taillenumfang um die Hälfte der Körpergröße (ca. 94 cm). Je nach Startwert liegt das eher bei 84–92 kg als bei 90–95 kg. Danach folgen 2–4 Wochen auf Erhaltungskalorien und dann der Lean Bulk.
 
 ## Tagesziel
 | | Wert | Herleitung |
 |---|---|---|
-| Grundumsatz | ca. 2.050 kcal | Mifflin-St Jeor: 10 × 105 + 6,25 × 187 − 5 × 34 + 5 |
-| Erhaltungsbedarf | ca. 3.200 kcal | × 1,55 für 4× Gym, Basketball und MTB |
-| **Ziel im Wochenschnitt** | **ca. 2.600 kcal** | rund 550–600 kcal Defizit, also etwa −0,5 bis −0,7 kg pro Woche |
-| Trainingstag (mit Shake) | 2.500–2.750 kcal | |
-| Ruhetag | 2.300–2.500 kcal | |
-| **Protein** | **ca. 190 g** | etwa 1,8 g pro kg. Schützt die Muskeln im Defizit und macht satt |
-| Fett | 60–80 g | |
-| Kohlenhydrate | 220–300 g | vor allem rund ums Training |
+| Grundumsatz | ca. 2.050 kcal (±10 %) | Mifflin-St Jeor: 10 × 105 + 6,25 × 187 − 5 × 34 + 5 |
+| Erhaltungsbedarf | ca. 2.950–3.100 kcal | × 1,45–1,50 für 3× Gym, 1× Basketball, gelegentlich MTB |
+| **Ziel im Wochenschnitt** | **ca. 2.600 kcal** | Defizit 400–500 kcal, also etwa −0,5 kg pro Woche |
+| Trainingstag (Gym oder Basketball, mit Shake) | ca. 2.675 kcal | |
+| Ruhetag | ca. 2.400 kcal | |
+| **Protein** | **170–190 g, Ziel ~180 g, mindestens 160 g** | etwa 2 g pro kg Zielgewicht. Schützt die Muskeln im Defizit und macht satt |
+| Fett | 60–80 g | im Wochenschnitt nie unter 60 g (Hormone) |
+| Kohlenhydrate | 250–320 g | der Rest, vor allem rund ums Training |
+| Protein pro Mahlzeit | 35–50 g | 4 Portionen am Tag |
 
-**Nachsteuern:** Trage 3–4× pro Woche morgens dein Gewicht in GymBuddy ein. Das Ziel „Definition“ ist dort jetzt voreingestellt. GymBuddy vergleicht die Wochenmittel:
-- Weniger als −0,4 % pro Woche (unter ca. 0,4 kg): Iss 150–200 kcal pro Tag weniger, zum Beispiel ohne die Scheibe Brot am Wochenende.
-- Mehr als −0,75 % pro Woche, oder die Kraft geht zwei Wochen lang zurück: Iss 150–200 kcal pro Tag mehr.
+Der Erhaltungsbedarf ist eine Schätzung. Nach 3–4 Wochen mit Gewicht und erfassten Mahlzeiten zeigt dein echter Verlauf, wo er liegt.
+
+**Nachsteuern:** Trage 3–4× pro Woche morgens dein Gewicht und 1× pro Woche die Taille in GymBuddy ein. GymBuddy vergleicht die Wochenmittel:
+- Weniger als −0,4 % pro Woche (unter ca. 0,4 kg): 150–200 kcal pro Tag weniger, zum Beispiel ohne das Brot am Ruhetag.
+- Mehr als −0,75 % pro Woche, oder die Grundübungen gehen zwei Runden in Folge zurück: 150–200 kcal pro Tag mehr.
+- Steht die Waage, aber die Taille sinkt, läuft eine Rekomposition: Kalorien nicht senken.
 - In den ersten 1–2 Wochen fällt das Gewicht oft schneller, weil der Körper Wasser verliert. Werte erst ab Woche 3 aus.
+- **Diätpause (optional):** Alle 8–12 Wochen 1–2 Wochen auf Erhaltung essen, am besten zusammen mit dem Deload in Runde 6.
 
-**Supplements:** 30 g Whey als Shake nach dem Training. **Kreatin-Monohydrat** 5 g täglich, auch an Ruhetagen. Ein reines Kreatin-Pulver habe ich bei Knuspr nicht gefunden. Kauf es in der Drogerie oder online, am besten mit „Creapure“-Siegel. Am ersten Kreatin-Tag zeigt die Waage oft 1 kg mehr (Wasser in den Muskeln), das ist normal.
+**Schlaf:** 7–9 Stunden. Zu wenig Schlaf lässt dich im Defizit mehr Muskeln und weniger Fett verlieren.
+
+**Supplements:** 30 g Whey als Shake nach dem Training. **Kreatin-Monohydrat** 3–5 g täglich (praktisch 5 g), auch an Ruhetagen. Ein reines Kreatin-Pulver habe ich bei Knuspr nicht gefunden. Kauf es in der Drogerie oder online, am besten mit „Creapure“-Siegel. In den ersten Wochen zeigt die Waage etwa 1 kg mehr (Wasser in den Muskeln), das ist normal.
+
+**Check-up:** Bei vegetarischer Ernährung und BMI 30 lohnt ein Blutbild beim Arzt: B12, Ferritin, Vitamin D, dazu Blutdruck, Blutzucker und Blutfette.
 
 ## Rezepte (Portionen schon für die Definition berechnet)
 Die Werte sind gerundete Richtwerte.
@@ -68,46 +81,48 @@ Zwiebel und Paprika in 1 TL Öl anbraten, 400 g stückige Tomaten, Paprika edels
 - **S2 Körniger Frischkäse:** 200 g mit Gurke, Salz und Pfeffer, dazu 1 Reiswaffel · 235 kcal · 25 g P
 - **S3 Skyr-Becher:** 250 g Skyr mit 100 g Beeren · 200 kcal · 28 g P
 
-## Wochenplan
-| | Frühstück | Mittag | Abend | Snacks | ≈ kcal | ≈ Protein |
-|---|---|---|---|---|---|---|
-| Mo (Tag A) | F1 | M1 | A1 | S3 + S1 | 2.600 | 196 g |
-| Di (Tag B) | F2 | M1 (Rest) | A2 | S3 + S1 | 2.530 | 183 g |
-| Mi (Basketball) | F1 | M2 | A3 | S2 + S1 | 2.620 | 213 g |
-| Do (Tag C) | F3 | M3 | A4 | S3 + S1 | 2.470 | 198 g |
-| Fr (Tag D) | F1 | M3 (Rest) | A5 | S2 + S1 | 2.760 | 214 g |
-| Sa (frei/MTB) | F2 | M2 | A1 + 1 Scheibe Brot mit 30 g Käse | S2 (+ S1 bei MTB) | 2.500 | 175 g |
-| So (frei) | F1 | M1 | A4 + 1 Scheibe Brot mit 30 g Käse | S3 | 2.540 | 170 g |
-| **Schnitt** | | | | | **≈ 2.575** | **≈ 193 g** |
+## Tagespläne statt Wochenplan
+Weil du die Trainingstage rollierend legst, gibt es keinen festen Wochenplan mehr. Pro Woche brauchst du etwa 4 Trainingstage (3× Gym, 1× Basketball) und 3 Ruhetage. Wähle jeden Tag den passenden Plan:
 
-Gerichte derselben Spalte kannst du tauschen. Hast du großen Hunger, helfen Gemüse, Salat, Gurke und Beeren: Sie füllen den Magen und haben kaum Kalorien.
+| Plan | Frühstück | Mittag | Abend | Snacks | ≈ kcal | ≈ Protein |
+|---|---|---|---|---|---|---|
+| Trainingstag 1 | F1 | M1 | A1 | S3 + S1 | 2.595 | 196 g |
+| Trainingstag 2 | F2 | M1 (Rest) | A2 | S3 + S1 | 2.525 | 183 g |
+| Trainingstag 3 | F1 | M2 | A3 | S2 + S1 | 2.620 | 213 g |
+| Trainingstag 4 | F3 | M3 | A5 | S2 + S1 | 2.585 | 207 g |
+| Ruhetag 1 | F1 | M3 (Rest) | A4 | S3 | 2.390 | 172 g |
+| Ruhetag 2 | F2 | M2 | A1 + Brot mit Käse | S3 | 2.465 | 178 g |
+| Ruhetag 3 | F1 | M1 (Rest) | A5 | S3 | 2.415 | 173 g |
+| **Schnitt pro Woche** | | | | | **≈ 2.515** | **≈ 189 g** |
+
+Die gezählten Gerichte liegen etwa 85 kcal unter dem Ziel von 2.600. Der Rest ist Puffer für Öl beim Braten, Milch im Kaffee und Kleinigkeiten, die nicht mitgezählt werden. Gerichte derselben Spalte kannst du tauschen. M1 reicht für 2–3 Portionen, M3 hält 2 Tage. Hast du großen Hunger, helfen Gemüse, Salat, Gurke und Beeren: Sie füllen den Magen und haben kaum Kalorien.
 
 ## Einkaufsliste für eine Woche bei Knuspr
-Die Produkte habe ich am 18.12. über die Websuche auf knuspr.de gefunden. Knuspr blockiert automatisierte Abrufe, deshalb konnte ich Preise und Verfügbarkeit nicht direkt prüfen. Preise stehen nur dort, wo die Suche sie zeigte.
+Die Produkte habe ich am 18.12. über die Websuche auf knuspr.de gefunden. Knuspr blockiert automatisierte Abrufe, deshalb konnte ich Preise und Verfügbarkeit nicht direkt prüfen. In GymBuddy führen Zutaten ohne festes Produkt (Gemüse, Gewürze, Öl) zur Knuspr-Suche.
 
 | Menge / Woche | Produkt bei Knuspr | Hinweis |
 |---|---|---|
 | 2,5 kg Skyr | [Arla Skyr Natur](https://www.knuspr.de/123615-arla-skyr-natur) oder [Miil Skyr Natur](https://www.knuspr.de/31958-miil-skyr-natur) (Eigenmarke) | wichtigste Proteinquelle |
-| 500 g Magerquark | [Kategorie Quark & Skyr](https://www.knuspr.de/c560-quark-skyr) | ca. 13 g Protein / 100 g |
+| 500 g Magerquark | [Miil Magerquark](https://www.knuspr.de/99597-miil-magerquark) | 12 g Protein / 100 g |
 | 400 g körniger Frischkäse | [MIIL Körniger Frischkäse](https://www.knuspr.de/79477-miil-koerniger-frischkaese) | Eigenmarke |
 | 300 g Hüttenkäse | [Gervais Hüttenkäse](https://www.knuspr.de/2173-gervais-huettenkaese-3-9-fett-absolut) | |
 | 20 Eier | [Landkost Brandenburg-Ei Freiland 10er](https://www.knuspr.de/91431-landkost-brandenburg-ei-freilandhaltung-10er) | ca. 2,69–3,49 € je 10er |
 | 600 g Räuchertofu | [Taifun BIO Räuchertofu](https://www.knuspr.de/12737-taifun-bio-rauchertofu) | ca. 16 €/kg |
 | 1 Packung Halloumi (200–225 g, reicht 2 Wochen) | [Grillkäse / Halloumi](https://www.knuspr.de/c4963-grillkase) | ca. 20 €/kg |
-| 150 g Feta, 2 × 125 g Mozzarella light, 150 g geriebener Käse, 40 g Hartkäse | Käseregal | |
+| 150 g Feta, 2 × 125 g Mozzarella light, 150 g geriebener Käse, 40 g Hartkäse | [Salakis Feta](https://www.knuspr.de/31385-salakis-tradition-feta-48-fat), [Miil Mozzarella light](https://www.knuspr.de/71471-mozzarella-light), Käseregal | |
 | 300 g Whey (reicht 10 Shakes) | [ESN Designer Whey Vanilla Milk](https://www.knuspr.de/117861-esn-designer-whey-protein-vanilla-milk) oder [Vilgain Grass-Fed Whey](https://www.knuspr.de/117647-vilgain-grass-fed-whey-protein-vanille) | ESN ca. 55 €/kg |
-| 2,5 l Milch 1,5 % | Milchregal | |
-| 500 g Haferflocken | Eigenmarke, z. B. Yutto Haferflocken fein | |
+| 2,5 l Milch 1,5 % | [Miil Fettarme Milch 1,5 %](https://www.knuspr.de/7024-miil-fettarme-frische-milch-1-5) | |
+| 500 g Haferflocken | [Kölln Haferflocken blütenzart](https://www.knuspr.de/1481-kolln-flocken-blutenzart) oder Yutto (Eigenmarke, günstiger) | |
 | 500 g rote Linsen | [Alnatura BIO Rote Linsen](https://www.knuspr.de/20974-alnatura-bio-rote-linsen) oder Kitchin (Eigenmarke) | |
-| 2 Dosen Kichererbsen, 1 Dose Kidneybohnen, 1 Dose Mais | [Alnatura BIO Kichererbsen](https://www.knuspr.de/7036-alnatura-bio-kichererbsen), [Hülsenfrüchte](https://www.knuspr.de/c478-hulsenfruchte) | |
-| 500 g Vollkorn-Fusilli | Kitchin Vollkorn Fusilli ([Eigenmarken](https://www.knuspr.de/knuspr-eigenmarken)) | |
+| 2 Dosen Kichererbsen, 1 Dose Kidneybohnen, 1 Dose Mais | [Kitchin Kichererbsen](https://www.knuspr.de/30946-kitchin-kichererbsen), [Kitchin Kidneybohnen](https://www.knuspr.de/30947-kitchin-rote-kidney-bohnen), [Hülsenfrüchte](https://www.knuspr.de/c478-hulsenfruchte) | |
+| 500 g Vollkorn-Fusilli | [Kitchin BIO Vollkorn Fusilli](https://www.knuspr.de/30958-kitchin-bio-vollkorn-fusilli-no-160) | |
 | 1 kg Basmati (reicht mehrere Wochen) | [Kitchin Basmati Reis](https://www.knuspr.de/72167-kitchin-basmati-reis) | |
-| 500 g Bulgur, 400 g Gnocchi | Trockenware / Kühlregal | |
+| 500 g Bulgur, 400 g Gnocchi | [Kitchin Bulgur](https://www.knuspr.de/72161-kitchin-bulgur), Gnocchi (Kitchin) | |
 | 6 Vollkorn-Wraps | [Deli Sun Vollkorn Wraps 6er](https://www.knuspr.de/88750-deli-sun-vollkorn-wraps-6er) | |
 | 1 Vollkornbrot | Brotregal | |
 | 400 g Edamame TK | [Ita-San Edamame](https://www.knuspr.de/13495-ita-san-edamame) | |
-| TK: 500 g Brokkoli, 300 g Erbsen, 300 g Spinat, 750 g Beeren | Tiefkühlung | |
-| 2 × 400 g stückige Tomaten, 2 × 500 g passierte Tomaten, 200 ml Kokosmilch light | Konserven | |
+| TK: 500 g Brokkoli, 300 g Erbsen, 300 g Spinat, 750 g Beeren | [Frosta Brokkoli](https://www.knuspr.de/21036-frosta-brokkoliroeschen), [followfood Erbsen](https://www.knuspr.de/5062-followfood-bio-junge-erbsen), [iglo Blattspinat](https://www.knuspr.de/2106-iglo-portionierbarer-blattspinat), [Alnatura Beerenmischung](https://www.knuspr.de/6605-alnatura-bio-beerenmischung) | |
+| 2 × 400 g stückige Tomaten, 2 × 500 g passierte Tomaten, 200 ml Kokosmilch light | [Kitchin gehackte Tomaten](https://www.knuspr.de/30948-kitchin-gehackte-tomaten), [Kitchin Passata](https://www.knuspr.de/30949-kitchin-passata-rustica), [Kitchin Kokosmilch light](https://www.knuspr.de/32691-kitchin-bio-kokosmilch-light-13) | |
 | 5 Bananen, Gurken, Tomaten, Paprika, Zwiebeln, Zitrone/Limette, Salat, Petersilie | Obst & Gemüse | viel Gemüse = satt bei wenig Kalorien |
 | Erdnussmus, Walnüsse, Olivenöl, Sojasauce, Reiswaffeln | Vorrat (hält mehrere Wochen) | |
 | Gewürze: Paprika edelsüß, Kreuzkümmel, Oregano, mildes Curry | Vorrat | keine scharfen Gewürze |

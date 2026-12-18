@@ -566,6 +566,31 @@ main .wrap { padding-block: 16px calc(var(--tabbar-h) + 28px + env(safe-area-ins
 .fchip small { font-size: 11px; font-weight: 500; color: var(--muted); }
 .fchip.on { background: var(--good-soft); border-color: var(--good); color: var(--good); }
 .fchip.on small { color: inherit; opacity: .85; }
+.foodcard > .link { justify-self: start; padding: 2px 0; }
+.back { font-size: 15px !important; padding: 0 0 4px; justify-self: start; white-space: nowrap; background: none; box-shadow: none; }
+.fgoal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.fgoal b { display: block; font-family: var(--font-display); font-size: 20px; }
+.dplans { display: grid; gap: 10px; }
+.dplan { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; }
+.dplan .btn { justify-self: start; }
+.dplan-h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: 15px; }
+.dplan-h span { font-size: 13px; color: var(--muted); }
+.rec { border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; }
+.rec summary { cursor: pointer; list-style: none; }
+.rec summary::-webkit-details-marker { display: none; }
+.rec summary span { display: grid; gap: 2px; }
+.rec summary small { font-size: 12px; color: var(--muted); }
+.rec[open] { display: grid; gap: 8px; }
+.rec p { margin: 0; font-size: 14px; }
+.rec .btn { justify-self: start; }
+.ing, .shop { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; }
+.ing li .num { color: var(--muted); display: inline-block; min-width: 4.5em; }
+a.kn { color: var(--fg); text-decoration: underline; text-decoration-color: var(--good); text-underline-offset: 3px; }
+.shop li { display: flex; align-items: center; gap: 10px; min-height: 36px; }
+.shop li small { color: var(--muted); font-size: 12px; }
+.shop li.on span { opacity: .5; text-decoration: line-through; }
+.chk { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--line); background: var(--surface); padding: 0; }
+.chk[aria-pressed="true"] { background: var(--good); border-color: var(--good); box-shadow: inset 0 0 0 3px var(--surface); }
 .frow input { width: 6.5em; padding: 9px 10px; font-size: 15px; border: 1px solid var(--line); }
 
 /* Weiche Übergänge zwischen den Bereichen */
@@ -592,8 +617,24 @@ const NDAYS = DAY_KEYS.length;
 /* Einheiten pro Woche (Einstellung, 3 oder 4). Die Tage laufen trotzdem immer A → B → C → D, auch über die Woche hinaus. */
 let WEEK_GOAL = 3;
 const MX = "https://modusx.de/fitness-uebungen/";
-/* Anleitung für Übungen ohne festen Link: Suche auf modusx.de */
-const GUIDE = n => "https://www.google.com/search?q=" + encodeURIComponent("modusx " + n);
+/* Anleitung direkt auf modusx.de: feste Seite je Übung (per Websuche am 18.12.2026 gefunden), sonst die Suche von modusx.de */
+const MX_PAGE = {
+  "kniebeuge langhantel": "langhantel-kniebeuge/", "frontkniebeuge": "beine/front-squat/", "hackenschmidt-kniebeuge (hack squat)": "hackenschmidt-kniebeuge/",
+  "beinbeuger sitzend": "beincurls-maschine/beinbeuger-sitzend-am-beinbeuger-geraet/", "beinbeuger liegend": "beincurls-maschine/leg-curls-im-liegen/",
+  "wadenheben stehend": "wadenheben-stehend/wadenheben-maschine-stehend/", "wadenheben stehend maschine": "wadenheben-stehend/wadenheben-maschine-stehend/",
+  "wadenheben multipresse": "wadenheben-stehend/wadenheben-stehend-an-der-multipresse/", "wadenheben an der beinpresse": "wadenheben-beinpresse/", "wadenheben sitzend": "beine/wadenheben-sitzend/",
+  "military press langhantel stehend": "military-press/military-press-im-stehen/", "schulterdrücken kurzhantel sitzend": "schulterdruecken-mit-kurzhanteln/",
+  "beinpresse": "beinpresse-45-grad/45-grad-beinpresse-mit-neutraler-fussstellung/", "bulgarian split squats kurzhantel (je bein)": "bulgarian-split-squat/bulgarian-split-kniebeugen-mit-kurzhanteln/",
+  "latzug eng, neutraler griff": "latziehen-zur-brust/latziehen-enger-griff/", "latzug enger griff": "latziehen-zur-brust/latziehen-enger-griff/", "latzug neutraler griff": "latziehen-zur-brust/latziehen-enger-griff/",
+  "klimmzüge neutraler griff": "klimmzuege/klimmzuege-mit-parallelgriff-hammergriff/",
+  "seitheben maschine": "seitheben-an-seitheben-maschine/", "seitheben sitzend kurzhantel": "kurzhantel-seitheben/kurzhantel-seitheben-im-sitzen/", "seitheben am kabel": "seitheben-am-kabelzug/", "seitheben kurzhantel": "kurzhantel-seitheben/kurzhantel-seitheben-im-stehen/",
+  "face pulls am seil": "face-pulls/face-pulls-am-kabelzug/", "beinstrecker": "beinstrecken-maschine/", "beinstrecker maschine": "beinstrecken-maschine/",
+  "rudern maschine mit brustauflage": "rudern-sitzend-am-geraet/", "t-bar-rudern": "t-bar-rudern/",
+  "hammercurls": "hammer-curls/hammer-curls-mit-kurzhanteln-stehend/", "brustpresse maschine": "brustpresse/brustpresse-mit-fokus-auf-die-mittlere-brust/",
+  "bankdrücken kurzhantel": "kurzhantel-flachbankdruecken/", "bankdrücken langhantel": "langhantel-flachbankdruecken/",
+  "trizepsdrücken kabel mit seil": "trizepsdruecken-kabelzug/trizeps-pushdowns-am-kabel/", "trizepsstrecken über kopf am kabel": "trizepsdruecken-kabelzug/trizepsdruecken-ueber-kopf-am-kabelzug/"
+};
+const GUIDE = n => { const k = String(n || "").trim().toLowerCase(); return MX_PAGE[k] ? MX + MX_PAGE[k] : "https://modusx.de/?s=" + encodeURIComponent(String(n || "").replace(/\s*\(.*?\)\s*/g, " ").trim()); };
 /* Ausführungs-Animation: je Übung Start- und Endbild aus der freien free-exercise-db (github.com/yuhonas/free-exercise-db),
    im Wechsel überblendet wie ein GIF. Die Bilder werden nicht im Repo gespeichert, sondern geladen und vom Service Worker offline vorgehalten. */
 const MEDIA_BASE = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
@@ -623,10 +664,10 @@ const DEFAULT_PLAN = {
   A: { title: "Ganzkörper Kraft", focus: "Kniebeuge, Bank & Rudern schwer", ex: [
     { id: "e1", name: "Kniebeuge Langhantel", sets: 3, min: 5, max: 7, rest: 150, restMax: 180, step: 2.5, link: GUIDE("Kniebeuge Langhantel"), alts: ["Hackenschmidt-Kniebeuge (Hack Squat)", "Frontkniebeuge"], cue: "RIR 2. Mindestens bis Hüfte auf Kniehöhe, Knie folgen den Zehen, Rumpf fest." },
     { id: "a1", name: "Bankdrücken Langhantel", sets: 3, min: 5, max: 7, rest: 150, restMax: 180, step: 2.5, link: MX + "langhantel-flachbankdruecken/", alts: ["Bankdrücken Kurzhantel", "Schrägbankdrücken Langhantel 30°"], cue: "Schulterblätter zusammen, Füße fest. Kontrolliert ablassen, kurz auf der Brust, explosiv drücken." },
-    { id: "c2", name: "Rudern Maschine mit Brustauflage", sets: 3, min: 6, max: 8, rest: 120, restMax: 120, step: 5, link: MX + "kurzhantel-rudern-schraegbank/", alts: ["T-Bar-Rudern", "Kabelrudern einarmig sitzend"], cue: "Schwer rudern. Die Brustauflage schont den unteren Rücken am Kniebeugetag." },
+    { id: "c2", name: "Rudern Maschine mit Brustauflage", sets: 3, min: 6, max: 8, rest: 120, restMax: 120, step: 5, link: GUIDE("Rudern Maschine mit Brustauflage"), alts: ["T-Bar-Rudern", "Kabelrudern einarmig sitzend"], cue: "Schwer rudern. Die Brustauflage schont den unteren Rücken am Kniebeugetag." },
     { id: "e2", name: "Beinbeuger sitzend", sets: 2, min: 8, max: 12, rest: 75, restMax: 75, step: 5, link: GUIDE("Beinbeuger sitzend"), alts: ["Nordic Curls", "Beinbeuger liegend"], cue: "Sitzend dehnt den Beinbeuger stärker als liegend und baut mehr Muskel auf." },
     { id: "a5", name: "Seitheben am Kabel", sets: 3, min: 12, max: 15, rest: 0, restMax: 0, step: 2.5, ss: true, link: MX + "seitheben-am-kabelzug/", alts: ["Seitheben Kurzhantel", "Seitheben Maschine"], cue: "Supersatz mit Wadenheben. Ellbogen führt, bis Schulterhöhe." },
-    { id: "e3", name: "Wadenheben stehend", sets: 2, min: 8, max: 12, rest: 60, restMax: 75, step: 5, link: GUIDE("Wadenheben stehend Maschine"), alts: ["Wadenheben an der Beinpresse", "Wadenheben Multipresse"], cue: "Unten 1–2 s in der Dehnung halten, oben voll hoch." },
+    { id: "e3", name: "Wadenheben stehend", sets: 2, min: 8, max: 12, rest: 60, restMax: 75, step: 5, link: GUIDE("Wadenheben stehend"), alts: ["Wadenheben an der Beinpresse", "Wadenheben Multipresse"], cue: "Unten 1–2 s in der Dehnung halten, oben voll hoch." },
     { id: "a6", name: "SZ-Curls", sets: 2, min: 8, max: 12, rest: 0, restMax: 0, step: 2, ss: true, link: MX + "sz-curls/", alts: ["Langhantel-Curls", "Schrägbank-Curls Kurzhantel"] },
     { id: "a7", name: "French Press SZ-Stange Schrägbank", sets: 2, min: 8, max: 12, rest: 75, restMax: 75, step: 2, link: MX + "french-press/french-press-mit-der-sz-stange/", alts: ["Enges Bankdrücken", "Skullcrusher Kurzhantel"] }
   ] },
@@ -644,7 +685,7 @@ const DEFAULT_PLAN = {
     { id: "c9", name: "Rumänisches Kreuzheben Langhantel", sets: 3, min: 6, max: 8, rest: 120, restMax: 150, step: 2.5, link: MX + "gestrecktes-kreuzheben/", alts: ["Kreuzheben konventionell", "Rumänisches Kreuzheben Kurzhantel"], cue: "RIR 2. Hüfte nach hinten schieben, Stange nah am Bein, bis Dehnung im Beinbeuger." },
     { id: "g1", name: "Beinpresse", sets: 3, min: 8, max: 12, rest: 105, restMax: 105, step: 5, link: GUIDE("Beinpresse"), alts: ["Bulgarian Split Squats Kurzhantel (je Bein)", "Hackenschmidt-Kniebeuge (Hack Squat)"], cue: "Füße schulterbreit, tief runter ohne dass das Becken abkippt." },
     { id: "b4", name: "Dips", sets: 3, min: 8, max: 12, rest: 90, restMax: 90, step: 2.5, bw: true, link: MX + "trizeps-dips/dips-fuer-den-trizeps-haengend-an-der-dipmaschine/", alts: ["Brustpresse Maschine", "Bankdrücken Kurzhantel"], cue: "Nur bis die Oberarme etwa parallel zum Boden sind." },
-    { id: "f1", name: "Latzug eng, neutraler Griff", sets: 3, min: 10, max: 12, rest: 90, restMax: 90, step: 5, link: GUIDE("Latzug enger Griff"), alts: ["Überzüge am Kabel", "Klimmzüge neutraler Griff"] },
+    { id: "f1", name: "Latzug eng, neutraler Griff", sets: 3, min: 10, max: 12, rest: 90, restMax: 90, step: 5, link: GUIDE("Latzug eng, neutraler Griff"), alts: ["Überzüge am Kabel", "Klimmzüge neutraler Griff"] },
     { id: "h1", name: "Seitheben Maschine", sets: 3, min: 12, max: 20, rest: 0, restMax: 0, step: 2.5, ss: true, link: GUIDE("Seitheben Maschine"), alts: ["Seitheben am Kabel", "Seitheben sitzend Kurzhantel"], cue: "Supersatz mit Face Pulls. Langsam ablassen, oben nicht abfälschen." },
     { id: "h2", name: "Face Pulls am Seil", sets: 2, min: 15, max: 20, rest: 60, restMax: 75, step: 2.5, link: GUIDE("Face Pulls am Seil"), alts: ["Reverse Butterfly Maschine", "Reverse Flys Kurzhantel vorgebeugt"], cue: "Seil zur Stirn ziehen, Ellbogen hoch, Daumen nach hinten drehen." },
     { id: "g3", name: "Beinstrecker", sets: 2, min: 12, max: 15, rest: 60, restMax: 60, step: 5, link: GUIDE("Beinstrecker Maschine"), alts: ["Sissy Squats", "Ausfallschritte gehend Kurzhantel"], cue: "Lehne nach hinten stellen: In gedehnter Hüfte wächst der vordere Oberschenkel mehr." },
@@ -748,7 +789,12 @@ function slug(name) {
   return String(name).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "uebung";
 }
-const safeLink = u => (typeof u === "string" && /^https?:\/\/[^\s"'<>]+$/i.test(u.trim())) ? u.trim() : "";
+const safeLink = u => {
+  if (typeof u !== "string" || !/^https?:\/\/[^\s"'<>]+$/i.test(u.trim())) return "";
+  const g = u.trim().match(/^https:\/\/www\.google\.[a-z.]+\/search\?q=modusx(?:\+|%20)(.+)$/i); /* alte Google-Links aus früheren Versionen */
+  if (g) { try { return GUIDE(decodeURIComponent(g[1].replace(/\+/g, " "))); } catch (e) { return ""; } }
+  return u.trim();
+};
 /* sessions sorted newest first */
 function lastEntry(sessions, exId, beforeIso, excludeId) {
   let fallback = null;
@@ -1676,13 +1722,14 @@ const TABS = [
   ["plan", "Plan", '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>']
 ];
 function headerHTML() {
-  const v = syncView(), cur = TABS.find(t => t[0] === S.tab) || TABS[0];
+  const v = syncView(), cur = S.tab === "home" && S.foodPage ? ["home", "Ernährung"] : TABS.find(t => t[0] === S.tab) || TABS[0];
   return `<header class="top"><div class="wrap">
     <div class="brand"><div><span class="brand-k">GymBuddy</span><h1>${cur[1]}</h1></div><button class="sync ${v.cls}" id="sync-pill" data-act="sync-pill">${esc(v.text)}</button></div>
   </div></header>
   <nav class="tabbar" aria-label="Bereiche"><div class="wrap">${TABS.map(([k, l, ic]) => `<button id="tab-${k}" data-act="tab" data-v="${k}" ${S.tab === k ? 'aria-current="page"' : ""}><span class="tb-i" aria-hidden="true"><svg viewBox="0 0 24 24">${ic}</svg></span><span class="tb-l">${l}</span></button>`).join("")}</div></nav>`;
 }
 function tabHTML() {
+  if (S.tab === "home" && S.foodPage) return foodPageHTML();
   if (S.tab === "ana") return analysisHTML() + bodyHTML();
   if (S.tab === "prog") return progressHTML();
   if (S.tab === "hist") return historyHTML();
@@ -2239,7 +2286,7 @@ function coachTips() {
   /* 3b. Protein aus „Ernährung heute“: mindestens 3 erfasste Tage der letzten 7 */
   { const ds = []; for (let k = 1; k <= 7; k++) { const d = addDaysIso(today, -k), f = foodSum(d); if (f.n) ds.push(f); }
     if (ds.length >= 3) { const avgP = Math.round(ds.reduce((a, f) => a + f.p, 0) / ds.length);
-      if (avgP < FOOD_GOAL.p - 25) add("prot-" + mondayOf(today), 2, `<b>Protein im Schnitt ${avgP} g pro Tag, Ziel ${FOOD_GOAL.p} g.</b> Im Defizit schützt Protein deine Muskeln. Am einfachsten: ein Skyr-Becher (S3, 28 g) oder der Shake (S1, 33 g) zusätzlich.`); } }
+      if (avgP < FOOD_GOAL.min) add("prot-" + mondayOf(today), 2, `<b>Protein im Schnitt ${avgP} g pro Tag, Ziel ${FOOD_GOAL.lo}–${FOOD_GOAL.hi} g.</b> Im Defizit schützt Protein deine Muskeln. Am einfachsten: ein Skyr-Becher (S3, 28 g) oder der Shake (S1, 33 g) zusätzlich.`); } }
   /* 4. Was im nächsten Training ansteht */
   if (!S.draft) {
     const ups = planEx(nd).map(e => ({ e, r: recommend(e, lastEntry(S.sessions, e.id)) })).filter(x => x.r.up && x.r.kg != null && !x.r.reps && x.e.step > 0);
@@ -2379,9 +2426,90 @@ const FOOD = [
   ["Snacks", [["S1", "Shake", 255, 33], ["S2", "Körniger Frischkäse", 235, 25], ["S3", "Skyr-Becher", 200, 28], ["BR", "Brot mit Käse", 210, 12]]]
 ];
 const FOOD_BY = Object.fromEntries(FOOD.flatMap(([, l]) => l.map(x => [x[0], x])));
-const FOOD_GOAL = { p: 190 };
+const FOOD_GOAL = { p: 180, lo: 170, hi: 190, min: 160 };
+/* ---------- Ernährungsplan: Rezepte, Tagespläne, Einkaufsliste mit Knuspr-Links ---------- */
+const KN = "https://www.knuspr.de/";
+const knS = q => KN + "suche?q=" + encodeURIComponent(q);
+/* Zutat: [Name, Link]. Produktlinks per Websuche gefunden (18.12.2026), sonst Knuspr-Suche */
+const ING = {
+  skyr: ["Skyr Natur (Miil)", KN + "31958-miil-skyr-natur"], quark: ["Magerquark (Miil)", KN + "99597-miil-magerquark"],
+  koerni: ["Körniger Frischkäse (Miil)", KN + "79477-miil-koerniger-frischkaese"], huette: ["Hüttenkäse (Gervais)", KN + "2173-gervais-huettenkaese-3-9-fett-absolut"],
+  eier: ["Freiland-Eier", KN + "91431-landkost-brandenburg-ei-freilandhaltung-10er"], tofu: ["Räuchertofu (Taifun)", KN + "12737-taifun-bio-rauchertofu"],
+  halloumi: ["Halloumi / Grillkäse", KN + "c4963-grillkase"], feta: ["Feta (Salakis)", KN + "31385-salakis-tradition-feta-48-fat"],
+  mozz: ["Mozzarella light (Miil)", KN + "71471-mozzarella-light"], kaese: ["Geriebener Käse", knS("geriebener Käse")], hart: ["Hartkäse (Grana Padano)", knS("Grana Padano")],
+  whey: ["Whey (ESN Designer)", KN + "117861-esn-designer-whey-protein-vanilla-milk"], milch: ["Milch 1,5 % (Miil)", KN + "7024-miil-fettarme-frische-milch-1-5"],
+  hafer: ["Haferflocken (Kölln)", KN + "1481-kolln-flocken-blutenzart"], linsen: ["Rote Linsen (Alnatura)", KN + "20974-alnatura-bio-rote-linsen"],
+  kicher: ["Kichererbsen (Kitchin)", KN + "30946-kitchin-kichererbsen"], kidney: ["Kidneybohnen (Kitchin)", KN + "30947-kitchin-rote-kidney-bohnen"],
+  mais: ["Mais (Dose)", knS("Mais Dose")], fusilli: ["Vollkorn-Fusilli (Kitchin)", KN + "30958-kitchin-bio-vollkorn-fusilli-no-160"],
+  basmati: ["Basmati (Kitchin)", KN + "72167-kitchin-basmati-reis"], bulgur: ["Bulgur (Kitchin)", KN + "72161-kitchin-bulgur"],
+  gnocchi: ["Gnocchi", knS("Gnocchi")], wraps: ["Vollkorn-Wraps (Deli Sun)", KN + "88750-deli-sun-vollkorn-wraps-6er"],
+  brot: ["Vollkornbrot", knS("Vollkornbrot")], edamame: ["Edamame TK (Ita-San)", KN + "13495-ita-san-edamame"],
+  brokkoli: ["Brokkoli TK (Frosta)", KN + "21036-frosta-brokkoliroeschen"], erbsen: ["Erbsen TK (followfood)", KN + "5062-followfood-bio-junge-erbsen"],
+  spinat: ["Blattspinat TK (iglo)", KN + "2106-iglo-portionierbarer-blattspinat"], beeren: ["Beerenmischung TK (Alnatura)", KN + "6605-alnatura-bio-beerenmischung"],
+  tomstk: ["Gehackte Tomaten (Kitchin)", KN + "30948-kitchin-gehackte-tomaten"], passata: ["Passata (Kitchin)", KN + "30949-kitchin-passata-rustica"],
+  kokos: ["Kokosmilch light (Kitchin)", KN + "32691-kitchin-bio-kokosmilch-light-13"], banane: ["Bananen", knS("Bananen")],
+  erdnuss: ["Erdnussmus", knS("Erdnussmus")], walnuss: ["Walnüsse", knS("Walnusskerne")], oel: ["Olivenöl", knS("Olivenöl")],
+  soja: ["Sojasauce", knS("Sojasauce")], reiswaffel: ["Reiswaffeln", knS("Reiswaffeln")],
+  gurke: ["Gurke", knS("Gurke")], tomate: ["Tomaten", knS("Tomaten")], paprika: ["Paprika", knS("Paprika rot")], zwiebel: ["Zwiebeln", knS("Zwiebeln")],
+  salat: ["Salat", knS("Salat")], petersilie: ["Petersilie", knS("Petersilie")], limette: ["Limetten / Zitronen", knS("Limetten")], knobl: ["Knoblauch", knS("Knoblauch")],
+  gewuerz: ["Paprika edelsüß, Kreuzkümmel, Oregano, mildes Curry", knS("Paprika edelsüß")]
+};
+/* Rezept je Gericht-ID aus FOOD: Zeit, Fett, KH, Zutaten [Menge, Zutat], Zubereitung */
+const RECIPES = {
+  F1: { t: "5 min am Vorabend", f: 13, kh: 85, z: [["70 g", "hafer"], ["300 g", "skyr"], ["150 ml", "milch"], ["1", "banane"], ["10 g", "erdnuss"]], s: "Abends verrühren, Banane morgens dazu. Das Kreatin kann direkt hinein." },
+  F2: { t: "10 min", f: 30, kh: 35, z: [["4", "eier"], ["20 g", "kaese"], ["1", "wraps"], ["½", "tomate"], ["½", "paprika"]], s: "Eier mit Salz und Paprika edelsüß rühren, mit Käse, Tomate und Paprika in den Wrap rollen." },
+  F3: { t: "5 min", f: 14, kh: 49, z: [["300 g", "quark"], ["40 g", "hafer"], ["150 g", "beeren"], ["15 g", "walnuss"], ["etwas", "milch"]], s: "Quark mit etwas Milch cremig rühren, Haferflocken, aufgetaute Beeren und Walnüsse dazu." },
+  M1: { t: "20 min, 2–3 Portionen", f: 14, kh: 103, z: [["90 g", "fusilli"], ["70 g", "linsen"], ["200 g", "passata"], ["½", "zwiebel"], ["1 TL", "oel"], ["20 g", "hart"]], s: "Zwiebel anschwitzen, Linsen und Tomaten mit 150 ml Wasser 12 min köcheln, mit Oregano würzen. Nudeln dazu, Käse drüber." },
+  M2: { t: "15 min", f: 29, kh: 62, z: [["60 g", "basmati"], ["200 g", "tofu"], ["100 g", "edamame"], ["200 g", "brokkoli"], ["1 EL", "soja"], ["1 TL", "erdnuss"], ["½", "limette"]], s: "Reis kochen, Tofu würfeln und anbraten, Edamame und Brokkoli garen. Sauce aus Sojasauce, Erdnussmus, Limette und etwas Wasser." },
+  M3: { t: "15 min, hält 2 Tage", f: 28, kh: 80, z: [["50 g", "bulgur"], ["1 Dose", "kicher"], ["50 g", "feta"], ["150 g", "huette"], ["½", "gurke"], ["1", "tomate"], ["etwas", "petersilie"], ["1 TL", "oel"], ["½", "limette"]], s: "Bulgur 10 min quellen lassen, alles klein schneiden und mischen, mit Zitrone, Öl, Salz und Pfeffer abschmecken." },
+  A1: { t: "20 min", f: 37, kh: 42, z: [["4", "eier"], ["400 g", "tomstk"], ["50 g", "feta"], ["1", "zwiebel"], ["1", "paprika"], ["1 TL", "oel"], ["1 Scheibe", "brot"], ["", "gewuerz"]], s: "Zwiebel und Paprika anbraten, Tomaten, Paprika edelsüß und Kreuzkümmel dazu. Eier hineinschlagen, zugedeckt 6–8 min stocken lassen, Feta drüber." },
+  A2: { t: "10 min", f: 28, kh: 70, z: [["80 g", "halloumi"], ["2", "wraps"], ["150 g", "skyr"], ["", "salat"], ["1", "tomate"], ["½", "gurke"], ["1 Zehe", "knobl"]], s: "Halloumi in Scheiben anbraten. Wraps mit Salat, Tomate, Gurke und einem Dip aus Skyr, Knoblauch und Kräutern füllen." },
+  A3: { t: "20 min", f: 9, kh: 94, z: [["80 g", "linsen"], ["100 ml", "kokos"], ["100 g", "passata"], ["50 g", "basmati"], ["200 g", "skyr"], ["1 TL", "gewuerz"]], s: "Linsen mit Kokosmilch, 200 ml Wasser, Tomaten und mildem Curry 15 min köcheln. Mit Reis servieren, Skyr obendrauf." },
+  A4: { t: "15 min", f: 19, kh: 80, z: [["200 g", "gnocchi"], ["150 g", "erbsen"], ["150 g", "spinat"], ["125 g", "mozz"], ["1 TL", "oel"]], s: "Gnocchi goldbraun braten, Erbsen und Spinat 4 min mitgaren, Mozzarella zerzupfen und schmelzen lassen." },
+  A5: { t: "15 min", f: 22, kh: 82, z: [["60 g", "basmati"], ["130 g", "kidney"], ["50 g", "mais"], ["150 g", "tofu"], ["20 g", "kaese"], ["100 g", "skyr"], ["½", "limette"]], s: "Reis kochen, Tofu krümelig braten (Paprika edelsüß statt Chili), mit Bohnen, Mais, Käse und Skyr-Limetten-Dip in eine Schüssel." },
+  S1: { t: "1 min", f: 6, kh: 17, z: [["30 g", "whey"], ["300 ml", "milch"]], s: "Nur an Trainings-, Basketball- und MTB-Tagen, am besten direkt danach." },
+  S2: { t: "2 min", f: 9, kh: 10, z: [["200 g", "koerni"], ["½", "gurke"], ["1", "reiswaffel"]], s: "Mit Gurke, Salz und Pfeffer, dazu eine Reiswaffel." },
+  S3: { t: "1 min", f: 1, kh: 18, z: [["250 g", "skyr"], ["100 g", "beeren"]], s: "Skyr mit Beeren." },
+  BR: { t: "2 min", f: 9, kh: 18, z: [["1 Scheibe", "brot"], ["30 g", "kaese"]], s: "Für Ruhetage mit großem Hunger." }
+};
+/* Tagespläne ohne Wochentag: 4 Trainingstage (Gym oder Basketball, mit Shake), 3 Ruhetage */
+const DAYPLANS = [
+  ["T1", "Trainingstag 1", ["F1", "M1", "A1", "S3", "S1"]], ["T2", "Trainingstag 2", ["F2", "M1", "A2", "S3", "S1"]],
+  ["T3", "Trainingstag 3", ["F1", "M2", "A3", "S2", "S1"]], ["T4", "Trainingstag 4", ["F3", "M3", "A5", "S2", "S1"]],
+  ["R1", "Ruhetag 1", ["F1", "M3", "A4", "S3"]], ["R2", "Ruhetag 2", ["F2", "M2", "A1", "S3", "BR"]], ["R3", "Ruhetag 3", ["F1", "M1", "A5", "S3"]]
+];
+/* Einkaufsliste für eine Woche */
+const SHOP = [
+  ["Kühlregal", [["2,5 kg", "skyr"], ["500 g", "quark"], ["400 g", "koerni"], ["300 g", "huette"], ["20 Stück", "eier"], ["600 g", "tofu"], ["1 Packung (2 Wochen)", "halloumi"], ["150 g", "feta"], ["2 × 125 g", "mozz"], ["150 g", "kaese"], ["40 g", "hart"], ["2,5 l", "milch"], ["400 g", "gnocchi"]]],
+  ["Vorrat", [["300 g (10 Shakes)", "whey"], ["500 g", "hafer"], ["500 g", "linsen"], ["2 Dosen", "kicher"], ["1 Dose", "kidney"], ["1 Dose", "mais"], ["500 g", "fusilli"], ["1 kg (mehrere Wochen)", "basmati"], ["500 g", "bulgur"], ["6 Stück", "wraps"], ["1", "brot"], ["2 × 400 g", "tomstk"], ["2 × 500 g", "passata"], ["200 ml", "kokos"], ["1 Glas", "erdnuss"], ["100 g", "walnuss"], ["", "oel"], ["", "soja"], ["1 Packung", "reiswaffel"], ["", "gewuerz"]]],
+  ["Tiefkühl", [["400 g", "edamame"], ["500 g", "brokkoli"], ["300 g", "erbsen"], ["300 g", "spinat"], ["750 g", "beeren"]]],
+  ["Obst & Gemüse", [["5", "banane"], ["3", "gurke"], ["6", "tomate"], ["4", "paprika"], ["3", "zwiebel"], ["1", "salat"], ["1 Bund", "petersilie"], ["3", "limette"], ["1 Knolle", "knobl"]]]
+];
+function dayPlanSum(ids) { return ids.reduce((a, k) => { const x = FOOD_BY[k], r = RECIPES[k] || {}; a.kcal += x[2]; a.p += x[3]; a.f += r.f || 0; a.kh += r.kh || 0; return a; }, { kcal: 0, p: 0, f: 0, kh: 0 }); }
+const ingLink = (id, label) => { const g = ING[id]; return g ? `<a class="kn" href="${esc(g[1])}" target="_blank" rel="noopener">${esc(label || g[0])}</a>` : esc(label || id); };
+function foodPageHTML() {
+  const today = (S.data.food || {})[todayISO()] || {}, shop = LS.get("shop") || {}, maint = { cut: "2.950–3.100", recomp: "2.950–3.100", bulk: "2.950–3.100" }[goalOf()];
+  let h = `<button class="link back" data-act="food-page" data-v="">‹ Zurück zum Training</button>
+  <section class="card"><h2>Tagesziel · ${GOALS[goalOf()].name}</h2>
+    <div class="fgoal"><div><span class="next-k">Trainingstag</span><b class="num">${foodKcal(true).toLocaleString("de-DE")} kcal</b></div><div><span class="next-k">Ruhetag</span><b class="num">${foodKcal(false).toLocaleString("de-DE")} kcal</b></div>
+    <div><span class="next-k">Protein</span><b class="num">${FOOD_GOAL.lo}–${FOOD_GOAL.hi} g</b></div><div><span class="next-k">Fett</span><b class="num">60–80 g</b></div></div>
+    <p class="note-line">Erhaltungsbedarf geschätzt ${maint} kcal. Nach 3–4 Wochen zeigt dein Gewichtstrend unter <i>Analyse</i>, ob das stimmt. Protein mindestens ${FOOD_GOAL.min} g, Fett im Wochenschnitt nie unter 60 g. Kreatin 3–5 g täglich, 7–9 h Schlaf.</p></section>`;
+  h += `<section class="card"><h2>Tagespläne</h2><p class="note-line">Nicht an Wochentage gebunden: An Gym- und Basketball-Tagen einen Trainingstag wählen, sonst einen Ruhetag. Gerichte derselben Mahlzeit lassen sich tauschen.</p>
+    <div class="dplans">${DAYPLANS.map(([k, n, ids]) => { const t = dayPlanSum(ids); return `<div class="dplan"><div class="dplan-h"><b>${n}</b><span class="num">${t.kcal.toLocaleString("de-DE")} kcal · ${t.p} g P</span></div><p class="note-line">${ids.map(i => esc(FOOD_BY[i][1])).join(" · ")}</p><button class="btn ghost sm" data-act="food-plan" data-v="${k}">Heute so essen</button></div>`; }).join("")}</div></section>`;
+  h += `<section class="card"><h2>Rezepte</h2><p class="note-line">Zutaten antippen öffnet das Produkt bei Knuspr.</p>${FOOD.map(([g, l]) => `<div class="fgrp"><span class="next-k">${g}</span>${l.map(([k, n, kc, pr]) => { const r = RECIPES[k]; if (!r) return ""; const c = (today.m || {})[k] || 0;
+      return `<details class="rec"><summary><span><b>${k} ${esc(n)}</b><small class="num">${kc} kcal · ${pr} g P · ${r.f} g F · ${r.kh} g KH · ${esc(r.t)}</small></span></summary>
+        <ul class="ing">${r.z.map(([q, id]) => `<li>${q ? `<span class="num">${esc(q)}</span> ` : ""}${ingLink(id)}</li>`).join("")}</ul><p>${esc(r.s)}</p>
+        <button class="btn ghost sm" data-act="food" data-v="${k}">${c ? `Heute ${c}× gegessen · noch mal` : "Heute gegessen"}</button></details>`; }).join("")}</div>`).join("")}</section>`;
+  const nDone = SHOP.reduce((a, [, l]) => a + l.filter(([, id]) => shop[id]).length, 0), nAll = SHOP.reduce((a, [, l]) => a + l.length, 0);
+  h += `<section class="card"><div class="cal-h"><h2>Einkaufsliste · 1 Woche</h2><span class="note-line num">${nDone}/${nAll}</span></div>
+    <p class="note-line">Abhaken, was im Korb ist. Produktnamen öffnen Knuspr, bei Gemüse und Vorrat die Suche. Preise und Verfügbarkeit bitte dort prüfen.</p>
+    ${SHOP.map(([g, l]) => `<div class="fgrp"><span class="next-k">${g}</span><ul class="shop">${l.map(([q, id]) => `<li class="${shop[id] ? "on" : ""}"><button class="chk" data-act="shop" data-v="${id}" aria-pressed="${!!shop[id]}" aria-label="${esc(ING[id][0])} abhaken"></button><span>${ingLink(id)}${q ? ` <small class="num">${esc(q)}</small>` : ""}</span></li>`).join("")}</ul></div>`).join("")}
+    ${nDone ? `<button class="link" data-act="shop-reset">Liste zurücksetzen</button>` : ""}</section>`;
+  return h;
+}
+
 /* Kalorienziel je Tag: Definition laut Plan 2.600 im Schnitt, Trainingstag etwas mehr als Ruhetag */
-function foodKcal(trainDay) { const base = { cut: 2600, recomp: 3200, bulk: 3450 }[goalOf()] || 2600; return base + (trainDay ? 75 : -200); }
+function foodKcal(trainDay) { const base = { cut: 2600, recomp: 3000, bulk: 3250 }[goalOf()] || 2600; return base + (trainDay ? 75 : -200); }
 function foodSum(d) {
   const f = (S.data.food || {})[d]; let kcal = 0, p = 0, n = 0; const names = [];
   if (f) {
@@ -2402,6 +2530,7 @@ function foodHTML() {
       `<div class="row frow"><input id="food-kcal" inputmode="numeric" placeholder="kcal" aria-label="Eigene Mahlzeit: kcal"><input id="food-p" inputmode="numeric" placeholder="Protein g" aria-label="Eigene Mahlzeit: Protein in Gramm"><button class="btn ghost sm" data-act="food-add">+ Eigenes</button>${(f.x || []).length ? `<button class="link" data-act="food-undo">Letztes Eigenes entfernen</button>` : ""}</div>
       <p class="note-line">Antippen zählt ein Gericht, zweimal antippen zählt es doppelt, ein drittes Mal entfernt es. Werte aus deinem Ernährungsplan.</p>${sum.n ? `<button class="link" data-act="food-toggle">Fertig</button>` : ""}`
       : `${sum.n ? `<p class="note-line">${esc(sum.names.join(" · "))}</p>` : ""}<button class="btn ghost sm" data-act="food-toggle">${sum.n ? "Bearbeiten" : "Mahlzeit erfassen"}</button>`}
+    <button class="link" data-act="food-page" data-v="1">Rezepte, Tagespläne & Einkaufsliste ›</button>
   </section>`;
 }
 /* ---------- Körpergewicht: Trend für Definition, Rekomposition oder Lean Bulk ---------- */
@@ -2620,7 +2749,7 @@ document.addEventListener("click", ev => {
   const act = b.dataset.act, v = b.dataset.v;
   unlockAudio();
   switch (act) {
-    case "tab": if (S.tab === v) { window.scrollTo({ top: 0, behavior: "smooth" }); return; } S.tab = v; S.confirm = null; withTransition(() => { render(); window.scrollTo(0, 0); }); return;
+    case "tab": if (S.foodPage) { S.foodPage = false; if (S.tab === v) { withTransition(() => { render(); window.scrollTo(0, 0); }); return; } } if (S.tab === v) { window.scrollTo({ top: 0, behavior: "smooth" }); return; } S.tab = v; S.confirm = null; withTransition(() => { render(); window.scrollTo(0, 0); }); return;
     case "sync-pill": syncFromTap(true); if (!CFG.googleClientId || !linked()) { S.tab = "plan"; render(); window.scrollTo(0, 0); } return;
     case "connect": case "sync-now": syncFromTap(true); return;
     case "unlink-yes":
@@ -2702,6 +2831,15 @@ document.addEventListener("click", ev => {
       S.data.food = Object.assign({}, S.data.food, { [d]: cur }); commit(); render(); toast("Hinzugefügt"); syncFromTap(false); return;
     }
     case "food-toggle": S.foodOpen = !S.foodOpen; render(); return;
+    case "food-page": S.foodPage = !!v; withTransition(() => { render(); window.scrollTo(0, 0); }); return;
+    case "food-plan": {
+      const pl = DAYPLANS.find(x => x[0] === v); if (!pl) return;
+      const d = todayISO(), cur = Object.assign({ m: {}, x: [] }, clone((S.data.food || {})[d] || {}));
+      cur.m = {}; for (const k of pl[2]) cur.m[k] = (cur.m[k] || 0) + 1; cur.at = Date.now();
+      S.data.food = Object.assign({}, S.data.food, { [d]: cur }); commit(); haptic(8); render(); toast(pl[1] + " für heute erfasst"); syncFromTap(false); return;
+    }
+    case "shop": { const sh = LS.get("shop") || {}; if (sh[v]) delete sh[v]; else sh[v] = 1; LS.set("shop", sh); haptic(6); render(); return; }
+    case "shop-reset": LS.del("shop"); render(); toast("Einkaufsliste zurückgesetzt"); return;
     case "food-undo": {
       const d = todayISO(), cur = Object.assign({ m: {}, x: [] }, clone((S.data.food || {})[d] || {}));
       if (cur.x && cur.x.length) cur.x.pop(); cur.at = Date.now();
