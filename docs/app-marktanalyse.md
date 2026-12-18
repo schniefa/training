@@ -25,7 +25,7 @@ Stand: 18.12.2026. Verglichen wurden die verbreiteten Trainings-Tracker Hevy, St
 
 **Ergebnis:** GymBuddy war schon sehr vollständig, bei Progression, Erholung und Garmin sogar weiter als die meisten Apps. Gefehlt haben vier Dinge, die alle großen Apps haben und die für deinen Plan wichtig sind:
 1. **Übung tauschen** mit vorgeschlagenen Alternativen, wenn ein Gerät besetzt ist oder etwas zwickt.
-2. **Körpergewicht** mit Trend. Ohne das lässt sich ein Lean Bulk nicht steuern.
+2. **Körpergewicht** mit Trend. Ohne das lassen sich Definition oder Aufbau nicht steuern.
 3. **Zusammenfassung** direkt nach dem Training.
 4. **Mehr als 3 Trainingstage** für den Ober-/Unterkörper-Split.
 
@@ -34,7 +34,7 @@ Stand: 18.12.2026. Verglichen wurden die verbreiteten Trainings-Tracker Hevy, St
 2. **⇄ Tauschen** in jeder Übungskarte: Alternativen mit „Zuletzt …“-Wert und Anleitung. **Heute** gilt nur für dieses Training, **Im Plan** ersetzt die Übung dauerhaft. Die App erkennt Übungen aus dem alten Plan am Namen, zum Beispiel Schulterdrücken KH sitzend mit deinen 20 kg × 8 vom 10.12. Alternativen und Kurzhinweise lassen sich im Plan-Editor bearbeiten.
 3. **Ausführungshinweis** bei wichtigen Übungen direkt unter dem Namen, zum Beispiel Dips nur bis parallel oder Myo-Reps beim letzten Seitheben-Satz.
 4. **Zusammenfassung nach dem Speichern:** Minuten, Sätze, Volumen mit Prozentvergleich zum letzten gleichen Tag und neue Rekorde.
-5. **Körpergewicht** unter *Analyse*: Eintrag pro Tag, Wochenmittel, Veränderung in % pro Woche, Ziel wählbar (Lean Bulk 0,25–0,5 %, Rekomposition ±0,15 %, Definition −0,3 bis −0,7 %). Dazu ein konkreter Kalorientipp und eine Kurve. Synchronisiert über Drive und erscheint als eigenes Blatt in der Google-Tabelle.
+5. **Körpergewicht** unter *Analyse*: Eintrag pro Tag, Wochenmittel, Veränderung in % pro Woche, Ziel wählbar (Definition −0,4 bis −0,75 % als Standard, Rekomposition ±0,15 %, Lean Bulk +0,25 bis +0,5 %). Dazu ein konkreter Kalorientipp und eine Kurve. Synchronisiert über Drive und erscheint als eigenes Blatt in der Google-Tabelle.
 6. **Erinnerung und Pausenfenster** auf den Wechsel von Ober- und Unterkörper angepasst: ideal nach 1 Tag, spätestens nach 2 Tagen.
 7. **Wochenziel** „x von 4 Einheiten“ in der Blockübersicht.
 8. Feedback-Abfrage und Satzanpassung beziehen sich nur noch auf Einheiten des neuen Plans.

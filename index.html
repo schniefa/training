@@ -385,7 +385,7 @@ const NDAYS = DAY_KEYS.length, WEEK_GOAL = NDAYS; /* Ziel: jeder Tag einmal pro 
 const MX = "https://modusx.de/fitness-uebungen/";
 /* Anleitung für Übungen ohne festen Link: Suche auf modusx.de */
 const GUIDE = n => "https://www.google.com/search?q=" + encodeURIComponent("modusx " + n);
-/* Plan v5: 4 Tage Oberkörper/Unterkörper für Kraft und Muskelaufbau (Lean Bulk).
+/* Plan v5: 4 Tage Oberkörper/Unterkörper für Kraft und Muskelaufbau (erste Phase: Definition).
    Bestehende IDs bleiben bei gleicher Übung, damit der Verlauf erhalten bleibt. alts = Alternativen zum Tauschen, cue = Ausführungshinweis. */
 const DEFAULT_PLAN = {
   A: { title: "Oberkörper Kraft", focus: "Brust, Rücken & Schultern schwer", ex: [
@@ -1936,9 +1936,9 @@ function summaryHTML() {
     ${m.dvol != null ? `<p class="note-line">Volumen im Vergleich zum letzten Mal an Tag ${m.day}.</p>` : ""}
     <div class="row"><button class="link" id="sum-close" data-act="sum-close">Schließen</button></div></section>`;
 }
-/* ---------- Körpergewicht: Trend für Lean Bulk, Rekomposition oder Definition ---------- */
-const GOALS = { bulk: { name: "Lean Bulk", lo: 0.25, hi: 0.5 }, recomp: { name: "Rekomposition", lo: -0.15, hi: 0.15 }, cut: { name: "Definition", lo: -0.7, hi: -0.3 } };
-const goalOf = () => GOALS[S.settings.goal] ? S.settings.goal : "bulk";
+/* ---------- Körpergewicht: Trend für Definition, Rekomposition oder Lean Bulk ---------- */
+const GOALS = { cut: { name: "Definition", lo: -0.75, hi: -0.4 }, recomp: { name: "Rekomposition", lo: -0.15, hi: 0.15 }, bulk: { name: "Lean Bulk", lo: 0.25, hi: 0.5 } };
+const goalOf = () => GOALS[S.settings.goal] ? S.settings.goal : "cut";
 function bodyList() { return Object.entries(S.data.body || {}).filter(([, x]) => x && x.kg > 0).map(([date, x]) => ({ date, v: x.kg })).sort((a, b) => a.date.localeCompare(b.date)); }
 /* Mittel der Einträge der 7 Tage bis einschließlich toIso */
 function bodyAvg(list, toIso) {

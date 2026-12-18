@@ -4,7 +4,8 @@ Stand: 18.12.2026. Ab sofort in GymBuddy als **Plan v5** hinterlegt. Der alte 3-
 
 ## Ziel und Rahmen
 - **Ziel:** mehr Kraft und sichtbar mehr Muskelmasse. Breite Schultern, dicker Rücken, volle Brust, starke Beine. Der Look von Chris Hemsworth (Thor) und Alan Ritchson (Reacher) entsteht vor allem durch Masse an Schultern, Rücken und Brust bei niedrigem Körperfett. Deshalb liegt der Schwerpunkt beim Oberkörper auf Schultern und Rücken.
-- **Phase:** Lean Bulk. Du nimmst 0,25–0,5 % Körpergewicht pro Woche zu, also etwa +200–300 kcal über dem Erhaltungsbedarf. GymBuddy zeigt dir unter *Analyse → Körpergewicht*, ob du im Ziel liegst.
+- **Phase:** Definition. Bei 105 kg und 187 cm bringt ein moderates Defizit (ca. 2.600 kcal) zuerst die Definition. Bei deinem Trainingsstand baust du dabei weiter Muskeln und Kraft auf. Ziel sind −0,4 bis −0,75 % Körpergewicht pro Woche, also etwa 0,5–0,7 kg. Unter *Analyse → Körpergewicht* zeigt GymBuddy, ob du im Ziel liegst. Bei etwa 90–95 kg und sichtbaren Bauchmuskeln folgt der Lean Bulk.
+- **Im Defizit gilt:** Die schweren Sätze bleiben schwer, Gewicht nie für mehr Wiederholungen opfern. Gehen die Grundübungen zwei Wochen in Folge zurück, isst du 150–200 kcal mehr.
 - **Split:** 4 Tage, Oberkörper und Unterkörper im Wechsel. Jede Muskelgruppe wird 2× pro Woche trainiert, mit 10–16 harten Sätzen pro Woche.
 - **Beispielwoche:** Mo A · Di B · Mi Basketball · Do C · Fr oder Sa D · Wochenende MTB, wenn du Lust hast. Die Tage laufen immer der Reihe nach A → B → C → D, unabhängig vom Wochentag. Zwischen zwei Einheiten reicht ein Tag Pause.
 - **Basketball und MTB** halten die Ausdauer hoch (Hemsworth-Hybrid). Nach einem schweren Beintag (B) am Mittwoch Basketball ist in Ordnung. Die Erholungsanzeige in GymBuddy rechnet deine Garmin-Aktivitäten mit ein.
@@ -103,4 +104,4 @@ Mit dem Wechsel auf diesen Plan hat GymBuddy einen neuen Block gestartet. Dein n
 ## Regeln
 - Bei Schmerz (nicht Muskelbrennen) tauschst du die Übung über **⇄ Tauschen** gegen eine Alternative.
 - Stagniert die Kraft zwei Wochen lang, prüfst du zuerst Schlaf und Kalorien und reduzierst dann zusätzlichen Sport.
-- 7–9 h Schlaf. Protein 1,8–2,2 g pro kg Körpergewicht. Kreatin 3–5 g täglich.
+- 7–9 h Schlaf. Protein ca. 190 g pro Tag. Kreatin 3–5 g täglich. Details im Ernährungsplan.
