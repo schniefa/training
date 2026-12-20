@@ -17,7 +17,7 @@ Stand: 18.12.2026. In GymBuddy als **Plan v6** hinterlegt: ein rollierender 3-Ta
 5. **Block:** 6 Runden. Runden 1–5 sind Aufbau, Runde 6 ist Deload. Bei 3 Einheiten pro Woche sind das etwa 6 Wochen.
 
 ## Die drei Tage
-Schreibweise: Sätze × Wiederholungen. Supersatz bedeutet: beide Übungen direkt nacheinander, Pause erst nach der zweiten. Jede Übung hat Alternativen, die du in der App über **⇄ Tauschen** wählst, nur für heute oder dauerhaft im Plan.
+Schreibweise: Sätze × Wiederholungen. Supersatz bedeutet: beide Übungen direkt nacheinander, Pause erst nach der zweiten. Sind nicht beide Geräte frei, machst du die Übungen einzeln nacheinander, jede mit eigener Pause (in der App: „Heute einzeln“). Jede Übung hat Alternativen, die du in der App über **⇄ Tauschen** wählst, nur für heute oder dauerhaft im Plan.
 
 ### Tag A – Ganzkörper Kraft (22 Sätze, ca. 70 min)
 | # | Übung | Sätze × Wdh. | Pause | RIR |

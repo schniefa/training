@@ -1763,7 +1763,16 @@ function draftList() {
     if (!e) return null;
     if (!D.ex[id]) D.ex[id] = freshExState(e, D.week);
     return e;
-  }).filter(Boolean);
+  }).filter(Boolean).map((e, k, all) => splitEx(e, all[k + 1]));
+}
+/* Supersatz nur für dieses Training auflösen (z. B. wenn nicht beide Geräte frei sind).
+   Die Übung bekommt dann eine eigene Pause, als Richtwert die der Partnerübung. Der Plan bleibt unverändert. */
+function splitEx(e, nx) {
+  const sp = S.draft && S.draft.split;
+  if (!e.ss || !sp || !sp[e.swapFor || e.id]) return e;
+  return Object.assign({}, e, { ss: false, split: true, partner: nx ? nx.name : "",
+    rest: nx && nx.rest > 0 ? nx.rest : 60, restMax: nx && nx.restMax > 0 ? Math.max(nx.restMax, nx.rest) : 90,
+    cue: e.cue ? e.cue.replace(/^Supersatz mit [^.]*\.\s*/, "") : e.cue });
 }
 function touch() { if (!S.draft) return; S.draft.updatedAt = Date.now(); LS.set("draft", S.draft); }
 function discardDraft() { S.draft = null; LS.del("draft"); }
@@ -2015,7 +2024,9 @@ function cardInner(e, label) {
   const target = (e.extra && !e.swapFor) ? `Spontan · Pause ${fmtRest(e.rest, e.restMax)}` : `${e.sets} × ${e.min}–${e.max} · Pause ${fmtRest(e.rest, e.restMax)}${e.swapFor ? ` · statt ${esc((findPlanEx(e.swapFor) || {}).name || "")}` : ""}`;
   let h = `<div class="ex-h"><button class="grip" data-grip="${e.id}" aria-label="${esc(e.name)} verschieben">${GRIP}</button><span class="ex-n">${esc(label || "")}</span><div class="ex-t"><h3>${exTitle(e)}</h3><p class="ex-target">${target}</p>${e.cue ? `<p class="ex-cue">${esc(e.cue)}</p>` : ""}</div>${demoThumb(e)}<span class="ex-count num">${done}/${st.sets.length}</span></div>${S.demoOpen === e.id ? demoHTML(e) : ""}`;
   h += `<div class="ex-last">${ent ? `<span class="num">${fmtDate(ent.s.date)}: ${esc(setsStr(ent.e.sets, e))}</span>` : ""}<span class="pill ${rec.up ? "up" : ""}">${esc(rec.text)}</span></div>`;
-  if (e.ss) h += `<div class="ss-note">Supersatz: nach jedem Satz direkt zur nächsten Übung.</div>`;
+  if (e.ss) { const l = draftList(), nx = l[l.findIndex(x => x.id === e.id) + 1];
+    h += `<div class="ss-note">Supersatz${nx ? ` mit ${esc(nx.name)}` : ""}: nach jedem Satz direkt zur nächsten Übung. <button class="link" data-act="ss-split" data-v="1">Heute einzeln</button></div>`; }
+  else if (e.split) h += `<div class="ss-note">Heute einzeln statt Supersatz${e.partner ? ` mit ${esc(e.partner)}` : ""}, mit eigener Pause. <button class="link" data-act="ss-split" data-v="0">Wieder als Supersatz</button></div>`;
   h += `<div class="sets"><div class="set-head"><span></span><span>${e.bw ? "Zusatz kg" : "kg"}</span><span>Wdh.</span><span></span></div>`;
   let lastDone = -1; st.sets.forEach((x, i) => { if (x.done) lastDone = i; });
   st.sets.forEach((s, i) => {
@@ -2979,6 +2990,13 @@ document.addEventListener("click", ev => {
     }
   } else if (act === "rir") { const n = Number(v); if (!s) return; s.rir = s.rir === n ? null : n; st.rir = s.rir; rirAdapt(e, st, i); }
   else if (act === "swap-open") { S.swapOpen = S.swapOpen === id ? null : id; }
+  else if (act === "ss-split") {
+    const D = S.draft, key = e.swapFor || id;
+    D.split = Object.assign({}, D.split);
+    if (v === "1") D.split[key] = 1; else delete D.split[key];
+    touch(); const y = window.scrollY; render(); window.scrollTo(0, y);
+    toast(v === "1" ? `${e.name} heute einzeln, mit eigener Pause` : `${e.name} wieder als Supersatz`); return;
+  }
   else if (act === "demo") { S.demoOpen = S.demoOpen === id ? null : id; }
   else if (act === "swap-today" || act === "swap-plan") { swapExercise(e, v, act === "swap-plan"); return; }
   else if (act === "addset") { const l = st.sets[st.sets.length - 1]; st.sets.push({ kg: l ? l.kg : null, reps: null, done: false, kgSet: false }); }
