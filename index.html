@@ -164,6 +164,7 @@ main .wrap { padding-block: 16px calc(40px + env(safe-area-inset-bottom, 0px)); 
 .exlink { text-decoration: none; }
 .exlink span { font-size: 15px; color: var(--accent); margin-left: 2px; }
 .ex-target { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.ex-target .rir-t { color: var(--fg); font-weight: 600; white-space: nowrap; }
 .ex-count { font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--muted); }
 .ex.complete .ex-count { color: var(--good); }
 .ex-last { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 14px; color: var(--muted); }
@@ -661,36 +662,36 @@ function demoHTML(e) {
    Bestehende IDs bleiben bei gleicher Übung, damit der Verlauf erhalten bleibt. alts = Alternativen zum Tauschen, cue = Ausführungshinweis. */
 const DEFAULT_PLAN = {
   A: { title: "Ganzkörper Kraft", focus: "Kniebeuge, Bank & Rudern schwer", ex: [
-    { id: "e1", name: "Kniebeuge Langhantel", sets: 3, min: 5, max: 7, rest: 150, restMax: 180, step: 2.5, link: GUIDE("Kniebeuge Langhantel"), alts: ["Hackenschmidt-Kniebeuge (Hack Squat)", "Frontkniebeuge"], cue: "RIR 2. Mindestens bis Hüfte auf Kniehöhe, Knie folgen den Zehen, Rumpf fest." },
-    { id: "a1", name: "Bankdrücken Langhantel", sets: 3, min: 5, max: 7, rest: 150, restMax: 180, step: 2.5, link: MX + "langhantel-flachbankdruecken/", alts: ["Bankdrücken Kurzhantel", "Schrägbankdrücken Langhantel 30°"], cue: "Schulterblätter zusammen, Füße fest. Kontrolliert ablassen, kurz auf der Brust, explosiv drücken." },
-    { id: "c2", name: "Rudern Maschine mit Brustauflage", sets: 3, min: 6, max: 8, rest: 120, restMax: 120, step: 5, link: GUIDE("Rudern Maschine mit Brustauflage"), alts: ["T-Bar-Rudern", "Kabelrudern einarmig sitzend"], cue: "Schwer rudern. Die Brustauflage schont den unteren Rücken am Kniebeugetag." },
-    { id: "e2", name: "Beinbeuger sitzend", sets: 2, min: 8, max: 12, rest: 75, restMax: 75, step: 5, link: GUIDE("Beinbeuger sitzend"), alts: ["Nordic Curls", "Beinbeuger liegend"], cue: "Sitzend dehnt den Beinbeuger stärker als liegend und baut mehr Muskel auf." },
-    { id: "a5", name: "Seitheben am Kabel", sets: 3, min: 12, max: 15, rest: 0, restMax: 0, step: 2.5, ss: true, link: MX + "seitheben-am-kabelzug/", alts: ["Seitheben Kurzhantel", "Seitheben Maschine"], cue: "Supersatz mit Wadenheben. Ellbogen führt, bis Schulterhöhe." },
-    { id: "e3", name: "Wadenheben stehend", sets: 2, min: 8, max: 12, rest: 60, restMax: 75, step: 5, link: GUIDE("Wadenheben stehend"), alts: ["Wadenheben an der Beinpresse", "Wadenheben Multipresse"], cue: "Unten 1–2 s in der Dehnung halten, oben voll hoch." },
-    { id: "a6", name: "SZ-Curls", sets: 2, min: 8, max: 12, rest: 0, restMax: 0, step: 2, ss: true, link: MX + "sz-curls/", alts: ["Langhantel-Curls", "Schrägbank-Curls Kurzhantel"] },
-    { id: "a7", name: "French Press SZ-Stange Schrägbank", sets: 2, min: 8, max: 12, rest: 75, restMax: 75, step: 2, link: MX + "french-press/french-press-mit-der-sz-stange/", alts: ["Enges Bankdrücken", "Skullcrusher Kurzhantel"] },
-    { id: "a8", name: "Hängendes Beinheben", sets: 2, min: 10, max: 15, rest: 60, restMax: 60, step: 2.5, bw: true, link: MX + "beinheben-haengend/", alts: ["Beinheben am Dip-Barren", "Kabel-Crunch kniend"], cue: "Becken einrollen, nicht schwingen. Zu leicht? Knie gestreckt oder Kurzhantel zwischen die Füße." }
+    { id: "e1", name: "Kniebeuge Langhantel", sets: 3, min: 5, max: 7, rir: "2", rest: 150, restMax: 180, step: 2.5, link: GUIDE("Kniebeuge Langhantel"), alts: ["Hackenschmidt-Kniebeuge (Hack Squat)", "Frontkniebeuge"], cue: "Mindestens bis Hüfte auf Kniehöhe, Knie folgen den Zehen, Rumpf fest." },
+    { id: "a1", name: "Bankdrücken Langhantel", sets: 3, min: 5, max: 7, rir: "1–2", rest: 150, restMax: 180, step: 2.5, link: MX + "langhantel-flachbankdruecken/", alts: ["Bankdrücken Kurzhantel", "Schrägbankdrücken Langhantel 30°"], cue: "Schulterblätter zusammen, Füße fest. Kontrolliert ablassen, kurz auf der Brust, explosiv drücken." },
+    { id: "c2", name: "Rudern Maschine mit Brustauflage", sets: 3, min: 6, max: 8, rir: "1–2", rest: 120, restMax: 120, step: 5, link: GUIDE("Rudern Maschine mit Brustauflage"), alts: ["T-Bar-Rudern", "Kabelrudern einarmig sitzend"], cue: "Schwer rudern. Die Brustauflage schont den unteren Rücken am Kniebeugetag." },
+    { id: "e2", name: "Beinbeuger sitzend", sets: 2, min: 8, max: 12, rir: "0–1", rest: 75, restMax: 75, step: 5, link: GUIDE("Beinbeuger sitzend"), alts: ["Nordic Curls", "Beinbeuger liegend"], cue: "Sitzend dehnt den Beinbeuger stärker als liegend und baut mehr Muskel auf." },
+    { id: "a5", name: "Seitheben am Kabel", sets: 3, min: 12, max: 15, rir: "0–1", rest: 0, restMax: 0, step: 2.5, ss: true, link: MX + "seitheben-am-kabelzug/", alts: ["Seitheben Kurzhantel", "Seitheben Maschine"], cue: "Supersatz mit Wadenheben. Ellbogen führt, bis Schulterhöhe." },
+    { id: "e3", name: "Wadenheben stehend", sets: 2, min: 8, max: 12, rir: "0–1", rest: 60, restMax: 75, step: 5, link: GUIDE("Wadenheben stehend"), alts: ["Wadenheben an der Beinpresse", "Wadenheben Multipresse"], cue: "Unten 1–2 s in der Dehnung halten, oben voll hoch." },
+    { id: "a6", name: "SZ-Curls", sets: 2, min: 8, max: 12, rir: "0–1", rest: 0, restMax: 0, step: 2, ss: true, link: MX + "sz-curls/", alts: ["Langhantel-Curls", "Schrägbank-Curls Kurzhantel"] },
+    { id: "a7", name: "French Press SZ-Stange Schrägbank", sets: 2, min: 8, max: 12, rir: "0–1", rest: 75, restMax: 75, step: 2, link: MX + "french-press/french-press-mit-der-sz-stange/", alts: ["Enges Bankdrücken", "Skullcrusher Kurzhantel"] },
+    { id: "a8", name: "Hängendes Beinheben", sets: 2, min: 10, max: 15, rir: "1", rest: 60, restMax: 60, step: 2.5, bw: true, link: MX + "beinheben-haengend/", alts: ["Beinheben am Dip-Barren", "Kabel-Crunch kniend"], cue: "Becken einrollen, nicht schwingen. Zu leicht? Knie gestreckt oder Kurzhantel zwischen die Füße." }
   ] },
   B: { title: "Oberkörper", focus: "Schultern, Rücken & obere Brust", ex: [
-    { id: "a10", name: "Military Press Langhantel stehend", sets: 3, min: 6, max: 8, rest: 150, restMax: 150, step: 2.5, link: GUIDE("Military Press Langhantel stehend"), alts: ["Schulterdrücken Kurzhantel sitzend", "Schulterdrückmaschine"], cue: "Po und Bauch fest, kein Hohlkreuz. Kopf nach dem Vorbeiführen der Stange nach vorn." },
-    { id: "b1", name: "Latzug breiter Obergriff", sets: 3, min: 6, max: 10, rest: 120, restMax: 120, step: 5, link: MX + "latziehen-zur-brust/latzug-breit-zur-brust/", alts: ["Klimmzüge (Zusatzgewicht)", "Latzug neutraler Griff"], cue: "Brust raus, Ellbogen Richtung Hüfte ziehen, oben voll strecken." },
-    { id: "a3", name: "Schrägbankdrücken Kurzhantel 30°", sets: 3, min: 8, max: 12, rest: 105, restMax: 105, step: 2, link: MX + "kurzhantel-schraegbankdruecken/", alts: ["Schrägbankdrücken Multipresse", "Schrägbankpresse Maschine"] },
-    { id: "a2", name: "Langhantelrudern vorgebeugt", sets: 3, min: 8, max: 10, rest: 120, restMax: 120, step: 2.5, link: MX + "langhantelrudern/", alts: ["T-Bar-Rudern", "Kabelrudern einarmig sitzend"], cue: "RIR 2. Oberkörper ca. 45°, Rücken neutral, Stange zum Bauchnabel." },
-    { id: "b6", name: "Seitheben Kurzhantel", sets: 3, min: 12, max: 20, rest: 0, restMax: 0, step: 1, ss: true, link: MX + "kurzhantel-seitheben/kurzhantel-seitheben-im-stehen/", alts: ["Seitheben Maschine", "Seitheben sitzend Kurzhantel"], cue: "Supersatz mit Reverse Butterfly. Letzter Satz als Myo-Reps: 5 Atemzüge Pause, 3–5 Wdh., wiederholen bis keine 3 mehr gehen." },
-    { id: "b5", name: "Reverse Butterfly Maschine", sets: 3, min: 15, max: 20, rest: 60, restMax: 75, step: 5, link: MX + "butterfly-reverse-am-geraet/", alts: ["Reverse Flys Kurzhantel vorgebeugt", "Face Pulls am Seil"] },
-    { id: "c7a", name: "Bayesian Curls", sets: 2, min: 10, max: 15, rest: 0, restMax: 0, step: 2.5, ss: true, link: MX + "cable-curls/cable-curl-mit-einem-arm-am-tiefen-block/", alts: ["Hammercurls", "Schrägbank-Curls Kurzhantel"] },
-    { id: "b8", name: "Trizepsstrecken über Kopf am Kabel", sets: 2, min: 10, max: 15, rest: 60, restMax: 60, step: 2.5, link: MX + "trizepsdruecken-kabelzug/trizepsdruecken-ueber-kopf-am-kabelzug/", alts: ["Trizepsdrücken Kabel mit Seil", "French Press Kurzhantel"] },
-    { id: "c8", name: "Ab-Wheel-Rollout", sets: 2, min: 8, max: 12, rest: 60, restMax: 60, step: 0, bw: true, link: MX + "bauchroller-uebung/bauchrolle-mit-dem-wheel-roller/", alts: ["Plank mit Zusatzgewicht", "Hängendes Beinheben"], cue: "Bauch fest, kein Hohlkreuz. Nur so weit rollen, wie der Rücken gerade bleibt." }
+    { id: "a10", name: "Military Press Langhantel stehend", sets: 3, min: 6, max: 8, rir: "1–2", rest: 150, restMax: 150, step: 2.5, link: GUIDE("Military Press Langhantel stehend"), alts: ["Schulterdrücken Kurzhantel sitzend", "Schulterdrückmaschine"], cue: "Po und Bauch fest, kein Hohlkreuz. Kopf nach dem Vorbeiführen der Stange nach vorn." },
+    { id: "b1", name: "Latzug breiter Obergriff", sets: 3, min: 6, max: 10, rir: "1–2", rest: 120, restMax: 120, step: 5, link: MX + "latziehen-zur-brust/latzug-breit-zur-brust/", alts: ["Klimmzüge (Zusatzgewicht)", "Latzug neutraler Griff"], cue: "Brust raus, Ellbogen Richtung Hüfte ziehen, oben voll strecken." },
+    { id: "a3", name: "Schrägbankdrücken Kurzhantel 30°", sets: 3, min: 8, max: 12, rir: "1", rest: 105, restMax: 105, step: 2, link: MX + "kurzhantel-schraegbankdruecken/", alts: ["Schrägbankdrücken Multipresse", "Schrägbankpresse Maschine"] },
+    { id: "a2", name: "Langhantelrudern vorgebeugt", sets: 3, min: 8, max: 10, rir: "2", rest: 120, restMax: 120, step: 2.5, link: MX + "langhantelrudern/", alts: ["T-Bar-Rudern", "Kabelrudern einarmig sitzend"], cue: "Oberkörper ca. 45°, Rücken neutral, Stange zum Bauchnabel." },
+    { id: "b6", name: "Seitheben Kurzhantel", sets: 3, min: 12, max: 20, rir: "0–1", rest: 0, restMax: 0, step: 1, ss: true, link: MX + "kurzhantel-seitheben/kurzhantel-seitheben-im-stehen/", alts: ["Seitheben Maschine", "Seitheben sitzend Kurzhantel"], cue: "Supersatz mit Reverse Butterfly. Letzter Satz als Myo-Reps: 5 Atemzüge Pause, 3–5 Wdh., wiederholen bis keine 3 mehr gehen." },
+    { id: "b5", name: "Reverse Butterfly Maschine", sets: 3, min: 15, max: 20, rir: "0–1", rest: 60, restMax: 75, step: 5, link: MX + "butterfly-reverse-am-geraet/", alts: ["Reverse Flys Kurzhantel vorgebeugt", "Face Pulls am Seil"] },
+    { id: "c7a", name: "Bayesian Curls", sets: 2, min: 10, max: 15, rir: "0–1", rest: 0, restMax: 0, step: 2.5, ss: true, link: MX + "cable-curls/cable-curl-mit-einem-arm-am-tiefen-block/", alts: ["Hammercurls", "Schrägbank-Curls Kurzhantel"] },
+    { id: "b8", name: "Trizepsstrecken über Kopf am Kabel", sets: 2, min: 10, max: 15, rir: "0–1", rest: 60, restMax: 60, step: 2.5, link: MX + "trizepsdruecken-kabelzug/trizepsdruecken-ueber-kopf-am-kabelzug/", alts: ["Trizepsdrücken Kabel mit Seil", "French Press Kurzhantel"] },
+    { id: "c8", name: "Ab-Wheel-Rollout", sets: 2, min: 8, max: 12, rir: "1", rest: 60, restMax: 60, step: 0, bw: true, link: MX + "bauchroller-uebung/bauchrolle-mit-dem-wheel-roller/", alts: ["Plank mit Zusatzgewicht", "Hängendes Beinheben"], cue: "Bauch fest, kein Hohlkreuz. Nur so weit rollen, wie der Rücken gerade bleibt." }
   ] },
   C: { title: "Ganzkörper Hypertrophie", focus: "Hüfte, Beine, Lat & Schultern", ex: [
-    { id: "c9", name: "Rumänisches Kreuzheben Langhantel", sets: 3, min: 6, max: 8, rest: 120, restMax: 150, step: 2.5, link: MX + "gestrecktes-kreuzheben/", alts: ["Kreuzheben konventionell", "Rumänisches Kreuzheben Kurzhantel"], cue: "RIR 2. Hüfte nach hinten schieben, Stange nah am Bein, bis Dehnung im Beinbeuger." },
-    { id: "g1", name: "Beinpresse", sets: 3, min: 8, max: 12, rest: 105, restMax: 105, step: 5, link: GUIDE("Beinpresse"), alts: ["Bulgarian Split Squats Kurzhantel (je Bein)", "Hackenschmidt-Kniebeuge (Hack Squat)"], cue: "Füße schulterbreit, tief runter ohne dass das Becken abkippt." },
-    { id: "b4", name: "Dips", sets: 3, min: 8, max: 12, rest: 90, restMax: 90, step: 2.5, bw: true, link: MX + "trizeps-dips/dips-fuer-den-trizeps-haengend-an-der-dipmaschine/", alts: ["Brustpresse Maschine", "Bankdrücken Kurzhantel"], cue: "Nur bis die Oberarme etwa parallel zum Boden sind." },
-    { id: "f1", name: "Latzug eng, neutraler Griff", sets: 3, min: 10, max: 12, rest: 90, restMax: 90, step: 5, link: GUIDE("Latzug eng, neutraler Griff"), alts: ["Überzüge am Kabel", "Klimmzüge neutraler Griff"] },
-    { id: "h1", name: "Seitheben Maschine", sets: 3, min: 12, max: 20, rest: 0, restMax: 0, step: 2.5, ss: true, link: GUIDE("Seitheben Maschine"), alts: ["Seitheben am Kabel", "Seitheben sitzend Kurzhantel"], cue: "Supersatz mit Face Pulls. Langsam ablassen, oben nicht abfälschen." },
-    { id: "h2", name: "Face Pulls am Seil", sets: 2, min: 15, max: 20, rest: 60, restMax: 75, step: 2.5, link: GUIDE("Face Pulls am Seil"), alts: ["Reverse Butterfly Maschine", "Reverse Flys Kurzhantel vorgebeugt"], cue: "Seil zur Stirn ziehen, Ellbogen hoch, Daumen nach hinten drehen." },
-    { id: "g3", name: "Beinstrecker", sets: 2, min: 12, max: 15, rest: 60, restMax: 60, step: 5, link: GUIDE("Beinstrecker Maschine"), alts: ["Sissy Squats", "Ausfallschritte gehend Kurzhantel"], cue: "Lehne nach hinten stellen: In gedehnter Hüfte wächst der vordere Oberschenkel mehr." },
-    { id: "b9", name: "Kabel-Crunch kniend", sets: 2, min: 10, max: 15, rest: 60, restMax: 60, step: 5, link: MX + "cable-crunches/crunch-kniend-am-seil/", alts: ["Crunch-Maschine", "Ab-Wheel-Rollout"] }
+    { id: "c9", name: "Rumänisches Kreuzheben Langhantel", sets: 3, min: 6, max: 8, rir: "2", rest: 120, restMax: 150, step: 2.5, link: MX + "gestrecktes-kreuzheben/", alts: ["Kreuzheben konventionell", "Rumänisches Kreuzheben Kurzhantel"], cue: "Hüfte nach hinten schieben, Stange nah am Bein, bis Dehnung im Beinbeuger." },
+    { id: "g1", name: "Beinpresse", sets: 3, min: 8, max: 12, rir: "1", rest: 105, restMax: 105, step: 5, link: GUIDE("Beinpresse"), alts: ["Bulgarian Split Squats Kurzhantel (je Bein)", "Hackenschmidt-Kniebeuge (Hack Squat)"], cue: "Füße schulterbreit, tief runter ohne dass das Becken abkippt." },
+    { id: "b4", name: "Dips", sets: 3, min: 8, max: 12, rir: "1", rest: 90, restMax: 90, step: 2.5, bw: true, link: MX + "trizeps-dips/dips-fuer-den-trizeps-haengend-an-der-dipmaschine/", alts: ["Brustpresse Maschine", "Bankdrücken Kurzhantel"], cue: "Nur bis die Oberarme etwa parallel zum Boden sind." },
+    { id: "f1", name: "Latzug eng, neutraler Griff", sets: 3, min: 10, max: 12, rir: "1", rest: 90, restMax: 90, step: 5, link: GUIDE("Latzug eng, neutraler Griff"), alts: ["Überzüge am Kabel", "Klimmzüge neutraler Griff"] },
+    { id: "h1", name: "Seitheben Maschine", sets: 3, min: 12, max: 20, rir: "0–1", rest: 0, restMax: 0, step: 2.5, ss: true, link: GUIDE("Seitheben Maschine"), alts: ["Seitheben am Kabel", "Seitheben sitzend Kurzhantel"], cue: "Supersatz mit Face Pulls. Langsam ablassen, oben nicht abfälschen." },
+    { id: "h2", name: "Face Pulls am Seil", sets: 2, min: 15, max: 20, rir: "0–1", rest: 60, restMax: 75, step: 2.5, link: GUIDE("Face Pulls am Seil"), alts: ["Reverse Butterfly Maschine", "Reverse Flys Kurzhantel vorgebeugt"], cue: "Seil zur Stirn ziehen, Ellbogen hoch, Daumen nach hinten drehen." },
+    { id: "g3", name: "Beinstrecker", sets: 2, min: 12, max: 15, rir: "0–1", rest: 60, restMax: 60, step: 5, link: GUIDE("Beinstrecker Maschine"), alts: ["Sissy Squats", "Ausfallschritte gehend Kurzhantel"], cue: "Lehne nach hinten stellen: In gedehnter Hüfte wächst der vordere Oberschenkel mehr." },
+    { id: "b9", name: "Kabel-Crunch kniend", sets: 2, min: 10, max: 15, rir: "0–1", rest: 60, restMax: 60, step: 5, link: MX + "cable-crunches/crunch-kniend-am-seil/", alts: ["Crunch-Maschine", "Ab-Wheel-Rollout"] }
   ] }
 };
 /* Titel der Tage im alten 3-Tage-Plan (bis Plan v4), damit der Verlauf richtig beschriftet bleibt */
@@ -2021,8 +2022,8 @@ function cardInner(e, label) {
   const D = S.draft, st = D.ex[e.id];
   const ent = lastEntry(S.sessions, e.id, D.date, D.editingId), rec = recommend(e, ent);
   const done = st.sets.filter(s => s.done).length;
-  const target = (e.extra && !e.swapFor) ? `Spontan · Pause ${fmtRest(e.rest, e.restMax)}` : `${e.sets} × ${e.min}–${e.max} · Pause ${fmtRest(e.rest, e.restMax)}${e.swapFor ? ` · statt ${esc((findPlanEx(e.swapFor) || {}).name || "")}` : ""}`;
-  let h = `<div class="ex-h"><button class="grip" data-grip="${e.id}" aria-label="${esc(e.name)} verschieben">${GRIP}</button><span class="ex-n">${esc(label || "")}</span><div class="ex-t"><h3>${exTitle(e)}</h3><p class="ex-target">${target}</p>${e.cue ? `<p class="ex-cue">${esc(e.cue)}</p>` : ""}</div>${demoThumb(e)}<span class="ex-count num">${done}/${st.sets.length}</span></div>${S.demoOpen === e.id ? demoHTML(e) : ""}`;
+  const target = (e.extra && !e.swapFor) ? `Spontan · Pause ${fmtRest(e.rest, e.restMax)}` : `${e.sets} × ${e.min}–${e.max}${rirToday(e) ? ` · <b class="rir-t" title="Ziel: so viele Wiederholungen bleiben im Tank">RIR ${rirToday(e)}</b>` : ""} · Pause ${fmtRest(e.rest, e.restMax)}${e.swapFor ? ` · statt ${esc((findPlanEx(e.swapFor) || {}).name || "")}` : ""}`;
+  let h = `<div class="ex-h"><button class="grip" data-grip="${e.id}" aria-label="${esc(e.name)} verschieben">${GRIP}</button><span class="ex-n">${esc(label || "")}</span><div class="ex-t"><h3>${exTitle(e)}</h3><p class="ex-target">${target}</p>${e.cue ? `<p class="ex-cue">${esc(e.cue.replace(/^RIR [0-5–-]+\.\s*/, ""))}</p>` : ""}</div>${demoThumb(e)}<span class="ex-count num">${done}/${st.sets.length}</span></div>${S.demoOpen === e.id ? demoHTML(e) : ""}`;
   h += `<div class="ex-last">${ent ? `<span class="num">${fmtDate(ent.s.date)}: ${esc(setsStr(ent.e.sets, e))}</span>` : ""}<span class="pill ${rec.up ? "up" : ""}">${esc(rec.text)}</span></div>`;
   if (e.ss) { const l = draftList(), nx = l[l.findIndex(x => x.id === e.id) + 1];
     h += `<div class="ss-note">Supersatz${nx ? ` mit ${esc(nx.name)}` : ""}: nach jedem Satz direkt zur nächsten Übung. <button class="link" data-act="ss-split" data-v="1">Heute einzeln</button></div>`; }
@@ -2183,6 +2184,7 @@ function planHTML() {
         <label>Pause ab s<input id="pe-rest-${e.id}" data-pf="rest" inputmode="numeric" value="${e.rest}"></label>
         <label>Pause bis s<input id="pe-restmax-${e.id}" data-pf="restMax" inputmode="numeric" value="${e.restMax == null ? e.rest : e.restMax}"></label>
         <label>Steig. kg<input id="pe-step-${e.id}" data-pf="step" inputmode="decimal" value="${fmtKg(e.step)}"></label>
+        <label>Ziel-RIR<input id="pe-rir-${e.id}" data-pf="rir" inputmode="text" value="${esc(e.rir || "")}" placeholder="${esc(rirOf(e))}"></label>
       </div>
       <label class="pe-link">Anleitung (Link)<input id="pe-link-${e.id}" data-pf="link" inputmode="url" value="${esc(e.link || "")}" placeholder="https://modusx.de/…"></label>
       <label class="pe-link">Alternativen (mit Komma getrennt)<input id="pe-alts-${e.id}" data-pf="alts" value="${esc((e.alts || []).join(", "))}" placeholder="z. B. Bankdrücken Kurzhantel, Brustpresse"></label>
@@ -2326,6 +2328,24 @@ function addExtraNamed(name, n) {
 }
 /* ---------- Coach: wertet Verlauf, Körpergewicht und Erholung aus und schlägt konkrete Schritte vor ---------- */
 const isCompound = e => !!e && !e.bw && e.max > 0 && e.max <= 8;
+/* Ziel-RIR einer Übung: aus dem Plan, sonst aus dem Standardplan, sonst Grundübung 1–2 / Isolation 0–1 */
+const RIR_OK = /^[0-5](–[0-5])?$/;
+function rirOf(e) {
+  if (!e) return "";
+  if (e.rir && RIR_OK.test(e.rir)) return e.rir;
+  const id = e.swapFor || e.id;
+  for (const k of DAY_KEYS) { const d = (DEFAULT_PLAN[k] && DEFAULT_PLAN[k].ex || []).find(x => x.id === id); if (d && d.rir) return d.rir; }
+  if (e.swapFor) { const o = findPlanEx(e.swapFor); if (o && o.rir && RIR_OK.test(o.rir)) return o.rir; }
+  if (e.extra && !e.swapFor) return "";
+  return isCompound(e) ? "1–2" : "0–1";
+}
+/* Ziel-RIR für das laufende Training: Deload RIR 3–4, Leichter Tag RIR 3 */
+function rirToday(e) {
+  const D = S.draft, r = rirOf(e); if (!r) return "";
+  if (D && D.week === 6) return "3–4";
+  if (D && D.light) return "3";
+  return r;
+}
 const fmtPct = v => (v < 0 ? "−" : "") + fmtKg(Math.abs(v));
 const floorStep = (kg, step) => step > 0 ? round2(Math.floor(kg / step + 1e-9) * step) : kg;
 /* Stagnation: mindestens 4 vergleichbare Einheiten ohne Deload, und das beste e1RM der letzten 3 liegt nicht über dem besten davor */
@@ -2679,7 +2699,7 @@ function swapExercise(e, name, perm) {
     const pid = findIdByName(name), id = idByName(name) || "sp-" + slug(name);
     if (id !== e.id && D.ex[id]) { toast("Die Übung ist schon in diesem Training."); return; }
     const src = pid ? findPlanEx(pid) : null, info = extraInfo(id) || {};
-    meta = { id, name: src ? src.name : name, sets: orig.sets, min: orig.min, max: orig.max, rest: orig.rest, restMax: orig.restMax, step: src ? src.step : orig.step, link: (src && src.link) || safeLink(info.link) || GUIDE(name),
+    meta = { id, name: src ? src.name : name, sets: orig.sets, min: orig.min, max: orig.max, rest: orig.rest, restMax: orig.restMax, rir: rirOf(orig), step: src ? src.step : orig.step, link: (src && src.link) || safeLink(info.link) || GUIDE(name),
       alts: [orig.name].concat((orig.alts || []).filter(x => x !== name)), extra: true, swapFor: origId };
     if (src ? src.bw : orig.bw) meta.bw = true;
     if (orig.ss) meta.ss = true;
@@ -2689,7 +2709,7 @@ function swapExercise(e, name, perm) {
     const doc = { v: PLAN_V, auto: ((S.data.plan && S.data.plan.auto) || []).slice() };
     for (const k of DAY_KEYS) doc[k] = { ex: clone(planEx(k)) };
     const L = doc[D.day].ex, k = L.findIndex(x => x.id === origId);
-    const nx = { id: meta.id, name: meta.name, sets: meta.sets, min: meta.min, max: meta.max, rest: meta.rest, restMax: meta.restMax, step: meta.step, link: meta.link, alts: meta.alts };
+    const nx = { id: meta.id, name: meta.name, sets: meta.sets, min: meta.min, max: meta.max, rest: meta.rest, restMax: meta.restMax, rir: meta.rir, step: meta.step, link: meta.link, alts: meta.alts };
     if (meta.bw) nx.bw = true; if (meta.ss) nx.ss = true;
     if (k >= 0) L[k] = nx; else L.push(nx);
     savePlanDoc(doc);
@@ -2822,6 +2842,7 @@ function sanitizePlan(p) {
     const o = { id: e.id, name: String(e.name || "").trim() || "Neue Übung", sets: Math.round(n(e.sets, 3, 1, 10)), min, max, rest: Math.round(n(e.rest, 60, 0, 600)), restMax: 0, step: round2(n(e.step, 2.5, 0, 50)) };
     o.restMax = Math.max(o.rest, Math.round(n(e.restMax, o.rest, 0, 900)));
     if (e.bw) o.bw = true; if (e.ss) o.ss = true;
+    const ri = String(e.rir || "").replace(/\s+/g, "").replace(/-/g, "–"); if (RIR_OK.test(ri)) o.rir = ri;
     const l = safeLink(e.link); if (l) o.link = l;
     const al = (Array.isArray(e.alts) ? e.alts : String(e.alts || "").split(/[;,\n]/)).map(x => String(x).trim().slice(0, 80)).filter(Boolean).slice(0, 6); if (al.length) o.alts = al;
     const cu = String(e.cue || "").trim().slice(0, 300); if (cu) o.cue = cu;

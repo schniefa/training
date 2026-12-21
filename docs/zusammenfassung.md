@@ -1,6 +1,6 @@
 # Zusammenfassung: Trainingsplan, Ernährung und GymBuddy
 
-Stand: 20.12.2026
+Stand: 21.12.2026
 
 ## Änderungen im Überblick
 | # | Änderung | Wo |
@@ -17,6 +17,7 @@ Stand: 20.12.2026
 | 10 | Verlauf und Fortschritt in einem Tab, Ernährung als eigener Tab | App |
 | 11 | Bauchübung an jedem Tag: Hängendes Beinheben (A), Ab-Wheel (B), Kabel-Crunch (C) | App, Trainingsplan |
 | 12 | Supersatz für ein Training auflösen, z. B. wenn nicht beide Geräte frei sind | App, Trainingsplan |
+| 13 | Ziel-RIR bei jeder Übung im Training, im Plan einstellbar | App |
 
 ## 1. Trainingsplan ([trainingsplan.md](trainingsplan.md))
 - **Ziel:** Kraft aufbauen und eine athletische Figur bekommen, im Stil von Hemsworth oder Ritchson. Ausgangsdaten: 105 kg, 187 cm, 34 Jahre. Aktuelle Phase ist **Definition**. Der Lean Bulk beginnt, wenn Taille, Fotos und Körperfett-Trend (ca. 12–15 %) passen, nicht bei einem festen Gewicht.
@@ -62,6 +63,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
   - Die Bilder stammen aus der Open-Source-Datenbank free-exercise-db und funktionieren offline.
   - modusx-Bilder wurden wegen des Urheberrechts nicht genutzt, die Anleitungen bleiben als Link.
 - **Reihenfolge ändern:** Im Sortiermodus steht unten „Reihenfolge übernehmen“ statt „Training speichern“, „Verwerfen“ ist ausgeblendet.
+- **Ziel-RIR:** Jede Übungskarte zeigt unter dem Namen das Ziel, z. B. „3 × 5–7 · RIR 2 · Pause 2:30–3 Min“. Die Werte kommen aus dem Trainingsplan. Im Deload steht RIR 3–4, am Leichten Tag RIR 3. Getauschte Übungen übernehmen das Ziel der ursprünglichen Übung. Unter *Plan → Übungen* lässt sich das Ziel-RIR je Übung ändern.
 - **Supersatz auflösen:** Unter der ersten Übung eines Supersatzes steht „Heute einzeln“. Dann zählen beide Übungen als eigene Nummern, und die erste bekommt eine eigene Pause (Richtwert: die Pause der Partnerübung, z. B. 60–75 s). „Wieder als Supersatz“ macht es rückgängig. Das gilt nur für dieses Training, der Plan bleibt gleich.
 - **Heute auslassen:** Eine Übung lässt sich für ein einzelnes Training entfernen und mit „Zurückholen“ wieder an ihren Platz holen.
 - **Satz abhaken:** Der Haken federt kurz, die Werte werden grün. Auf Android vibriert das Handy kurz.
@@ -96,7 +98,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Farben:** heller und dunkler Modus. Die Tagesfarben folgen den Hantelscheiben.
 
 ## 6. Technik und Stand
-- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v29.
+- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v30.
 - **Getestet:**
   - Die früheren Funktionen im Browser mit den echten Trainingsdaten.
   - Serie, Kalender, Taille, Ernährung und das neue UI im Browser mit Testdaten, hell und dunkel.
@@ -104,6 +106,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
   - Ernährung-Tab im Browser: Gerichte erfassen, Tagesplan übernehmen, Rezepte aufklappen, Einkaufsliste abhaken. Alle Übungslinks im Plan zeigen auf modusx.de.
   - Gewichtsvorschlag mit Testdaten: z. B. Kurzhantel-Bankdrücken ~12 kg je Hand aus Bankdrücken Langhantel 37,5 × 7, Seitheben Maschine ~20 kg als Richtwert.
   - Verlauf-Tab: Umschalter Übungen/Trainings, alte Einheiten öffnen und bearbeiten.
+  - Ziel-RIR an Tag A, B und C mit dem Trainingsplan abgeglichen, dazu Leichter Tag (RIR 3), getauschte Übung und Feld im Plan-Editor.
   - Supersatz auflösen an Tag A: Nummerierung 5a/5b wird zu 5 und 6, Pausentimer startet nach dem Satz, bleibt nach Neuladen erhalten, „Wieder als Supersatz“ stellt es zurück.
   - Auf dem Handy steht der Test noch aus.
 - **Nicht geprüft:** Die Umrechnungsfaktoren für den Gewichtsvorschlag sind grobe Richtwerte, Maschinen unterscheiden sich je nach Gym stark. Die Knuspr-Links stammen aus der Websuche. Knuspr sperrt automatische Abrufe, deshalb konnte ich sie nicht öffnen. Einzelne Produkte können ausverkauft oder umbenannt sein. Zutaten ohne festes Produkt führen zur Knuspr-Suche.
