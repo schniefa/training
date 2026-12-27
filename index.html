@@ -751,9 +751,10 @@ function roundInfo(pos, shift) {
   const B = 6 * NDAYS, p = (((pos + (shift || 0)) % B) + B) % B;
   return { round: Math.floor(p / NDAYS) + 1, step: p % NDAYS + 1, pos: p };
 }
-/* Erinnerung: Oberkörper und Unterkörper wechseln sich ab, daher reicht ein Tag Pause zwischen zwei Einheiten */
-/* Pausenfenster: ideal nach 1 Tag. Spätestens nach 2 Tagen bei 4 Einheiten pro Woche, nach 3 Tagen bei 3 (z. B. Fr → Mo) */
-const REST_IDEAL = 1; let REST_LATEST = 3;
+/* Plan v6: A und C sind Ganzkörpertage, alle drei Tage trainieren den Oberkörper. Daher mindestens 1 Ruhetag dazwischen.
+   Pausenfenster: ideal nach 2 Tagen (1 Ruhetag). Spätestens nach 2 Tagen bei 4 Einheiten pro Woche, nach 3 Tagen bei 3 (z. B. Fr → Mo).
+   Der Tag direkt danach ist Erholung, Training dann nur im Notfall als leichter Tag. */
+const REST_IDEAL = 2; let REST_LATEST = 3;
 const isImported = s => /-csv$/.test(s.id || "");
 function usualStart(sessions) {
   const mins = sessions.slice(0, 12).map(s => {
@@ -1895,7 +1896,7 @@ function reminderHTML() {
   if (slot.state === "rest") {
     const hrs = Math.max(1, Math.round((slot.ideal.getTime() - now) / 3600000));
     head = `Erholung läuft · noch ${hrs < 24 ? hrs + " Std." : Math.round(hrs / 24) + (Math.round(hrs / 24) === 1 ? " Tag" : " Tage")}`;
-    text = `${title}: ideal ab ${day(slot.ideal)} um ca. ${hm(slot.ideal)} Uhr, spätestens ${day(slot.latest)}`;
+    text = `${title}: ideal ab ${day(slot.ideal)} um ca. ${hm(slot.ideal)} Uhr, spätestens ${day(slot.latest)} Geht es nur ${day(new Date(slot.ideal.getTime() - 86400000))}, dann als leichter Tag.`;
   } else if (slot.state === "ready") {
     head = `Jetzt ideal: ${title}`;
     text = `Seit deinem letzten Training am ${day(slot.end)} hattest du genug Erholung. Bis ${day(slot.latest)} ist der beste Zeitpunkt.`;
@@ -1907,7 +1908,7 @@ function reminderHTML() {
     text = `Seit ${Math.floor(slot.daysSince)} Tagen kein Training. Starte am besten einen neuen Block. Die ersten Einheiten mit RIR 3, Technik sauber.`;
     extra = ri0() === 1 ? cal : `<button class="btn primary" id="pause-newblock" data-act="newblock-yes">Neuen Block starten</button>`;
   }
-  return `<section class="nextcard ${slot.state}" aria-label="Nächstes Training"><span class="next-k">Nächstes Training · Pause 24–${REST_LATEST * 24} Std.</span><span class="next-h">${head}</span><p>${text}</p>${readyHTML()}${slot.state === "pause" ? "" : windowHTML(slot)}${slot.state === "pause" ? "" : go}${pullB(nd)}<details class="more"><summary>Warum diese Pause?</summary><p class="note-line">Alle drei Tage trainieren den Oberkörper, A und C auch die Beine. Nach 1–2 Ruhetagen ist die Muskulatur wieder bereit. Zwei Tage hintereinander nur im Notfall, dann als leichter Tag. Nach Basketball kommt B (Oberkörper) dran, A und C folgen mit einem Tag Abstand.</p></details><div class="row">${extra}</div></section>`;
+  return `<section class="nextcard ${slot.state}" aria-label="Nächstes Training"><span class="next-k">Nächstes Training · ${REST_LATEST > REST_IDEAL ? `${REST_IDEAL - 1}–${REST_LATEST - 1} Ruhetage` : `${REST_IDEAL - 1} Ruhetag`}</span><span class="next-h">${head}</span><p>${text}</p>${readyHTML()}${slot.state === "pause" ? "" : windowHTML(slot)}${slot.state === "pause" ? "" : go}${pullB(nd)}<details class="more"><summary>Warum diese Pause?</summary><p class="note-line">Alle drei Tage trainieren den Oberkörper, A und C auch die Beine. Nach 1–2 Ruhetagen ist die Muskulatur wieder bereit. Zwei Tage hintereinander nur im Notfall, dann als leichter Tag. Nach Basketball kommt B (Oberkörper) dran, A und C folgen mit einem Tag Abstand.</p></details><div class="row">${extra}</div></section>`;
 }
 /* Pausenfenster zwischen zwei Trainingstagen: Training · (Erholung) · Ideal · Noch gut · Spät */
 function windowHTML(slot) {
