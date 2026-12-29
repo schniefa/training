@@ -2461,7 +2461,7 @@ function rirAdapt(e, st, i) {
     const kg = Math.min(round2(s.kg + 2 * e.step), Math.max(round2(s.kg + e.step), floorStep(est, e.step)));
     next.forEach(x => { x.kg = kg; });
     st.hint = `Satz ${i + 1} war zu leicht (RIR 4+) · Vorschlag für den nächsten Satz: ${kgLabel(e, kg)}`;
-  } else if (s.rir === 0 && isCompound(e) && D_week() >= 2 && D_week() <= 5 && i + 1 < st.sets.length) {
+  } else if (s.rir === 0 && isCompound(e) && D_week() <= 5 && i + 1 < st.sets.length) {
     st.hint = `Satz ${i + 1} ging bis ans Limit. Bei Grundübungen reicht RIR 1–2: Pause voll ausnutzen, Gewicht halten.`;
   }
 }

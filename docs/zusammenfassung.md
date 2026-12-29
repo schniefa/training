@@ -20,6 +20,7 @@ Stand: 29.12.2026
 | 13 | Ziel-RIR bei jeder Übung im Training, im Plan einstellbar | App |
 | 14 | Pausenfenster korrigiert: ideal nach 1 Ruhetag statt am Tag danach | App |
 | 15 | Steigerung und Stagnation an den Bericht angeglichen: früher steigern, −10 % erst als letzter Schritt | App, Trainingsplan |
+| 16 | Hinweis bei RIR 0 in Grundübungen schon ab Runde 1 statt ab Runde 2 | App |
 
 ## 1. Trainingsplan ([trainingsplan.md](trainingsplan.md))
 - **Ziel:** Kraft aufbauen und eine athletische Figur bekommen, im Stil von Hemsworth oder Ritchson. Ausgangsdaten: 105 kg, 187 cm, 34 Jahre. Aktuelle Phase ist **Definition**. Der Lean Bulk beginnt, wenn Taille, Fotos und Körperfett-Trend (ca. 12–15 %) passen, nicht bei einem festen Gewicht.
@@ -103,7 +104,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Farben:** heller und dunkler Modus. Die Tagesfarben folgen den Hantelscheiben.
 
 ## 6. Technik und Stand
-- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v32.
+- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v33.
 - **Getestet:**
   - Die früheren Funktionen im Browser mit den echten Trainingsdaten.
   - Serie, Kalender, Taille, Ernährung und das neue UI im Browser mit Testdaten, hell und dunkel.
