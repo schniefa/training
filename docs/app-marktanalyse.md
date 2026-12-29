@@ -13,7 +13,7 @@ Stand: 18.12.2026. Verglichen wurden die verbreiteten Trainings-Tracker Hevy, St
 | Pausentimer, startet beim Abhaken | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ mit Ton und Vibration | ✓ |
 | Aufwärm- und Scheibenrechner | Scheiben | ✓ beides (Pro) | – | – | – | ✓ beides | ✓ |
 | Supersätze | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Ausführungshinweise / Anleitung | Video | Bild | Video | Video | Video | Link | Link, Kurzhinweis und **Animation in der Karte** |
+| Ausführungshinweise / Anleitung | Video | Bild | Video | Video | Video | Link | Link, Kurzhinweis und **3D-Modell mit richtiger und falscher Ausführung** |
 | Rekorde (PR) | ✓ | ✓ | ✓ | – | ✓ | ✓ Hinweis beim Satz | ✓ |
 | Zusammenfassung nach dem Training | ✓ | ✓ | ✓ | ✓ | ✓ | nur kurze Meldung | ✓ **neu**: Dauer, Sätze, Volumen im Vergleich, Rekorde |
 | Körpergewicht / Maße | frei: Gewicht | ✓ | ✓ | – | – | – | ✓ **neu**: Gewicht mit Zielrate |
@@ -62,6 +62,12 @@ Hevy, Jefit und Fitbod zeigen zu jeder Übung ein kurzes Loop-Video. GymBuddy ma
 - Für die Bilder nennt die Datenbank keine eindeutige Lizenz. Für eine private App ist das unkritisch.
 - **Nicht genutzt:** modusx-Bilder. Sie sind urheberrechtlich geschützt. Eine daraus gebaute Animation läge im öffentlichen Repo, das wäre eine Weiterverbreitung. Die modusx-Anleitungen bleiben als Link „↗“.
 - Eigene Übungen ohne Bild in der Datenbank zeigen keine Animation.
+
+## Update: Ausführung als 3D-Modell
+
+- Ein Tipp auf das Vorschaubild öffnet jetzt ein drehbares 3D-Modell mit richtiger Ausführung, typischen Fehlern und beteiligten Muskeln.
+- Die Bildanimation bleibt für Übungen ohne Modell (Ab-Wheel) und als Ersatz, wenn 3D auf dem Gerät nicht läuft.
+- Quelle: TalktoFit 3D Exercises und gym3d, beide MIT-Lizenz. Die nötigen Dateien (rund 33 MB) liegen im Repo, die App lädt nur, was sie braucht.
 
 ## Update: Was noch gefehlt hat, und neues UI (18.12.2026)
 Ein zweiter Abgleich mit Hevy, Strong, Jefit und Fitbod hat vier Lücken gezeigt, die zu deinem Ziel passen:

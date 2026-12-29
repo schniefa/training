@@ -362,10 +362,46 @@ td { padding: 6px 8px 6px 0; border-top: 1px solid var(--line); vertical-align: 
 .demo-a.err { display: none; }
 .demo-th { width: 54px; height: 36px; cursor: pointer; align-self: center; }
 button.demo-th::after { content: "▶"; position: absolute; right: 2px; bottom: 2px; z-index: 1; font-size: 9px; line-height: 1; color: #fff; background: rgba(0,0,0,.55); border-radius: 3px; padding: 2px 3px; }
+button.demo-th.d3-th { width: 64px; height: 44px; }
+button.d3-th.err { display: block; background: var(--surface-2); } /* Bild fehlt: das 3D-Modell bleibt erreichbar */
+button.d3-th.err img { display: none; }
+button.d3-th.err::after { inset: 0; display: grid; place-content: center; font-size: 14px; }
+button.d3-th::after { content: "3D"; font-weight: 700; padding: 2px 4px; }
 .demo-big { width: 100%; aspect-ratio: 850 / 567; margin-top: 8px; }
 .demo-big img { object-fit: contain; }
+.pe-3d { justify-self: start; min-height: 36px; }
 .demo .note-line { margin: 6px 0 0; }
 .demo small { color: var(--muted); font-size: 11px; }
+/* 3D-Ausführung als eigenes Blatt über der App */
+html:has(#d3[open]) { overflow: hidden; }
+#d3 { width: 100%; max-width: 560px; height: 100dvh; max-height: 100dvh; margin: 0 auto; border: 0; padding: 0; background: var(--bg); color: var(--fg); overflow-y: auto; overscroll-behavior: contain; }
+#d3::backdrop { background: rgba(8, 12, 16, .6); }
+@media (min-width: 600px) and (min-height: 700px) { #d3 { height: auto; max-height: 94dvh; margin: auto; border-radius: 18px; } }
+.d3-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px; background: var(--bg); }
+.d3-head h2 { flex: 1; min-width: 0; font-family: var(--font-display); font-size: 22px; line-height: 1.1; }
+.d3-x { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface-2); font-size: 18px; }
+.d3-rest { flex: none; padding: 5px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-weight: 600; font-size: 14px; }
+.d3-stage { position: relative; height: clamp(230px, 46dvh, 460px); background: linear-gradient(#EEF2F5, #D3DBE2); }
+@media (prefers-color-scheme: dark) { .d3-stage { background: linear-gradient(#66737F, #414C57); } }
+.d3-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.d3-cap { position: absolute; left: 12px; bottom: 10px; max-width: calc(100% - 24px); margin: 0; padding: 5px 11px; border-radius: 999px; font-size: 14px; font-weight: 600; background: #14613A; color: #fff; pointer-events: none; }
+.d3-cap.bad { background: #B3221B; }
+.d3-load { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; text-align: center; background: var(--surface-2); overflow: hidden; }
+.d3-load p { margin: 0; }
+.d3-load .demo-a { width: min(260px, 70vw); aspect-ratio: 850 / 567; }
+.d3-body { display: grid; gap: 14px; padding: 12px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
+.d3-body h3 { font-size: 15px; margin-bottom: 8px; }
+.d3-body .seg { grid-template-columns: 1fr 1fr; }
+.d3-ctl { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px; }
+.d3-ctl button { border: 0; border-radius: 12px; min-height: 44px; background: var(--surface-2); font-weight: 600; }
+.d3-ctl button svg { display: block; margin: auto; width: 18px; height: 18px; fill: currentColor; }
+.d3-ctl #d3-speed { padding: 0 12px; min-width: 92px; }
+.d3-ctl input { width: 100%; min-height: 44px; accent-color: var(--accent); }
+.d3-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.d3-chips .chip { height: auto; min-height: 40px; padding: 7px 12px; font-weight: 500; text-align: left; }
+.d3-chips .chip.bad { background: #B3221B; border-color: #B3221B; color: #fff; }
+.d3-chips .chip.good { background: #14613A; border-color: #14613A; color: #fff; }
+.d3-body .note-line { margin: 0; }
 @keyframes demo-fade { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .demo-a img + img { animation-duration: 6s; } }
 .skipped { margin: 4px 0 12px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; }
@@ -608,6 +644,11 @@ a.kn { color: var(--fg); text-decoration: underline; text-decoration-color: var(
 <div id="app"></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <div id="tip" class="tip" role="tooltip" hidden></div>
+<dialog id="d3" aria-labelledby="d3-t">
+  <div class="d3-head"><h2 id="d3-t"></h2><span class="d3-rest num" id="d3-rest" hidden></span><button class="d3-x" data-d3="close" aria-label="Schließen">✕</button></div>
+  <div class="d3-stage"><canvas id="d3-c" role="img"></canvas><p class="d3-cap" id="d3-cap" role="status" hidden></p><div class="d3-load" id="d3-load"></div></div>
+  <div class="d3-body" id="d3-body"></div>
+</dialog>
 <input type="file" id="import-file" accept=".csv,.json,text/csv,application/json" hidden>
 
 <script>
@@ -644,11 +685,24 @@ function mediaOf(e) {
   const key = e.media || MEDIA[String(e.name || "").trim().toLowerCase()];
   return key && /^[A-Za-z0-9_.\-]+$/.test(key) ? [MEDIA_BASE + key + "/0.jpg", MEDIA_BASE + key + "/1.jpg"] : null;
 }
+/* 3D-Ausführung: Übungsname → Übung in 3d/catalog.json (TalktoFit 3D Exercises, MIT). Neue Übungen hier eintragen, dann 3d/build.mjs ausführen. */
+const D3_MAP = {"bankdrücken langhantel":"barbell-bench-press","bankdrücken kurzhantel":"dumbbell-bench-press","schrägbankdrücken langhantel 30°":"barbell-incline-bench-press","langhantelrudern vorgebeugt":"barbell-bent-over-row-overhand","t-bar-rudern":"landmine-t-bar-rows","pendlay-rudern":"pendlay-row","latzug breiter obergriff":"wide-grip-lat-pulldown","klimmzüge (zusatzgewicht)":"weighted-pull-ups","latzug neutraler griff":"neutral-grip-lat-pulldown","military press langhantel stehend":"barbell-overhead-press","schulterdrücken kurzhantel sitzend":"dumbbell-seated-overhead-press","schulterdrückmaschine":"selectorized-overhead-press-machine","seitheben am kabel":"cable-low-single-arm-lateral-raise","seitheben am kabel (myo-reps)":"cable-low-single-arm-lateral-raise","seitheben einarmig am kabel":"cable-low-single-arm-lateral-raise","seitheben kurzhantel":"dumbbell-lateral-raise","seitheben maschine":"machine-lateral-raise","seitheben sitzend kurzhantel":"dumbbell-seated-lateral-raises","sz-curls":"ez-bar-curl","langhantel-curls":"barbell-curl","schrägbank-curls kurzhantel":"dumbbell-incline-curl","french press sz-stange schrägbank":"ez-bar-skullcrusher","enges bankdrücken":"barbell-close-grip-bench-press","skullcrusher kurzhantel":"dumbbell-skullcrusher","hängendes beinheben":"hanging-leg-raise","hängendes beinheben (kg)":"hanging-leg-raise","beinheben am dip-barren":"dip-bar-knee-raise","kniebeuge langhantel":"barbell-squat","hackenschmidt-kniebeuge (hack squat)":"machine-hack-squat","frontkniebeuge":"front-squat","rumänisches kreuzheben langhantel":"barbell-romanian-deadlift","kreuzheben konventionell":"barbell-deadlift","rumänisches kreuzheben kurzhantel":"dumbbell-stiff-leg-deadlift","bulgarian split squats kurzhantel (je bein)":"dumbbell-bulgarian-split-squat","ausfallschritte gehend kurzhantel":"dumbbell-walking-lunges","step-ups kurzhantel":"dumbbell-step-up-high","beinbeuger sitzend":"seated-leg-curl","beinbeuger liegend":"lying-leg-curl","nordic curls":"nordic-hamstring-curl","wadenheben stehend":"standing-calf-raise-machine","wadenheben an der beinpresse":"calf-press","wadenheben multipresse":"smith-machine-calf-raise","wadenheben sitzend":"machine-seated-calf-raise","kabel-crunch kniend":"kneeling-cable-crunch","crunch-maschine":"machine-crunch","schrägbankdrücken kurzhantel 30°":"dumbbell-incline-bench-press","schrägbankdrücken multipresse":"smith-machine-incline-bench-press","schrägbankpresse maschine":"incline-machine-chest-press","rudern maschine mit brustauflage":"hammer-strength-iso-lateral-row","kabelrudern einarmig sitzend":"cable-seated-single-arm-row","kurzhantelrudern einarmig":"dumbbell-single-arm-row","kurzhantelrudern einarmig, lat-betont":"dumbbell-single-arm-row","dips":"parallel-bar-dips","brustpresse maschine":"machine-chest-press","cable crossover von oben":"cable-high-to-low-fly","latzug eng, neutraler griff":"neutral-grip-lat-pulldown","überzüge am kabel":"straight-arm-lat-pulldown","klimmzüge neutraler griff":"neutral-grip-pull-up","reverse butterfly maschine":"reverse-pec-deck","reverse flys kurzhantel vorgebeugt":"dumbbell-rear-delt-fly","face pulls am seil":"cable-rope-face-pulls","bayesian curls":"bayesian-curl","hammercurls":"dumbbell-hammer-curl","trizepsstrecken über kopf am kabel":"cable-rope-overhead-tricep-extension","trizepsdrücken kabel mit seil":"cable-rope-pushdown","french press kurzhantel":"dumbbell-seated-overhead-tricep-extension","beinpresse":"machine-leg-press","goblet squat":"dumbbell-goblet-squat","hip thrust langhantel":"barbell-hip-thrust","hip-thrust-maschine":"machine-hip-thrust","hyperextensions (rückenstrecker)":"machine-45-degree-back-extension","beinstrecker":"machine-leg-extension","sissy squats":"sissy-squat","plank mit zusatzgewicht":"front-plank-on-elbows"};
+/* Wo das 3D-Modell eine etwas andere Variante zeigt als der Plan */
+const D3_NOTE = {
+  "french press sz-stange schrägbank": "Das Modell liegt auf der Flachbank. Auf der Schrägbank bleibt die Armbewegung gleich.",
+  "rumänisches kreuzheben kurzhantel": "Das Modell zeigt gestrecktes Kreuzheben mit fast geraden Beinen. Beim rumänischen Kreuzheben die Knie leicht beugen und nur bis zur Dehnung ablassen.",
+  "beinstrecker": "Stell die Lehne weiter zurück als im Modell, so wie es dein Plan vorsieht.",
+  "seitheben am kabel": "Das Modell zeigt die einarmige Variante. Trainiere beide Seiten.",
+  "seitheben am kabel (myo-reps)": "Das Modell zeigt die einarmige Variante. Trainiere beide Seiten.",
+  "plank mit zusatzgewicht": "Das Modell zeigt die Plank ohne Zusatzgewicht."
+};
+const d3Of = name => D3_MAP[String(name || "").trim().toLowerCase()] || "";
 function demoImgs(m, alt) {
   return `<img src="${m[0]}" alt="${esc(alt)}" loading="lazy" decoding="async" crossorigin="anonymous" onerror="this.closest('.demo-a').classList.add('err')"><img src="${m[1]}" alt="" loading="lazy" decoding="async" crossorigin="anonymous">`;
 }
 function demoThumb(e, act) {
   const m = mediaOf(e); if (!m) return "";
+  if (d3Of(e.name) && window.HTMLDialogElement) return `<button class="demo-a demo-th d3-th" data-act="d3" data-v="${esc(e.name)}" aria-haspopup="dialog" aria-label="${esc(e.name)} in 3D zeigen, richtig und falsch">${demoImgs(m, "")}</button>`;
   if (act === "static") return `<span class="demo-a demo-th" aria-hidden="true">${demoImgs(m, "")}</span>`;
   return `<button class="demo-a demo-th" data-act="demo" aria-expanded="${S.demoOpen === e.id}" aria-label="Ausführung von ${esc(e.name)} zeigen">${demoImgs(m, "")}</button>`;
 }
@@ -2192,6 +2246,7 @@ function planHTML() {
         <label>Steig. kg<input id="pe-step-${e.id}" data-pf="step" inputmode="decimal" value="${fmtKg(e.step)}"></label>
         <label>Ziel-RIR<input id="pe-rir-${e.id}" data-pf="rir" inputmode="text" value="${esc(e.rir || "")}" placeholder="${esc(rirOf(e))}"></label>
       </div>
+      ${d3Of(e.name) && window.HTMLDialogElement ? `<button class="link pe-3d" data-act="d3" data-v="${esc(e.name)}" aria-haspopup="dialog">3D-Ausführung ansehen</button>` : ""}
       <label class="pe-link">Anleitung (Link)<input id="pe-link-${e.id}" data-pf="link" inputmode="url" value="${esc(e.link || "")}" placeholder="https://modusx.de/…"></label>
       <label class="pe-link">Alternativen (mit Komma getrennt)<input id="pe-alts-${e.id}" data-pf="alts" value="${esc((e.alts || []).join(", "))}" placeholder="z. B. Bankdrücken Kurzhantel, Brustpresse"></label>
       <label class="pe-link">Ausführungshinweis<input id="pe-cue-${e.id}" data-pf="cue" value="${esc(e.cue || "")}" placeholder="optional"></label>
@@ -2250,7 +2305,7 @@ function startTimer(minSec, maxSec, label) {
 function ensureTick() { if (!T.iv) T.iv = setInterval(tickTimer, 250); }
 function stopTimer() { T.endAt = 0; T.f1 = T.f2 = false; if (T.iv) { clearInterval(T.iv); T.iv = null; } tickTimer(); }
 function tickTimer() {
-  const el = $("#timer"); if (!el) return;
+  const el = $("#timer"), d3r = $("#d3-rest"); d3r.hidden = !el || !T.endAt; if (!el) return;
   if (!T.endAt) { el.hidden = true; el.classList.remove("over", "ready"); return; }
   el.hidden = false;
   const now = Date.now(), toMin = T.minAt - now, toEnd = T.endAt - now, total = Math.max(1, T.endAt - T.start), span = T.endAt - T.minAt > 999;
@@ -2262,7 +2317,7 @@ function tickTimer() {
     big = "Los!"; small = "Pause vorbei – nächster Satz"; cls = "over";
     if (!T.f2) { T.f2 = true; beep(span ? 3 : 2); setTimeout(() => { if (T.f2 && T.endAt && Date.now() - T.endAt > 5000) stopTimer(); }, 6000); }
   }
-  $("#timer-t").textContent = big; $("#timer-l").textContent = small;
+  $("#timer-t").textContent = big; d3r.textContent = `Pause ${big}`.replace(/^Pause (Bereit|Los!)$/, "$1"); $("#timer-l").textContent = small;
   $("#timer-bar").style.transform = `scaleX(${Math.max(0, toEnd) / total})`;
   const mk = $("#timer-mark"); if (mk) { mk.hidden = !span; mk.style.left = `${(T.minAt - T.start) / total * 100}%`; }
   el.classList.toggle("ready", cls === "ready"); el.classList.toggle("over", cls === "over");
@@ -2288,7 +2343,7 @@ function toast(msg, ms) {
 }
 
 /* ---------- actions ---------- */
-function openWorkout() { S.view = "workout"; S.confirm = null; S.addOpen = false; S.reorder = false; S.swapOpen = null; S.demoOpen = null; S.summary = null; render(); window.scrollTo(0, 0); keepAwake(true); }
+function openWorkout() { S.view = "workout"; S.confirm = null; S.addOpen = false; S.reorder = false; S.swapOpen = null; S.demoOpen = null; S.summary = null; render(); window.scrollTo(0, 0); keepAwake(true); setTimeout(d3Preload, 1500); }
 function goHome() { S.view = "home"; S.tab = "home"; S.confirm = null; S.reorder = false; keepAwake(false); render(); window.scrollTo(0, 0); }
 function setCtx(el) {
   const card = el.closest(".ex"); if (!card || !S.draft) return null;
@@ -2888,6 +2943,7 @@ document.addEventListener("click", ev => {
   unlockAudio();
   switch (act) {
     case "tab": if (v === "prog") { S.tab = "hist"; S.histView = "ex"; } if (S.tab === v) { window.scrollTo({ top: 0, behavior: "smooth" }); return; } S.tab = v; S.confirm = null; withTransition(() => { render(); window.scrollTo(0, 0); }); return;
+    case "d3": d3Open(v); return;
     case "sync-pill": syncFromTap(true); if (!CFG.googleClientId || !linked()) { S.tab = "plan"; render(); window.scrollTo(0, 0); } return;
     case "connect": case "sync-now": syncFromTap(true); return;
     case "unlink-yes":
@@ -3570,6 +3626,100 @@ document.addEventListener("pointerdown", ev => {
 window.addEventListener("pointermove", ev => { if (DR.li) { ev.preventDefault(); moveDrag(ev.clientY); } }, { passive: false });
 window.addEventListener("pointerup", () => { if (DR.li) endDrag(); });
 window.addEventListener("pointercancel", () => { if (DR.li) endDrag(); });
+
+/* ---------- 3D-Ausführung: richtig und falsch im Vergleich ----------
+   Das Blatt liegt außerhalb von #app und übersteht so jedes Neuzeichnen, z. B. nach einem Sync. Player und Daten laden erst beim Öffnen. */
+const D3 = { p: null, lib: null, cat: null, tries: 0, seq: 0, name: "", ex: null, miss: null, wrong: false, mus: 0, speed: 1, ready: false };
+const D3_SPEEDS = [1, 0.5, 0.25];
+const d3Lib = () => D3.lib = D3.lib || import("./3d/player.js" + (D3.tries ? "?r=" + D3.tries : "")).catch(e => { D3.lib = null; D3.tries++; throw e; });
+const d3Cat = () => D3.cat = D3.cat || fetch("3d/catalog.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).catch(e => { D3.cat = null; throw e; });
+const d3Plan = name => { const n = name.trim().toLowerCase(), same = e => e.name.trim().toLowerCase() === n; return (S.draft ? draftList().find(same) : null) || DAY_KEYS.flatMap(planEx).find(same) || { name, link: GUIDE(name) }; };
+async function d3Open(name) {
+  const dlg = $("#d3"), id = d3Of(name), seq = ++D3.seq; if (!id) return;
+  Object.assign(D3, { name, ex: null, miss: null, wrong: false, mus: 0, ready: false });
+  $("#d3-t").textContent = name; $("#d3-body").innerHTML = ""; $("#d3-cap").hidden = true;
+  $("#d3-c").setAttribute("aria-label", `3D-Modell: ${name}. Ziehen dreht die Ansicht.`);
+  $("#d3-load").hidden = false; $("#d3-load").innerHTML = `<p>3D-Modell lädt …</p>`;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0; tickTimer();
+  try {
+    const [lib, cat] = await Promise.all([d3Lib(), d3Cat()]);
+    if (seq !== D3.seq) return;
+    const x = cat[id]; if (!x) throw new Error("Nicht im Katalog: " + id);
+    if (!D3.p) D3.p = new lib.ExercisePlayer($("#d3-c"), { data: "3d", accent: 0xE03A3A,
+      onFrame: f => { const t = $("#d3-time"); if (t) t.value = f; },
+      onMuscle: m => { if (D3.ready) d3Muscle(m === D3.mus ? 0 : m); } });
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calm) D3.p.pause(); else D3.p.play();
+    if (!(await D3.p.load(id, "male", x.muscles.map(m => m[1]))) || seq !== D3.seq) return;
+    D3.ex = x; D3.ready = true; $("#d3-load").hidden = true;
+    d3Body(); d3Mark();
+  } catch (e) {
+    if (seq !== D3.seq) return;
+    console.warn(e);
+    if (D3.p) D3.p.pause();
+    const m = mediaOf({ name }), link = safeLink(d3Plan(name).link);
+    $("#d3-load").innerHTML = `${m ? `<div class="demo-a">${demoImgs(m, "Ausführung " + name + ": Start- und Endposition")}</div>` : ""}<p>${navigator.onLine === false ? "Offline: Dieses 3D-Modell ist noch nicht auf dem Handy gespeichert." : "Das 3D-Modell konnte nicht geladen werden."}</p><button class="btn ghost sm" data-d3="retry">Erneut versuchen</button>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Ausführliche Anleitung ↗</a>` : ""}`;
+  }
+}
+function d3Body() {
+  const x = D3.ex, e = d3Plan(D3.name), l = safeLink(e.link), note = D3_NOTE[D3.name.trim().toLowerCase()];
+  $("#d3-body").innerHTML = `<div class="seg" role="group" aria-label="Ausführung"><button data-d3="good">✓ Richtig</button><button data-d3="bad">✕ Falsch</button></div>
+    <div class="d3-ctl"><button data-d3="play" id="d3-play"></button><input type="range" id="d3-time" min="0" max="${D3.p.frames - 1}" value="${D3.p.frame}" aria-label="Bewegung vor- und zurückspulen"><button data-d3="speed" id="d3-speed"></button></div>
+    <div><h3>Häufige Fehler</h3><div class="d3-chips" id="d3-miss">${x.mistakes.map((m, i) => `<button class="chip" data-d3="miss" data-v="${i}">${esc(m.label)}</button>`).join("")}</div></div>
+    <div><h3>Beteiligte Muskeln</h3><div class="d3-chips" id="d3-mus">${x.muscles.map((m, i) => `<button class="chip" data-d3="mus" data-v="${i + 1}">${esc(m[0])}</button>`).join("")}</div></div>
+    ${e.cue ? `<p class="note-line"><b>Dein Plan:</b> ${esc(e.cue)}</p>` : ""}${note ? `<p class="note-line"><b>Hinweis:</b> ${esc(note)}</p>` : ""}
+    <p class="note-line">Ziehen dreht das Modell.${l ? ` <a href="${esc(l)}" target="_blank" rel="noopener">Ausführliche Anleitung ↗</a>` : ""}<br><small>3D: <a href="https://github.com/cihataykas/talktofit-3d-exercises" target="_blank" rel="noopener">TalktoFit 3D Exercises</a>, Geräte: gym3d · <a href="3d/LICENSES.txt" target="_blank" rel="noopener">Lizenzen (MIT)</a></small></p>`;
+}
+/* Beschriftung und gedrückte Knöpfe an den Zustand anpassen */
+function d3Mark() {
+  const { ex, miss, wrong, mus, p } = D3; if (!ex) return;
+  const set = (el, on) => el.setAttribute("aria-pressed", String(on));
+  set($('[data-d3="good"]'), !wrong); set($('[data-d3="bad"]'), wrong);
+  [...$("#d3-miss").children].forEach((b, i) => { const on = ex.mistakes[i] === miss; set(b, on); b.classList.toggle("bad", on && wrong); b.classList.toggle("good", on && !wrong); });
+  [...$("#d3-mus").children].forEach((b, i) => { set(b, mus === i + 1); b.classList.toggle("on", mus === i + 1); });
+  $("#d3-play").innerHTML = p.playing ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+  $("#d3-play").setAttribute("aria-label", p.playing ? "Anhalten" : "Abspielen");
+  $("#d3-speed").textContent = `Tempo ${fmtKg(D3.speed)}×`;
+  const c = $("#d3-cap"); c.hidden = false; c.classList.toggle("bad", wrong);
+  c.textContent = wrong ? `✕ Fehler: ${miss.label}` : miss ? "✓ Richtig, gleiche Stelle" : "✓ Richtige Ausführung";
+}
+function d3Show(miss, wrong) {
+  D3.miss = miss; D3.wrong = !!miss && wrong;
+  if (miss && D3.mus) { D3.mus = 0; D3.p.select(0); }
+  D3.p.compare(miss, D3.wrong); d3Mark();
+}
+function d3Muscle(m) {
+  if (D3.miss) { D3.miss = null; D3.wrong = false; D3.p.compare(null); }
+  D3.mus = m; D3.p.select(m); d3Mark();
+}
+$("#d3").addEventListener("click", ev => {
+  if (ev.target === ev.currentTarget) { const r = ev.currentTarget.getBoundingClientRect(); if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) ev.currentTarget.close(); return; }
+  const b = ev.target.closest("[data-d3]"); if (!b) return;
+  const act = b.dataset.d3, v = Number(b.dataset.v);
+  if (act === "close") { $("#d3").close(); return; }
+  if (act === "retry") { d3Open(D3.name); return; }
+  if (!D3.ready) return;
+  if (act === "good") d3Show(D3.wrong ? D3.miss : null, false); /* zweites Tippen zeigt wieder den ganzen Körper */
+  else if (act === "bad") d3Show(D3.miss || D3.ex.mistakes[0], true);
+  else if (act === "miss") { const m = D3.ex.mistakes[v]; if (D3.miss === m && D3.wrong) d3Show(null, false); else d3Show(m, true); }
+  else if (act === "mus") d3Muscle(D3.mus === v ? 0 : v);
+  else if (act === "play") { if (D3.p.playing) D3.p.pause(); else D3.p.play(); d3Mark(); }
+  else if (act === "speed") { D3.speed = D3_SPEEDS[(D3_SPEEDS.indexOf(D3.speed) + 1) % D3_SPEEDS.length]; D3.p.speed = D3.speed; d3Mark(); }
+});
+$("#d3").addEventListener("input", ev => { if (ev.target.id === "d3-time" && D3.ready) { D3.p.pause(); D3.p.seek(Number(ev.target.value)); d3Mark(); } });
+$("#d3").addEventListener("close", () => { if ($("#d3").open) return; /* schon wieder offen: das Ereignis kommt verzögert */ D3.seq++; D3.ready = false; if (D3.p) D3.p.pause(); });
+/* Modelle des laufenden Trainings im Hintergrund auf das Handy laden, damit sie im Gym auch ohne Netz da sind. Nicht im Datensparmodus. */
+async function d3Preload() {
+  if (!S.draft || !("serviceWorker" in navigator) || !navigator.serviceWorker.controller || (navigator.connection && navigator.connection.saveData)) return;
+  try {
+    const ids = draftList().map(e => d3Of(e.name)).filter(Boolean); if (!ids.length) return;
+    const cat = await d3Cat(), todo = [...new Set(["player.js", ...ids.flatMap(id => cat[id] ? cat[id].files : [])])];
+    const cache = await caches.open("gymbuddy-3d-1"), have = new Set((await cache.keys()).map(r => new URL(r.url).pathname));
+    const left = todo.map(f => "3d/" + f).filter(u => !have.has(new URL(u, location.href).pathname));
+    await Promise.all([0, 1, 2].map(async () => { while (left.length) { const r = await fetch(left.shift()); await r.arrayBuffer(); } }));
+  } catch (e) {} /* offline: die Modelle laden beim nächsten Mal */
+}
 
 /* ---------- boot ---------- */
 { const c = LS.get("gmcache") || {}, st = gmStore(); let ch = false; const now = Date.now();

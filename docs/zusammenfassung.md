@@ -21,6 +21,7 @@ Stand: 29.12.2026
 | 14 | Pausenfenster korrigiert: ideal nach 1 Ruhetag statt am Tag danach | App |
 | 15 | Steigerung und Stagnation an den Bericht angeglichen: früher steigern, −10 % erst als letzter Schritt | App, Trainingsplan |
 | 16 | Hinweis bei RIR 0 in Grundübungen schon ab Runde 1 statt ab Runde 2 | App |
+| 17 | 3D-Modell mit richtiger und falscher Ausführung für 74 Übungsnamen, auch offline | App |
 
 ## 1. Trainingsplan ([trainingsplan.md](trainingsplan.md))
 - **Ziel:** Kraft aufbauen und eine athletische Figur bekommen, im Stil von Hemsworth oder Ritchson. Ausgangsdaten: 105 kg, 187 cm, 34 Jahre. Aktuelle Phase ist **Definition**. Der Lean Bulk beginnt, wenn Taille, Fotos und Körperfett-Trend (ca. 12–15 %) passen, nicht bei einem festen Gewicht.
@@ -62,8 +63,12 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Start-Knopf:** Die Karte „Nächstes Training“ zeigt den idealen Zeitpunkt und startet den nächsten Tag direkt.
 - **Gewichtsvorschlag für neue Übungen:** Ohne Verlauf rechnet GymBuddy aus einer verwandten Übung um (bester Satz → e1RM × Kraftverhältnis, Gewicht für das obere Ende des Bereichs mit RIR 3). Ohne verwandte Übung gibt es einen vorsichtigen Richtwert. Körpergewichtsübungen starten ohne Zusatz.
 - **Übungen tauschen:** „⇄ Tauschen“ gilt nur heute oder dauerhaft im Plan. Jede Übung behält ihren eigenen Verlauf.
-- **Ausführung:** Jede Karte zeigt einen kurzen Technik-Tipp, eine Animation und einen Link direkt zur passenden Übungsseite auf modusx.de. Für Alternativen ohne eigene Seite öffnet sich die Suche von modusx.de.
-  - Die Animation blendet Start- und Endposition im Wechsel über, wie ein GIF.
+- **Ausführung:** Jede Karte zeigt einen kurzen Technik-Tipp, ein Vorschaubild und einen Link direkt zur passenden Übungsseite auf modusx.de. Für Alternativen ohne eigene Seite öffnet sich die Suche von modusx.de.
+  - Ein Tipp auf das Bild mit „3D“ öffnet ein drehbares 3D-Modell. Du schaltest zwischen „Richtig“ und „Falsch“ um, wählst einen häufigen Fehler oder einen Muskel, spulst vor und zurück und stellst das Tempo auf 0,5× oder 0,25×. Eine laufende Pause bleibt oben sichtbar.
+  - Das geht auch bei den Alternativen unter „⇄ Tauschen“ und im Plan-Editor.
+  - Beim Start eines Trainings lädt die App die Modelle dieses Tages auf das Handy, einmalig etwa 8 MB. Danach gehen sie ohne Netz. Im Datensparmodus lädt sie nur, was du öffnest.
+  - Nur für das Ab-Wheel gibt es kein passendes Modell. Dort bleibt die Bildanimation aus Start- und Endposition.
+  - Quelle: [TalktoFit 3D Exercises](https://github.com/cihataykas/talktofit-3d-exercises) (MIT-Lizenz), Geräte von gym3d (MIT). Die Dateien liegen im Ordner `3d/`, die Lizenztexte in `3d/LICENSES.txt`. Neu bauen: `3d/build.mjs`.
   - Die Bilder stammen aus der Open-Source-Datenbank free-exercise-db und funktionieren offline.
   - modusx-Bilder wurden wegen des Urheberrechts nicht genutzt, die Anleitungen bleiben als Link.
 - **Reihenfolge ändern:** Im Sortiermodus steht unten „Reihenfolge übernehmen“ statt „Training speichern“, „Verwerfen“ ist ausgeblendet.
@@ -104,7 +109,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Farben:** heller und dunkler Modus. Die Tagesfarben folgen den Hantelscheiben.
 
 ## 6. Technik und Stand
-- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v33.
+- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v34.
 - **Getestet:**
   - Die früheren Funktionen im Browser mit den echten Trainingsdaten.
   - Serie, Kalender, Taille, Ernährung und das neue UI im Browser mit Testdaten, hell und dunkel.
@@ -115,6 +120,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
   - Pausenfenster nach einem Training am Sonntag: Mo Erholung, Di ideal, Mi noch gut, Do spät.
   - Ziel-RIR an Tag A, B und C mit dem Trainingsplan abgeglichen, dazu Leichter Tag (RIR 3), getauschte Übung und Feld im Plan-Editor.
   - Supersatz auflösen an Tag A: Nummerierung 5a/5b wird zu 5 und 6, Pausentimer startet nach dem Satz, bleibt nach Neuladen erhalten, „Wieder als Supersatz“ stellt es zurück.
+  - 3D-Ausführung im Browser: alle 74 Zuordnungen mit jedem ihrer Fehlerbilder, dazu Umschalten, Spulen, Tempo, Offline-Betrieb und der Ersatz ohne 3D-Grafik.
   - Auf dem Handy steht der Test noch aus.
 - **Nicht geprüft:** Die Umrechnungsfaktoren für den Gewichtsvorschlag sind grobe Richtwerte, Maschinen unterscheiden sich je nach Gym stark. Die Knuspr-Links stammen aus der Websuche. Knuspr sperrt automatische Abrufe, deshalb konnte ich sie nicht öffnen. Einzelne Produkte können ausverkauft oder umbenannt sein. Zutaten ohne festes Produkt führen zur Knuspr-Suche.
 - Zugangsdaten wie das Garmin-Secret sind nicht im Repo.
