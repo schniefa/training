@@ -816,7 +816,9 @@ function lastEntry(sessions, exId, beforeIso, excludeId) {
   }
   return fallback;
 }
-/* Double progression: all planned sets at the top of the rep range with the same weight -> add one step. */
+/* Doppelte Progression nach dem Bericht: steigern, wenn Satz 1 das obere Wdh.-Ende bei Ziel-RIR erreicht und die übrigen Sätze
+   mindestens in der Mitte des Bereichs liegen (gleiches Gewicht, alle geplanten Sätze). Alle Sätze am oberen Ende zählen immer.
+   Bei großen Gewichtssprüngen (über 12 %) müssen weiterhin erst alle Sätze nach oben. */
 const lastRir = e => { const s = (e.sets || []).filter(x => x.rir != null); return s.length ? s[s.length - 1].rir : (e.rir == null ? null : e.rir); };
 /* Gewichtsvorschlag für Übungen ohne Verlauf.
    1) Aus einer verwandten Übung mit Verlauf: e1RM × Faktor (grobe Kraftverhältnisse, Kurzhantel = je Hand),
@@ -899,16 +901,21 @@ function recommend(ex, entry) {
   const rs = S.settings && S.settings.resets && S.settings.resets[ex.id];
   if (rs && rs > entry.s.date && ex.step > 0 && W > 0) { const kg = Math.max(0, floorStep(W * 0.9, ex.step)); return { kg, up: false, text: `Neustart mit ${kgLabel(ex, kg)} (−10 %), dann wieder steigern` }; }
   const allW = sets.every(x => Math.abs((x.kg || 0) - W) < 0.01);
-  const hit = sets.length >= ex.sets && allW && sets.every(x => x.reps >= ex.max);
+  const full = sets.length >= ex.sets && allW, top = full && sets.every(x => x.reps >= ex.max);
+  const big = W > 0 && ex.step / W > 0.12; /* nächste Stufe ist ein großer Sprung */
+  const near = full && !top && !big && ex.min > 0 && ex.step > 0 && sets[0].reps >= ex.max && sets.every(x => x.reps >= Math.ceil((ex.min + ex.max) / 2));
+  const tooHard = near && sets[0].rir != null && sets[0].rir < (parseInt(rirOf(ex), 10) || 0);
+  const hit = top || (near && !tooHard);
   const rir = lastRir(entry.e);
   if (hit) {
     if (!(ex.step > 0)) return { kg: W, up: true, text: "↑ Schwieriger machen" };
     /* Ist die nächste Stufe ein großer Sprung, erst die Wiederholungen über das Ziel hinaus steigern. */
-    const big = W > 0 && ex.step / W > 0.12, far = Math.min(...sets.map(x => x.reps)) >= ex.max + 3;
+    const far = Math.min(...sets.map(x => x.reps)) >= ex.max + 3;
     if (big && !far) return { kg: W, up: true, reps: true, text: `↑ Wdh. über ${ex.max} statt Gewicht` };
-    const n = rir != null && rir >= 3 ? 2 : 1, kg = round2(W + ex.step * n);
+    const n = top && rir != null && rir >= 3 ? 2 : 1, kg = round2(W + ex.step * n);
     return { kg, up: true, text: `↑ ${kgLabel(ex, kg)}${n > 1 ? " · RIR war hoch" : ""}` };
   }
+  if (tooHard) return { kg: W, up: false, text: `${kgLabel(ex, W)} halten · Satz 1 war RIR ${sets[0].rir}, Ziel ${rirOf(ex)}` };
   if (rir === 0 && ex.min && sets.some(x => x.reps < ex.min)) return { kg: W, up: false, text: `${kgLabel(ex, W)} halten · Wdh. waren unter ${ex.min}` };
   return { kg: W, up: false, text: `${kgLabel(ex, W)} halten · Wdh. steigern` };
 }
@@ -1229,9 +1236,7 @@ function trendInfo(pts) {
   if (pts.length < 2) return null;
   const first = pts[0].v, last = pts[pts.length - 1].v;
   const pct = first > 0 ? Math.round((last - first) / first * 100) : 0;
-  let stall = false;
-  if (pts.length >= 4) { const before = Math.max(...pts.slice(0, -3).map(p => p.v)), recent = Math.max(...pts.slice(-3).map(p => p.v)); stall = recent <= before; }
-  return { first, last, pct, stall };
+  return { first, last, pct };
 }
 
 /* ----- Garmin-Daten dauerhaft speichern (wandern mit der Drive-Datei) ----- */
@@ -2171,7 +2176,7 @@ function planHTML() {
   </section>
   <section class="card"><h2>Übungen</h2>
     <div class="seg" role="group" aria-label="Tag">${DAY_KEYS.map(k => `<button id="pe-day-${k}" data-act="pe-day" data-v="${k}" aria-pressed="${P.day === k}">Tag ${k}</button>`).join("")}</div>
-    <p class="note-line">Name ändern behält den Verlauf. Steigerung = Gewichtssprung, wenn alle Sätze das obere Wdh.-Ende erreichen. Der Link öffnet sich beim Tippen auf den Übungsnamen.</p>
+    <p class="note-line">Name ändern behält den Verlauf. Steigerung = Gewichtssprung, wenn Satz 1 das obere Wdh.-Ende bei Ziel-RIR erreicht und die übrigen Sätze mindestens in der Mitte liegen. Bei großen Sprüngen zählen erst alle Sätze am oberen Ende. Der Link öffnet sich beim Tippen auf den Übungsnamen.</p>
   </section><div class="pe">`;
   list.forEach((e, i) => {
     h += `<div class="pe-item" data-idx="${i}">
@@ -2349,11 +2354,13 @@ function rirToday(e) {
 }
 const fmtPct = v => (v < 0 ? "−" : "") + fmtKg(Math.abs(v));
 const floorStep = (kg, step) => step > 0 ? round2(Math.floor(kg / step + 1e-9) * step) : kg;
-/* Stagnation: mindestens 4 vergleichbare Einheiten ohne Deload, und das beste e1RM der letzten 3 liegt nicht über dem besten davor */
+/* Stagnation nach dem Bericht: In der Definition zählt nur ein Rückgang (zweimal in Folge schwächer), Halten ist in Ordnung.
+   Bei Rekomposition und Lean Bulk zählt weiterhin fehlender Fortschritt: das beste e1RM der letzten 3 Einheiten liegt nicht über dem besten davor.
+   Deload und Leichter Tag zählen nicht mit. */
 function stallOf(exId) {
-  const pts = [];
+  const pts = [], cut = goalOf() === "cut", need = cut ? 3 : 4;
   for (const s of S.sessions) {
-    if (s.week === 6) continue;
+    if (s.week === 6 || s.light) continue;
     const x = (s.exercises || []).find(y => y.id === exId); if (!x) continue;
     const v = Math.max(0, ...(x.sets || []).map(z => z.kg > 0 ? e1rm(z.kg, z.reps || 0) : (z.reps || 0)));
     if (!(v > 0)) continue;
@@ -2362,12 +2369,33 @@ function stallOf(exId) {
     pts.push({ date: s.date, v });
     if (pts.length >= 6) break;
   }
-  if (pts.length < 4) return null;
-  const rs = (S.settings.resets || {})[exId];
-  if (rs && rs >= pts[3].date) return null; /* nach einem Neustart erst wieder neu bewerten */
+  if (pts.length < need) return null;
+  const rs = (S.settings.resets || {})[exId], done = (S.settings.stallSteps || {})[exId];
+  if (rs && rs >= pts[need - 1].date) return null; /* nach einem Neustart erst wieder neu bewerten */
+  if (done && done.at >= pts[1].date) return null; /* nach einer Maßnahme zwei Einheiten abwarten */
+  if (cut) {
+    if (!(pts[0].v < pts[1].v - 1e-9 && pts[1].v < pts[2].v - 1e-9)) return null;
+    return { cut, since: pts[1].date, drop: Math.round((1 - pts[0].v / pts[2].v) * 100) };
+  }
   const recent = Math.max(...pts.slice(0, 3).map(p => p.v)), before = Math.max(...pts.slice(3).map(p => p.v));
   if (recent > before + 1e-9) return null;
-  return { since: pts[2].date, drop: before > 0 ? Math.round((1 - recent / before) * 100) : 0 };
+  return { cut, since: pts[2].date, drop: Math.round((1 - recent / before) * 100) };
+}
+/* Maßnahmen in der Reihenfolge des Berichts: 1 Schlaf und Kalorien, 2 Wdh.-Bereich, 3 Übung tauschen, 4 Gewicht −10 %.
+   Die nächste Stufe kommt erst, wenn die Übung nach der vorigen wieder stagniert. Nach 8 Wochen beginnt die Reihe von vorn. */
+function stallStep(exId) {
+  const d = (S.settings.stallSteps || {})[exId];
+  return !d || d.at < addDaysIso(todayISO(), -56) ? 1 : d.n % 4 + 1;
+}
+function stallTip(e, st) {
+  const n = stallStep(e.id), d = e.max > 12 ? -3 : 2;
+  const done = `<button class="btn ghost sm" data-act="coach-step" data-v="${e.id}">Erledigt</button>`;
+  const what = n === 1 ? `Prüfe zuerst Schlaf (7–9 h) und Kalorien${st.cut ? ", iss bei Bedarf 150–200 kcal pro Tag mehr" : ""}. ${done}`
+    : n === 2 ? `Schlaf und Kalorien hast du geprüft. Ändere jetzt den Wdh.-Bereich unter <b>Plan → Übungen</b>${e.min && e.max ? `, z. B. ${e.min + d}–${e.max + d} statt ${e.min}–${e.max}` : ""}, und passe das Gewicht dazu an. ${done}`
+    : n === 3 ? `Tausch die Übung jetzt im Training über „⇄ Tauschen“${e.alts && e.alts.length ? `, z. B. gegen ${esc(e.alts[0])}` : ""}. ${done}`
+    : e.step > 0 && !e.bw ? `Die anderen Schritte haben nicht gereicht. Bau jetzt mit 10 % weniger Gewicht neu auf. <button class="btn ghost sm" data-act="coach-reset" data-v="${e.id}">Nächstes Mal −10 %</button>`
+    : `Die anderen Schritte haben nicht gereicht. Variiere die Ausführung (Tempo, Pause unten). ${done}`;
+  return `<b>${esc(e.name)}: ${st.cut ? `zweimal in Folge schwächer (−${fmtKg(st.drop)} %)` : `seit 3 Einheiten kein Fortschritt${st.drop > 0 ? ` (−${st.drop} %)` : ""}`}.</b> Schritt ${n} von 4: ${what}`;
 }
 function lightToday() { const l = LS.get("lightNext"); return !!(l && l.date === todayISO()); }
 function coachTips() {
@@ -2380,15 +2408,15 @@ function coachTips() {
   }
   /* 2. Stagnation je Übung und vorgezogener Deload */
   const seen = new Set(), stalls = [];
-  for (const k of DAY_KEYS) for (const e of planEx(k)) { if (seen.has(e.id)) continue; seen.add(e.id); const st = stallOf(e.id); if (st && !recommend(e, lastEntry(S.sessions, e.id)).up) stalls.push({ e, st }); } /* obere Wdh.-Grenze erreicht = Steigerung fällig, keine Stagnation */
-  if (stalls.length >= 3 && ri.round >= 3 && ri.round < 6) add("deload-" + (S.settings.blockStart || "") + "-" + ri.round, 1, `<b>${stalls.length} Übungen stagnieren gleichzeitig.</b> Das deutet auf Ermüdung hin, nicht auf zu wenig Training. Zieh den Deload vor: Tippe im Training oben auf „Runde“ und wähle Runde 6.`);
-  for (const { e, st } of stalls.slice(0, 2)) add("stall-" + e.id + "-" + st.since, 1, `<b>${esc(e.name)}: seit 3 Einheiten kein Fortschritt${st.drop > 0 ? ` (−${st.drop} %)` : ""}.</b> ${e.step > 0 && !e.bw ? "Bau einmal mit 10 % weniger Gewicht neu auf" : "Variiere die Ausführung (Tempo, Pause unten)"}${e.alts && e.alts.length ? ` oder tausch sie im Training gegen ${esc(e.alts[0])}` : ""}. ${e.step > 0 && !e.bw ? `<button class="btn ghost sm" data-act="coach-reset" data-v="${e.id}">Nächstes Mal −10 %</button>` : ""}`);
+  for (const k of DAY_KEYS) for (const e of planEx(k)) { if (seen.has(e.id)) continue; seen.add(e.id); const st = stallOf(e.id); if (st && !recommend(e, lastEntry(S.sessions, e.id)).up) stalls.push({ e, st }); } /* Steigerung fällig = keine Stagnation */
+  if (stalls.length >= 3 && ri.round >= 3 && ri.round < 6) add("deload-" + (S.settings.blockStart || "") + "-" + ri.round, 1, `<b>${stalls.length} Übungen ${goalOf() === "cut" ? "gehen gleichzeitig zurück" : "stagnieren gleichzeitig"}.</b> Das deutet auf Ermüdung hin, nicht auf zu wenig Training. Zieh den Deload vor: Tippe im Training oben auf „Runde“ und wähle Runde 6.`);
+  for (const { e, st } of stalls.slice(0, 2)) add("stall-" + e.id + "-" + stallStep(e.id) + "-" + st.since, 1, stallTip(e, st));
   /* 3. Körpergewicht und Kraft zusammen betrachten */
   const bl = bodyList(), t = bodyTrend(bl), goal = goalOf(), g = GOALS[goal];
   if (!bl.length || bl[bl.length - 1].date < addDaysIso(today, -7)) add("body-" + today, 3, `<b>Seit über einer Woche kein Körpergewicht eingetragen.</b> Ohne diese Werte kann GymBuddy deine Kalorien nicht nachsteuern. <button class="btn ghost sm" data-act="tab" data-v="ana">Eintragen</button>`);
   else if (t && t.pct != null) {
     const weak = stalls.filter(x => isCompound(x.e)).map(x => x.e.name), key = "w-" + bl[bl.length - 1].date;
-    if (goal === "cut" && t.pct < g.lo && weak.length) add(key, 0, `<b>Du verlierst ${fmtKg(Math.abs(t.pct))} % pro Woche, und ${esc(weak.slice(0, 2).join(" und "))} ${weak.length === 1 ? "stagniert" : "stagnieren"}.</b> Das Defizit ist zu groß, du riskierst Muskeln. Iss rund 200 kcal pro Tag mehr, zum Beispiel einen Skyr-Becher.`);
+    if (goal === "cut" && t.pct < g.lo && weak.length) add(key, 0, `<b>Du verlierst ${fmtKg(Math.abs(t.pct))} % pro Woche, und ${esc(weak.slice(0, 2).join(" und "))} ${weak.length === 1 ? "geht" : "gehen"} zurück.</b> Das Defizit ist zu groß, du riskierst Muskeln. Iss rund 200 kcal pro Tag mehr, zum Beispiel einen Skyr-Becher.`);
     else if (goal === "cut" && t.pct > g.hi && waistDelta(21) <= -1) add(key + "-wa", 2, `<b>Die Waage steht fast, aber die Taille ist ${fmtKg(Math.abs(waistDelta(21)))} cm schmaler als vor 3 Wochen.</b> Du baust Fett ab und Muskeln auf. Kalorien noch nicht senken, nächste Woche wieder prüfen.`);
     else if (t.pct < g.lo || t.pct > g.hi) add(key, 2, `<b>Gewicht: ${t.pct >= 0 ? "+" : "−"}${fmtKg(Math.abs(t.pct))} % pro Woche, Ziel ${fmtPct(g.lo)} bis ${fmtPct(g.hi)} %.</b> ${t.pct < g.lo ? "Iss rund 150–200 kcal pro Tag mehr." : "Iss rund 150–200 kcal pro Tag weniger."}`);
   }
@@ -2762,6 +2790,7 @@ function finishWorkout() {
   const doc = { date: D.date, day: D.day, week: D.week, exercises, startedAt, endedAt, createdAt: D.editingId ? (D.createdAt || D.startedAt) : now, updatedAt: now };
   const pv = D.editingId ? (old && old.pv) : PLAN_V; if (pv) doc.pv = pv;
   const ttl = D.editingId ? (old && old.title) : (S.plan[D.day] && S.plan[D.day].title); if (ttl) doc.title = ttl;
+  if (D.editingId ? (old && old.light) : D.light) doc.light = true; /* Leichter Tag zählt nicht für die Stagnation */
   if (old && old.fb) doc.fb = old.fb; if (old && old.fbSkip) doc.fbSkip = old.fbSkip;
   if (old && old.hr && old.startedAt === startedAt && old.endedAt === endedAt) doc.hr = old.hr;
   saveSession(id, doc);
@@ -2912,7 +2941,8 @@ document.addEventListener("click", ev => {
     case "ana-weeks": S.anaWeeks = Number(v) || 4; render(); return;
     case "sum-close": S.summary = null; render(); return;
     case "coach-hide": { const hd = LS.get("coachHide") || {}; hd[v] = todayISO(); const ks = Object.keys(hd).sort((a, b) => hd[b].localeCompare(hd[a])).slice(0, 150); LS.set("coachHide", Object.fromEntries(ks.map(k => [k, hd[k]]))); render(); return; }
-    case "coach-reset": { const rs = Object.assign({}, S.settings.resets, { [v]: todayISO() }); saveSettings(Object.assign({}, S.settings, { resets: rs })); const ex = findPlanEx(v); render(); toast(`${ex ? ex.name : "Übung"}: nächstes Mal 10 % leichter, dann wieder steigern`, 4000); syncFromTap(false); return; }
+    case "coach-step": { const n = stallStep(v); saveSettings(Object.assign({}, S.settings, { stallSteps: Object.assign({}, S.settings.stallSteps, { [v]: { n, at: todayISO() } }) })); render(); toast("Notiert. Der Coach schaut sich die nächsten zwei Einheiten an.", 4000); syncFromTap(false); return; }
+    case "coach-reset": { const rs = Object.assign({}, S.settings.resets, { [v]: todayISO() }), steps = Object.assign({}, S.settings.stallSteps); delete steps[v]; saveSettings(Object.assign({}, S.settings, { resets: rs, stallSteps: steps })); const ex = findPlanEx(v); render(); toast(`${ex ? ex.name : "Übung"}: nächstes Mal 10 % leichter, dann wieder steigern`, 4000); syncFromTap(false); return; }
     case "light-next": if (v === "1") LS.set("lightNext", { date: todayISO() }); else LS.del("lightNext"); render(); toast(v === "1" ? "Leichter Tag: Beim Start fällt je Übung ein Satz weg" : "Leichter Tag aus"); return;
     case "light-draft": setLight(v === "1"); { const y = window.scrollY; render(); window.scrollTo(0, y); } return;
     case "week-goal": saveSettings(Object.assign({}, S.settings, { weekGoal: Number(v) === 4 ? 4 : 3 })); render(); toast(`Ziel: ${v} Einheiten pro Woche`); syncFromTap(false); return;
@@ -3439,12 +3469,12 @@ function analysisHTML() {
   const exs = []; const seen = new Set();
   for (const k of DAY_KEYS) for (const e of planEx(k)) if (!seen.has(e.id)) { seen.add(e.id); exs.push(e); }
   for (const x of knownExtras()) if (!seen.has(x.id)) { seen.add(x.id); exs.push({ id: x.id, name: x.name }); }
-  const tr = exs.map(e => { const pts = strengthSeries(S.sessions, e.id, from, today); return { e, pts, t: trendInfo(pts) }; }).filter(x => x.t);
+  const tr = exs.map(e => { const pts = strengthSeries(S.sessions, e.id, from, today); const t = trendInfo(pts); if (t) t.stall = !!stallOf(e.id); return { e, pts, t }; }).filter(x => x.t);
   tr.sort((a, b) => (b.t.stall - a.t.stall) || (b.t.pct - a.t.pct));
   const stalls = tr.filter(x => x.t.stall);
-  h += `<section class="card"><h2>Kraftentwicklung</h2><p class="note-line">Geschätztes Maximalgewicht (e1RM) vom ersten zum letzten Training im Zeitraum, bei Körpergewicht die Wiederholungen. Stagnation heißt: in den letzten drei Trainings kein neuer Bestwert.</p>
-    ${tr.length ? `<div class="trlist">${tr.map(x => `<div class="trrow"><span class="trn">${esc(x.e.name)}</span>${spark(x.pts.map(p => p.v))}<span class="trv num">${fmtKg(x.t.first)} → ${fmtKg(x.t.last)}${x.pts[0].bw ? " Wdh." : " kg"}</span><span class="pill ${x.t.stall ? "warn" : x.t.pct > 0 ? "up" : ""}">${x.t.stall ? "Stagnation" : (x.t.pct > 0 ? "+" : "") + x.t.pct + " %"}</span></div>`).join("")}</div>` : `<p class="note-line">Noch zu wenige Trainings im Zeitraum. Jede Übung braucht mindestens zwei Einträge.</p>`}
-    ${stalls.length ? `<p class="note-line"><b>Tipp bei Stagnation:</b> erst Schlaf und Erholung prüfen, dann das Gewicht für zwei Trainings um 5–10 % senken und neu aufbauen oder die Übung im nächsten Block tauschen.</p>` : ""}</section>`;
+  h += `<section class="card"><h2>Kraftentwicklung</h2><p class="note-line">Geschätztes Maximalgewicht (e1RM) vom ersten zum letzten Training im Zeitraum, bei Körpergewicht die Wiederholungen. ${goalOf() === "cut" ? "In der Definition ist Halten ein Erfolg. Markiert wird nur ein Rückgang: zweimal in Folge schwächer." : "Stagnation heißt: in den letzten drei Trainings kein neuer Bestwert."} Deload und Leichter Tag zählen dabei nicht.</p>
+    ${tr.length ? `<div class="trlist">${tr.map(x => `<div class="trrow"><span class="trn">${esc(x.e.name)}</span>${spark(x.pts.map(p => p.v))}<span class="trv num">${fmtKg(x.t.first)} → ${fmtKg(x.t.last)}${x.pts[0].bw ? " Wdh." : " kg"}</span><span class="pill ${x.t.stall ? "warn" : x.t.pct > 0 ? "up" : ""}">${x.t.stall ? (goalOf() === "cut" ? "Rückgang" : "Stagnation") : (x.t.pct > 0 ? "+" : "") + x.t.pct + " %"}</span></div>`).join("")}</div>` : `<p class="note-line">Noch zu wenige Trainings im Zeitraum. Jede Übung braucht mindestens zwei Einträge.</p>`}
+    ${stalls.length ? `<p class="note-line"><b>Reihenfolge:</b> erst Schlaf und Kalorien prüfen, dann den Wdh.-Bereich anpassen, dann die Übung tauschen und erst zuletzt das Gewicht um 10 % senken.</p>` : ""}</section>`;
   if (!gmOn()) return h + `<section class="card"><h2>Garmin</h2><p class="note-line">Verbinde Garmin unter <b>Plan → Garmin</b>, um hier Puls im Training, deinen Erholungstrend und andere Sportarten wie Basketball zu sehen.</p></section>` + monthReportHTML();
   /* Puls im Krafttraining */
   const withHr = ses.filter(s => s.hr);
