@@ -1,6 +1,6 @@
 # Zusammenfassung: Trainingsplan, Ernährung und GymBuddy
 
-Stand: 27.12.2026
+Stand: 29.12.2026
 
 ## Änderungen im Überblick
 | # | Änderung | Wo |
@@ -19,6 +19,7 @@ Stand: 27.12.2026
 | 12 | Supersatz für ein Training auflösen, z. B. wenn nicht beide Geräte frei sind | App, Trainingsplan |
 | 13 | Ziel-RIR bei jeder Übung im Training, im Plan einstellbar | App |
 | 14 | Pausenfenster korrigiert: ideal nach 1 Ruhetag statt am Tag danach | App |
+| 15 | Steigerung und Stagnation an den Bericht angeglichen: früher steigern, −10 % erst als letzter Schritt | App, Trainingsplan |
 
 ## 1. Trainingsplan ([trainingsplan.md](trainingsplan.md))
 - **Ziel:** Kraft aufbauen und eine athletische Figur bekommen, im Stil von Hemsworth oder Ritchson. Ausgangsdaten: 105 kg, 187 cm, 34 Jahre. Aktuelle Phase ist **Definition**. Der Lean Bulk beginnt, wenn Taille, Fotos und Körperfett-Trend (ca. 12–15 %) passen, nicht bei einem festen Gewicht.
@@ -72,8 +73,10 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Zusammenfassung nach dem Training:** Dauer, Sätze, Volumen im Vergleich zum letzten Mal und neue Bestleistungen.
 
 ### Coach
-- Erkennt Stagnation und schlägt einen Neustart mit −10 % vor.
-- Empfiehlt einen frühen Deload, wenn mehrere Übungen stagnieren.
+- Erkennt in der Definition einen Rückgang (zweimal in Folge schwächer), Halten gilt als Erfolg. Bei Rekomposition und Lean Bulk zählt fehlender Fortschritt.
+- Nennt dann einen Schritt nach dem anderen: Schlaf und Kalorien, Wiederholungsbereich, Übung tauschen, zuletzt −10 % Gewicht.
+- Schlägt eine Steigerung vor, wenn Satz 1 das obere Ende beim Ziel-RIR erreicht und die übrigen Sätze mindestens in der Mitte liegen.
+- Empfiehlt einen frühen Deload, wenn mehrere Übungen gleichzeitig zurückgehen.
 - Bietet einen „Leichten Tag“ an, wenn die Garmin-Werte schlecht sind.
 - Passt Pausen und Gewicht an, je nachdem wie viele Wiederholungen noch gegangen wären (RIR).
 - Zeigt fällige Gewichtssteigerungen an.
@@ -100,7 +103,7 @@ Verglichen wurden Hevy, Strong, Jefit, Fitbod und Alpha Progression. GymBuddy wa
 - **Farben:** heller und dunkler Modus. Die Tagesfarben folgen den Hantelscheiben.
 
 ## 6. Technik und Stand
-- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v31.
+- Alle Änderungen liegen auf `main`. Damit eine neue Version lädt, die App einmal ganz schließen und wieder öffnen. Der Offline-Speicher ist auf Version v32.
 - **Getestet:**
   - Die früheren Funktionen im Browser mit den echten Trainingsdaten.
   - Serie, Kalender, Taille, Ernährung und das neue UI im Browser mit Testdaten, hell und dunkel.

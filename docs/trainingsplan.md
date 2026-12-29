@@ -71,8 +71,8 @@ Schreibweise: Sätze × Wiederholungen. Supersatz bedeutet: beide Übungen direk
 Mehr Volumen kommt in dieser Reihenfolge dazu: Bleiben Kraft und Erholung 3–4 Wochen stabil, zuerst +1 Satz Seitheben (A oder C) und +1 Satz Rudern. Gehen die Grundübungen zurück, fallen zuerst die zusätzlichen Isolationssätze weg, nie die schweren Sätze.
 
 ## Progression
-- **Doppelte Progression:** Schaffst du das obere Ende des Wiederholungsbereichs, schlägt GymBuddy die nächste Steigerung vor (2,5 kg an der Langhantel, 2 kg an Kurzhanteln, 5 kg an Maschinen). Sonst bleibt das Gewicht gleich, und du steigerst die Wiederholungen.
-- **Kleine Gewichte:** Bei Seitheben und Curls zuerst die Wiederholungen bis ans obere Ende ausreizen, von 8 auf 10 kg sind es +25 %. Am Kabel lässt sich feiner steigern.
+- **Doppelte Progression:** Erreicht Satz 1 das obere Ende des Wiederholungsbereichs beim Ziel-RIR und liegen die übrigen Sätze mindestens in der Mitte, schlägt GymBuddy die nächste Steigerung vor. Beispiel 3 × 5–7: 7 / 6 / 6 reicht. Schritte: (2,5 kg an der Langhantel, 2 kg an Kurzhanteln, 5 kg an Maschinen). War Satz 1 anstrengender als das Ziel-RIR, bleibt das Gewicht noch gleich. Sonst bleibt das Gewicht gleich, und du steigerst die Wiederholungen.
+- **Kleine Gewichte:** Bei Seitheben und Curls zuerst die Wiederholungen bis ans obere Ende ausreizen, von 8 auf 10 kg sind es +25 %. Ist der nächste Schritt größer als 12 %, verlangt GymBuddy deshalb zuerst alle Sätze am oberen Ende und dann noch 3 Wiederholungen mehr. Am Kabel lässt sich feiner steigern.
 - **RIR (Wiederholungen in Reserve):** Grundübungen 1–2, Isolation 0–1. Bei RIR 4 oder mehr den nächsten Satz schwerer machen.
 - **Neue Übungen:** Beim ersten Mal schlägt GymBuddy ein Gewicht vor, mit RIR 3. Hast du eine verwandte Übung schon gemacht, rechnet die App aus deren bestem Satz um (z. B. Kurzhantel-Bankdrücken aus Langhantel-Bankdrücken). Sonst gibt sie einen vorsichtigen Richtwert vor. Liegt Satz 1 deutlich über dem Zielbereich, erhöht sie die Folgesätze. Eine eigene Einstiegsrunde für den ganzen Block gibt es nicht mehr.
 - **Tempo:** kontrolliert ablassen, kraftvoll drücken oder ziehen.
@@ -90,7 +90,9 @@ Im Defizit heißt Stagnation „Rückgang“, nicht „keine Steigerung“. Halt
 1. Schlaf (7–9 h) und Kalorien prüfen, ggf. 150–200 kcal mehr essen.
 2. Den Wiederholungsbereich anpassen.
 3. Die Übung tauschen.
-4. Erst dann das Gewicht um etwa 10 % zurücksetzen. Der Coach in GymBuddy schlägt das vor.
+4. Erst dann das Gewicht um etwa 10 % zurücksetzen.
+
+Der Coach in GymBuddy führt dich durch diese Reihenfolge: Er zeigt immer nur den nächsten Schritt. Tippst du auf „Erledigt“, wartet er zwei Einheiten ab und nennt den folgenden Schritt nur, wenn die Übung wieder zweimal in Folge schwächer wird. Deload und Leichte Tage zählen nicht mit. Nach 8 Wochen beginnt die Reihe von vorn. Bei Rekomposition und Lean Bulk reagiert der Coach schon auf fehlenden Fortschritt.
 
 Gehen mehrere Übungen gleichzeitig zurück, empfiehlt der Coach einen frühen Deload.
 
