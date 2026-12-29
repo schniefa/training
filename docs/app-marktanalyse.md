@@ -52,21 +52,12 @@ Fitbod und Alpha Progression passen das Training selbst an. GymBuddy wusste viel
 3. **RIR steuert den nächsten Satz:** Gibst du RIR 4+ an, rechnet GymBuddy über das e1RM inklusive Reserve das passende Gewicht für den nächsten Satz aus (+1 bis +2 Stufen). Bei RIR 0 in einer Grundübung erinnert die App daran, dass RIR 1–2 reicht.
 4. **RIR steuert die Pause:** Bei RIR 0 läuft die volle maximale Pause, bei RIR 3 oder mehr nur die Mindestpause.
 
-## Update: Ausführung als Animation
-Hevy, Jefit und Fitbod zeigen zu jeder Übung ein kurzes Loop-Video. GymBuddy macht das jetzt auch:
-- Jede Übungskarte hat ein kleines bewegtes Vorschaubild. Ein Tipp darauf öffnet die große Animation mit dem Link zur ausführlichen Anleitung.
-- Die Alternativen unter „⇄ Tauschen“ zeigen ebenfalls eine Vorschau, damit du vor dem Tausch die Übung erkennst.
-- Die Animation blendet Start- und Endposition im Wechsel über, wie ein GIF.
-- Bildquelle: [free-exercise-db](https://github.com/yuhonas/free-exercise-db), eine Open-Source-Übungsdatenbank. Alle Übungen und Alternativen des Plans sind abgedeckt.
-- Die Bilder liegen nicht im Repo. Sie werden beim ersten Anzeigen geladen und danach vom Service Worker offline gespeichert, also auch ohne Netz im Gym verfügbar.
-- Für die Bilder nennt die Datenbank keine eindeutige Lizenz. Für eine private App ist das unkritisch.
-- **Nicht genutzt:** modusx-Bilder. Sie sind urheberrechtlich geschützt. Eine daraus gebaute Animation läge im öffentlichen Repo, das wäre eine Weiterverbreitung. Die modusx-Anleitungen bleiben als Link „↗“.
-- Eigene Übungen ohne Bild in der Datenbank zeigen keine Animation.
-
 ## Update: Ausführung als 3D-Modell
 
 - Ein Tipp auf das Vorschaubild öffnet jetzt ein drehbares 3D-Modell mit richtiger Ausführung, typischen Fehlern und beteiligten Muskeln.
-- Die Bildanimation bleibt für Übungen ohne Modell (Ab-Wheel) und als Ersatz, wenn 3D auf dem Gerät nicht läuft.
+- Jede Karte und jede Alternative unter „⇄ Tauschen“ zeigt ein kleines Vorschaubild, das zwischen Start- und Endposition wechselt. Es ist aus dem 3D-Modell gerendert und dient auch als Ersatz, wenn 3D auf dem Gerät nicht läuft.
+- Die früheren Fotos aus free-exercise-db sind entfernt. Das Ab-Wheel und eigene Übungen haben kein Bild.
+- **Nicht genutzt:** modusx-Bilder. Sie sind urheberrechtlich geschützt. Die modusx-Anleitungen bleiben als Link „↗“.
 - Quelle: TalktoFit 3D Exercises und gym3d, beide MIT-Lizenz. Die nötigen Dateien (rund 33 MB) liegen im Repo, die App lädt nur, was sie braucht.
 
 ## Update: Was noch gefehlt hat, und neues UI (18.12.2026)

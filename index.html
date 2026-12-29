@@ -356,22 +356,17 @@ td { padding: 6px 8px 6px 0; border-top: 1px solid var(--line); vertical-align: 
 .body-st.off { background: var(--warn-soft); }
 .sumcard { border-left: 6px solid var(--c); }
 .ex-cue { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.35; }
-.demo-a { position: relative; display: block; overflow: hidden; background: #fff; border-radius: 6px; padding: 0; border: 1px solid var(--line); }
+.demo-a { position: relative; display: block; overflow: hidden; background: #E2E7EC; border-radius: 8px; padding: 0; border: 1px solid var(--line); }
 .demo-a img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .demo-a img + img { animation: demo-fade 2.6s ease-in-out infinite; }
 .demo-a.err { display: none; }
-.demo-th { width: 54px; height: 36px; cursor: pointer; align-self: center; }
-button.demo-th::after { content: "▶"; position: absolute; right: 2px; bottom: 2px; z-index: 1; font-size: 9px; line-height: 1; color: #fff; background: rgba(0,0,0,.55); border-radius: 3px; padding: 2px 3px; }
-button.demo-th.d3-th { width: 64px; height: 44px; }
-button.d3-th.err { display: block; background: var(--surface-2); } /* Bild fehlt: das 3D-Modell bleibt erreichbar */
-button.d3-th.err img { display: none; }
-button.d3-th.err::after { inset: 0; display: grid; place-content: center; font-size: 14px; }
-button.d3-th::after { content: "3D"; font-weight: 700; padding: 2px 4px; }
-.demo-big { width: 100%; aspect-ratio: 850 / 567; margin-top: 8px; }
-.demo-big img { object-fit: contain; }
+.demo-th { width: 72px; height: 50px; align-self: center; }
+button.demo-th { cursor: pointer; }
+button.demo-th::after { content: "3D"; position: absolute; right: 2px; bottom: 2px; z-index: 1; font-size: 9px; font-weight: 700; line-height: 1; color: #fff; background: rgba(0,0,0,.55); border-radius: 3px; padding: 2px 4px; }
+button.demo-th.err { display: block; background: var(--surface-2); } /* Bild fehlt: das 3D-Modell bleibt erreichbar */
+button.demo-th.err img { display: none; }
+button.demo-th.err::after { inset: 0; display: grid; place-content: center; font-size: 14px; }
 .pe-3d { justify-self: start; min-height: 36px; }
-.demo .note-line { margin: 6px 0 0; }
-.demo small { color: var(--muted); font-size: 11px; }
 /* 3D-Ausführung als eigenes Blatt über der App */
 html:has(#d3[open]) { overflow: hidden; }
 #d3 { width: 100%; max-width: 560px; height: 100dvh; max-height: 100dvh; margin: 0 auto; border: 0; padding: 0; background: var(--bg); color: var(--fg); overflow-y: auto; overscroll-behavior: contain; }
@@ -388,7 +383,7 @@ html:has(#d3[open]) { overflow: hidden; }
 .d3-cap.bad { background: #B3221B; }
 .d3-load { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; text-align: center; background: var(--surface-2); overflow: hidden; }
 .d3-load p { margin: 0; }
-.d3-load .demo-a { width: min(260px, 70vw); aspect-ratio: 850 / 567; }
+.d3-load .demo-a { width: min(260px, 70vw); aspect-ratio: 16 / 11; }
 .d3-body { display: grid; gap: 14px; padding: 12px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
 .d3-body h3 { font-size: 15px; margin-bottom: 8px; }
 .d3-body .seg { grid-template-columns: 1fr 1fr; }
@@ -676,16 +671,7 @@ const MX_PAGE = {
   "trizepsdrücken kabel mit seil": "trizepsdruecken-kabelzug/trizeps-pushdowns-am-kabel/", "trizepsstrecken über kopf am kabel": "trizepsdruecken-kabelzug/trizepsdruecken-ueber-kopf-am-kabelzug/"
 };
 const GUIDE = n => { const k = String(n || "").trim().toLowerCase(); return MX_PAGE[k] ? MX + MX_PAGE[k] : "https://modusx.de/?s=" + encodeURIComponent(String(n || "").replace(/\s*\(.*?\)\s*/g, " ").trim()); };
-/* Ausführungs-Animation: je Übung Start- und Endbild aus der freien free-exercise-db (github.com/yuhonas/free-exercise-db),
-   im Wechsel überblendet wie ein GIF. Die Bilder werden nicht im Repo gespeichert, sondern geladen und vom Service Worker offline vorgehalten. */
-const MEDIA_BASE = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
-const MEDIA = {"bankdrücken langhantel":"Barbell_Bench_Press_-_Medium_Grip","bankdrücken kurzhantel":"Dumbbell_Bench_Press","schrägbankdrücken langhantel 30°":"Barbell_Incline_Bench_Press_-_Medium_Grip","langhantelrudern vorgebeugt":"Bent_Over_Barbell_Row","t-bar-rudern":"T-Bar_Row_with_Handle","pendlay-rudern":"Bent_Over_Barbell_Row","latzug breiter obergriff":"Wide-Grip_Lat_Pulldown","klimmzüge (zusatzgewicht)":"Pullups","latzug neutraler griff":"V-Bar_Pulldown","military press langhantel stehend":"Standing_Military_Press","schulterdrücken kurzhantel sitzend":"Seated_Dumbbell_Press","schulterdrückmaschine":"Machine_Shoulder_Military_Press","seitheben am kabel":"Cable_Seated_Lateral_Raise","seitheben am kabel (myo-reps)":"Cable_Seated_Lateral_Raise","seitheben einarmig am kabel":"Cable_Seated_Lateral_Raise","seitheben kurzhantel":"Side_Lateral_Raise","seitheben maschine":"Side_Lateral_Raise","seitheben sitzend kurzhantel":"Seated_Side_Lateral_Raise","sz-curls":"EZ-Bar_Curl","langhantel-curls":"Barbell_Curl","schrägbank-curls kurzhantel":"Incline_Dumbbell_Curl","french press sz-stange schrägbank":"Incline_Barbell_Triceps_Extension","enges bankdrücken":"Close-Grip_Barbell_Bench_Press","skullcrusher kurzhantel":"Decline_Dumbbell_Triceps_Extension","hängendes beinheben":"Hanging_Leg_Raise","beinheben am dip-barren":"Knee_Hip_Raise_On_Parallel_Bars","ab-wheel-rollout":"Ab_Roller","kniebeuge langhantel":"Barbell_Squat","hackenschmidt-kniebeuge (hack squat)":"Hack_Squat","frontkniebeuge":"Front_Barbell_Squat","rumänisches kreuzheben langhantel":"Romanian_Deadlift","kreuzheben konventionell":"Barbell_Deadlift","rumänisches kreuzheben kurzhantel":"Stiff-Legged_Dumbbell_Deadlift","bulgarian split squats kurzhantel (je bein)":"Split_Squat_with_Dumbbells","ausfallschritte gehend kurzhantel":"Dumbbell_Lunges","step-ups kurzhantel":"Dumbbell_Step_Ups","beinbeuger sitzend":"Seated_Leg_Curl","beinbeuger liegend":"Lying_Leg_Curls","nordic curls":"Natural_Glute_Ham_Raise","wadenheben stehend":"Standing_Calf_Raises","wadenheben an der beinpresse":"Calf_Press_On_The_Leg_Press_Machine","wadenheben multipresse":"Smith_Machine_Calf_Raise","wadenheben sitzend":"Seated_Calf_Raise","kabel-crunch kniend":"Cable_Crunch","crunch-maschine":"Ab_Crunch_Machine","schrägbankdrücken kurzhantel 30°":"Incline_Dumbbell_Press","schrägbankdrücken multipresse":"Smith_Machine_Incline_Bench_Press","schrägbankpresse maschine":"Leverage_Incline_Chest_Press","rudern maschine mit brustauflage":"Leverage_Iso_Row","kabelrudern einarmig sitzend":"Seated_One-arm_Cable_Pulley_Rows","kurzhantelrudern einarmig":"One-Arm_Dumbbell_Row","kurzhantelrudern einarmig, lat-betont":"One-Arm_Dumbbell_Row","dips":"Dips_-_Chest_Version","brustpresse maschine":"Leverage_Chest_Press","cable crossover von oben":"Cable_Crossover","latzug eng, neutraler griff":"V-Bar_Pulldown","überzüge am kabel":"Straight-Arm_Pulldown","klimmzüge neutraler griff":"V-Bar_Pullup","reverse butterfly maschine":"Reverse_Machine_Flyes","reverse flys kurzhantel vorgebeugt":"Seated_Bent-Over_Rear_Delt_Raise","face pulls am seil":"Face_Pull","bayesian curls":"Standing_One-Arm_Cable_Curl","hammercurls":"Hammer_Curls","trizepsstrecken über kopf am kabel":"Cable_Rope_Overhead_Triceps_Extension","trizepsdrücken kabel mit seil":"Triceps_Pushdown_-_Rope_Attachment","french press kurzhantel":"Seated_Triceps_Press","beinpresse":"Leg_Press","goblet squat":"Goblet_Squat","hip thrust langhantel":"Barbell_Hip_Thrust","hip-thrust-maschine":"Barbell_Hip_Thrust","hyperextensions (rückenstrecker)":"Hyperextensions_Back_Extensions","beinstrecker":"Leg_Extensions","sissy squats":"Weighted_Sissy_Squat","plank mit zusatzgewicht":"Plank","hängendes beinheben (kg)":"Hanging_Leg_Raise"};
-function mediaOf(e) {
-  if (!e) return null;
-  const key = e.media || MEDIA[String(e.name || "").trim().toLowerCase()];
-  return key && /^[A-Za-z0-9_.\-]+$/.test(key) ? [MEDIA_BASE + key + "/0.jpg", MEDIA_BASE + key + "/1.jpg"] : null;
-}
-/* 3D-Ausführung: Übungsname → Übung in 3d/catalog.json (TalktoFit 3D Exercises, MIT). Neue Übungen hier eintragen, dann 3d/build.mjs ausführen. */
+/* 3D-Ausführung: Übungsname → Übung in 3d/catalog.json (TalktoFit 3D Exercises, MIT). Neue Übungen hier eintragen, dann 3d/build.mjs und 3d/thumbs.mjs ausführen. */
 const D3_MAP = {"bankdrücken langhantel":"barbell-bench-press","bankdrücken kurzhantel":"dumbbell-bench-press","schrägbankdrücken langhantel 30°":"barbell-incline-bench-press","langhantelrudern vorgebeugt":"barbell-bent-over-row-overhand","t-bar-rudern":"landmine-t-bar-rows","pendlay-rudern":"pendlay-row","latzug breiter obergriff":"wide-grip-lat-pulldown","klimmzüge (zusatzgewicht)":"weighted-pull-ups","latzug neutraler griff":"neutral-grip-lat-pulldown","military press langhantel stehend":"barbell-overhead-press","schulterdrücken kurzhantel sitzend":"dumbbell-seated-overhead-press","schulterdrückmaschine":"selectorized-overhead-press-machine","seitheben am kabel":"cable-low-single-arm-lateral-raise","seitheben am kabel (myo-reps)":"cable-low-single-arm-lateral-raise","seitheben einarmig am kabel":"cable-low-single-arm-lateral-raise","seitheben kurzhantel":"dumbbell-lateral-raise","seitheben maschine":"machine-lateral-raise","seitheben sitzend kurzhantel":"dumbbell-seated-lateral-raises","sz-curls":"ez-bar-curl","langhantel-curls":"barbell-curl","schrägbank-curls kurzhantel":"dumbbell-incline-curl","french press sz-stange schrägbank":"ez-bar-skullcrusher","enges bankdrücken":"barbell-close-grip-bench-press","skullcrusher kurzhantel":"dumbbell-skullcrusher","hängendes beinheben":"hanging-leg-raise","hängendes beinheben (kg)":"hanging-leg-raise","beinheben am dip-barren":"dip-bar-knee-raise","kniebeuge langhantel":"barbell-squat","hackenschmidt-kniebeuge (hack squat)":"machine-hack-squat","frontkniebeuge":"front-squat","rumänisches kreuzheben langhantel":"barbell-romanian-deadlift","kreuzheben konventionell":"barbell-deadlift","rumänisches kreuzheben kurzhantel":"dumbbell-stiff-leg-deadlift","bulgarian split squats kurzhantel (je bein)":"dumbbell-bulgarian-split-squat","ausfallschritte gehend kurzhantel":"dumbbell-walking-lunges","step-ups kurzhantel":"dumbbell-step-up-high","beinbeuger sitzend":"seated-leg-curl","beinbeuger liegend":"lying-leg-curl","nordic curls":"nordic-hamstring-curl","wadenheben stehend":"standing-calf-raise-machine","wadenheben an der beinpresse":"calf-press","wadenheben multipresse":"smith-machine-calf-raise","wadenheben sitzend":"machine-seated-calf-raise","kabel-crunch kniend":"kneeling-cable-crunch","crunch-maschine":"machine-crunch","schrägbankdrücken kurzhantel 30°":"dumbbell-incline-bench-press","schrägbankdrücken multipresse":"smith-machine-incline-bench-press","schrägbankpresse maschine":"incline-machine-chest-press","rudern maschine mit brustauflage":"hammer-strength-iso-lateral-row","kabelrudern einarmig sitzend":"cable-seated-single-arm-row","kurzhantelrudern einarmig":"dumbbell-single-arm-row","kurzhantelrudern einarmig, lat-betont":"dumbbell-single-arm-row","dips":"parallel-bar-dips","brustpresse maschine":"machine-chest-press","cable crossover von oben":"cable-high-to-low-fly","latzug eng, neutraler griff":"neutral-grip-lat-pulldown","überzüge am kabel":"straight-arm-lat-pulldown","klimmzüge neutraler griff":"neutral-grip-pull-up","reverse butterfly maschine":"reverse-pec-deck","reverse flys kurzhantel vorgebeugt":"dumbbell-rear-delt-fly","face pulls am seil":"cable-rope-face-pulls","bayesian curls":"bayesian-curl","hammercurls":"dumbbell-hammer-curl","trizepsstrecken über kopf am kabel":"cable-rope-overhead-tricep-extension","trizepsdrücken kabel mit seil":"cable-rope-pushdown","french press kurzhantel":"dumbbell-seated-overhead-tricep-extension","beinpresse":"machine-leg-press","goblet squat":"dumbbell-goblet-squat","hip thrust langhantel":"barbell-hip-thrust","hip-thrust-maschine":"machine-hip-thrust","hyperextensions (rückenstrecker)":"machine-45-degree-back-extension","beinstrecker":"machine-leg-extension","sissy squats":"sissy-squat","plank mit zusatzgewicht":"front-plank-on-elbows"};
 /* Wo das 3D-Modell eine etwas andere Variante zeigt als der Plan */
 const D3_NOTE = {
@@ -697,20 +683,13 @@ const D3_NOTE = {
   "plank mit zusatzgewicht": "Das Modell zeigt die Plank ohne Zusatzgewicht."
 };
 const d3Of = name => D3_MAP[String(name || "").trim().toLowerCase()] || "";
-function demoImgs(m, alt) {
-  return `<img src="${m[0]}" alt="${esc(alt)}" loading="lazy" decoding="async" crossorigin="anonymous" onerror="this.closest('.demo-a').classList.add('err')"><img src="${m[1]}" alt="" loading="lazy" decoding="async" crossorigin="anonymous">`;
-}
-function demoThumb(e, act) {
-  const m = mediaOf(e); if (!m) return "";
-  if (d3Of(e.name) && window.HTMLDialogElement) return `<button class="demo-a demo-th d3-th" data-act="d3" data-v="${esc(e.name)}" aria-haspopup="dialog" aria-label="${esc(e.name)} in 3D zeigen, richtig und falsch">${demoImgs(m, "")}</button>`;
-  if (act === "static") return `<span class="demo-a demo-th" aria-hidden="true">${demoImgs(m, "")}</span>`;
-  return `<button class="demo-a demo-th" data-act="demo" aria-expanded="${S.demoOpen === e.id}" aria-label="Ausführung von ${esc(e.name)} zeigen">${demoImgs(m, "")}</button>`;
-}
-function demoHTML(e) {
-  const m = mediaOf(e); if (!m) return "";
-  const l = safeLink(e.link);
-  return `<div class="demo"><div class="demo-a demo-big">${demoImgs(m, "Ausführung " + e.name + ": Start- und Endposition")}</div>
-    <p class="note-line">Start ⇄ Endposition, langsam und kontrolliert.${l ? ` <a href="${esc(l)}" target="_blank" rel="noopener">Ausführliche Anleitung ↗</a>` : ""}<br><small>Bilder: free-exercise-db (Open Source)</small></p></div>`;
+/* Vorschaubild: Start und Endposition des 3D-Modells im Wechsel */
+const thumbOf = id => [0, 1].map(i => `3d/thumbs/${id}-${i}.webp`);
+const demoImgs = (id, alt) => thumbOf(id).map((u, i) => `<img src="${u}" alt="${i ? "" : esc(alt)}" loading="lazy" decoding="async"${i ? "" : ` onerror="this.closest('.demo-a').classList.add('err')"`}>`).join("");
+function demoThumb(name) {
+  const id = d3Of(name); if (!id) return "";
+  if (!window.HTMLDialogElement) return `<span class="demo-a demo-th" aria-hidden="true">${demoImgs(id, "")}</span>`;
+  return `<button class="demo-a demo-th" data-act="d3" data-v="${esc(name)}" aria-haspopup="dialog" aria-label="${esc(name)} in 3D zeigen, richtig und falsch">${demoImgs(id, "")}</button>`;
 }
 /* Plan v5: 4 Tage Oberkörper/Unterkörper für Kraft und Muskelaufbau (erste Phase: Definition).
    Bestehende IDs bleiben bei gleicher Übung, damit der Verlauf erhalten bleibt. alts = Alternativen zum Tauschen, cue = Ausführungshinweis. */
@@ -2083,7 +2062,7 @@ function cardInner(e, label) {
   const ent = lastEntry(S.sessions, e.id, D.date, D.editingId), rec = recommend(e, ent);
   const done = st.sets.filter(s => s.done).length;
   const target = (e.extra && !e.swapFor) ? `Spontan · Pause ${fmtRest(e.rest, e.restMax)}` : `${e.sets} × ${e.min}–${e.max}${rirToday(e) ? ` · <b class="rir-t" title="Ziel: so viele Wiederholungen bleiben im Tank">RIR ${rirToday(e)}</b>` : ""} · Pause ${fmtRest(e.rest, e.restMax)}${e.swapFor ? ` · statt ${esc((findPlanEx(e.swapFor) || {}).name || "")}` : ""}`;
-  let h = `<div class="ex-h"><button class="grip" data-grip="${e.id}" aria-label="${esc(e.name)} verschieben">${GRIP}</button><span class="ex-n">${esc(label || "")}</span><div class="ex-t"><h3>${exTitle(e)}</h3><p class="ex-target">${target}</p>${e.cue ? `<p class="ex-cue">${esc(e.cue.replace(/^RIR [0-5–-]+\.\s*/, ""))}</p>` : ""}</div>${demoThumb(e)}<span class="ex-count num">${done}/${st.sets.length}</span></div>${S.demoOpen === e.id ? demoHTML(e) : ""}`;
+  let h = `<div class="ex-h"><button class="grip" data-grip="${e.id}" aria-label="${esc(e.name)} verschieben">${GRIP}</button><span class="ex-n">${esc(label || "")}</span><div class="ex-t"><h3>${exTitle(e)}</h3><p class="ex-target">${target}</p>${e.cue ? `<p class="ex-cue">${esc(e.cue.replace(/^RIR [0-5–-]+\.\s*/, ""))}</p>` : ""}</div>${demoThumb(e.name)}<span class="ex-count num">${done}/${st.sets.length}</span></div>`;
   h += `<div class="ex-last">${ent ? `<span class="num">${fmtDate(ent.s.date)}: ${esc(setsStr(ent.e.sets, e))}</span>` : ""}<span class="pill ${rec.up ? "up" : ""}">${esc(rec.text)}</span></div>`;
   if (e.ss) { const l = draftList(), nx = l[l.findIndex(x => x.id === e.id) + 1];
     h += `<div class="ss-note">Supersatz${nx ? ` mit ${esc(nx.name)}` : ""}: nach jedem Satz direkt zur nächsten Übung. <button class="link" data-act="ss-split" data-v="1">Heute einzeln</button></div>`; }
@@ -2343,7 +2322,7 @@ function toast(msg, ms) {
 }
 
 /* ---------- actions ---------- */
-function openWorkout() { S.view = "workout"; S.confirm = null; S.addOpen = false; S.reorder = false; S.swapOpen = null; S.demoOpen = null; S.summary = null; render(); window.scrollTo(0, 0); keepAwake(true); setTimeout(d3Preload, 1500); }
+function openWorkout() { S.view = "workout"; S.confirm = null; S.addOpen = false; S.reorder = false; S.swapOpen = null; S.summary = null; render(); window.scrollTo(0, 0); keepAwake(true); setTimeout(d3Preload, 1500); }
 function goHome() { S.view = "home"; S.tab = "home"; S.confirm = null; S.reorder = false; keepAwake(false); render(); window.scrollTo(0, 0); }
 function setCtx(el) {
   const card = el.closest(".ex"); if (!card || !S.draft) return null;
@@ -2767,7 +2746,7 @@ function swapHTML(e) {
   const rows = swapOptions(e).map(n => {
     const id = idByName(n) || "sp-" + slug(n), ent = lastEntry(S.sessions, id, S.draft.date, S.draft.editingId);
     const info = findPlanEx(id) || extraInfo(id) || {}, link = safeLink(info.link) || GUIDE(n);
-    return `<div class="swap-row">${demoThumb({ name: n, media: info.media }, "static")}<a href="${esc(link)}" target="_blank" rel="noopener">${esc(n)} ↗<small>${ent ? `Zuletzt ${fmtDate(ent.s.date)}: ${esc(setsStr(ent.e.sets, info))}` : "Noch nicht gemacht"}</small></a>
+    return `<div class="swap-row">${demoThumb(n)}<a href="${esc(link)}" target="_blank" rel="noopener">${esc(n)} ↗<small>${ent ? `Zuletzt ${fmtDate(ent.s.date)}: ${esc(setsStr(ent.e.sets, info))}` : "Noch nicht gemacht"}</small></a>
       <button class="btn ghost sm" data-act="swap-today" data-v="${esc(n)}">Heute</button><button class="btn ghost sm" data-act="swap-plan" data-v="${esc(n)}">Im Plan</button></div>`;
   }).join("");
   return `<div class="swap" role="group" aria-label="Alternativen">${rows}<p class="note-line">„Heute“ gilt nur für dieses Training. „Im Plan“ ersetzt die Übung dauerhaft. Jede Übung behält ihren eigenen Verlauf.</p></div>`;
@@ -2931,7 +2910,6 @@ function sanitizePlan(p) {
     const l = safeLink(e.link); if (l) o.link = l;
     const al = (Array.isArray(e.alts) ? e.alts : String(e.alts || "").split(/[;,\n]/)).map(x => String(x).trim().slice(0, 80)).filter(Boolean).slice(0, 6); if (al.length) o.alts = al;
     const cu = String(e.cue || "").trim().slice(0, 300); if (cu) o.cue = cu;
-    if (typeof e.media === "string" && /^[A-Za-z0-9_.\-]{1,80}$/.test(e.media)) o.media = e.media;
     return o;
   });
   return p;
@@ -3105,7 +3083,6 @@ document.addEventListener("click", ev => {
     touch(); const y = window.scrollY; render(); window.scrollTo(0, y);
     toast(v === "1" ? `${e.name} heute einzeln, mit eigener Pause` : `${e.name} wieder als Supersatz`); return;
   }
-  else if (act === "demo") { S.demoOpen = S.demoOpen === id ? null : id; }
   else if (act === "swap-today" || act === "swap-plan") { swapExercise(e, v, act === "swap-plan"); return; }
   else if (act === "addset") { const l = st.sets[st.sets.length - 1]; st.sets.push({ kg: l ? l.kg : null, reps: null, done: false, kgSet: false }); }
   else if (act === "skipex") {
@@ -3116,7 +3093,7 @@ document.addEventListener("click", ev => {
     /* Platz in der Reihenfolge behalten, damit „Zurückholen“ die Übung wieder an dieselbe Stelle setzt */
     const k = D.order.indexOf(id); if (k >= 0) D.order[k] = orig;
     D.order = D.order.filter((x, j) => x !== orig || j === D.order.indexOf(orig)); delete D.ex[id]; if (orig !== id) delete D.ex[orig];
-    S.swapOpen = null; S.demoOpen = null; touch(); render(); toast(`${e.name} heute ausgelassen`); return;
+    S.swapOpen = null; touch(); render(); toast(`${e.name} heute ausgelassen`); return;
   }
   else if (act === "rmex") {
     if (st.sets.some(x => x.done) && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Wirklich entfernen?"; return; }
@@ -3658,8 +3635,8 @@ async function d3Open(name) {
     if (seq !== D3.seq) return;
     console.warn(e);
     if (D3.p) D3.p.pause();
-    const m = mediaOf({ name }), link = safeLink(d3Plan(name).link);
-    $("#d3-load").innerHTML = `${m ? `<div class="demo-a">${demoImgs(m, "Ausführung " + name + ": Start- und Endposition")}</div>` : ""}<p>${navigator.onLine === false ? "Offline: Dieses 3D-Modell ist noch nicht auf dem Handy gespeichert." : "Das 3D-Modell konnte nicht geladen werden."}</p><button class="btn ghost sm" data-d3="retry">Erneut versuchen</button>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Ausführliche Anleitung ↗</a>` : ""}`;
+    const link = safeLink(d3Plan(name).link);
+    $("#d3-load").innerHTML = `<div class="demo-a">${demoImgs(id, "Ausführung " + name + ": Start- und Endposition")}</div><p>${navigator.onLine === false ? "Offline: Dieses 3D-Modell ist noch nicht auf dem Handy gespeichert." : "Das 3D-Modell konnte nicht geladen werden."}</p><button class="btn ghost sm" data-d3="retry">Erneut versuchen</button>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Ausführliche Anleitung ↗</a>` : ""}`;
   }
 }
 function d3Body() {
@@ -3714,7 +3691,8 @@ async function d3Preload() {
   if (!S.draft || !("serviceWorker" in navigator) || !navigator.serviceWorker.controller || (navigator.connection && navigator.connection.saveData)) return;
   try {
     const ids = draftList().map(e => d3Of(e.name)).filter(Boolean); if (!ids.length) return;
-    const cat = await d3Cat(), todo = [...new Set(["player.js", ...ids.flatMap(id => cat[id] ? cat[id].files : [])])];
+    const pics = draftList().flatMap(e => [e.name, ...swapOptions(e)]).map(d3Of).filter(Boolean).flatMap(thumbOf).map(u => u.slice(3)); /* auch die Alternativen */
+    const cat = await d3Cat(), todo = [...new Set(["player.js", ...ids.flatMap(id => cat[id] ? cat[id].files : []), ...pics])];
     const cache = await caches.open("gymbuddy-3d-1"), have = new Set((await cache.keys()).map(r => new URL(r.url).pathname));
     const left = todo.map(f => "3d/" + f).filter(u => !have.has(new URL(u, location.href).pathname));
     await Promise.all([0, 1, 2].map(async () => { while (left.length) { const r = await fetch(left.shift()); await r.arrayBuffer(); } }));
